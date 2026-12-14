@@ -1,0 +1,19 @@
+{
+  "effect": {
+    "items": [
+      "#c:tools/bow",
+      "#c:tools/shield",
+      "#c:tools/trident",
+      "minecraft:bow",
+      "minecraft:shield",
+      "minecraft:trident",
+      "minecraft:elytra"
+    ],
+    "penalty_type": "dragonsurvival:item_blacklist"
+  },
+  "icon": "malzeno:penalties/item_limit",
+  "trigger": {
+    "penalty_trigger": "dragonsurvival:instant",
+    "trigger_rate": 1
+  }
+}

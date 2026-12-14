@@ -1,0 +1,540 @@
+{
+  "dragon_species.malzeno.primordial.altar.desc": [
+    {
+      "start": 1,
+      "text": "原初爵银龙",
+      "color": "EE822F"
+    },
+    {
+      "start": 54,
+      "text": "冥渊龙",
+      "color": "E54C5E"
+    },
+    {
+      "start": 67,
+      "text": "双形态",
+      "color": "EE822F"
+    },
+    {
+      "start": 89,
+      "text": "可化形龙娘",
+      "color": "1552D1"
+    },
+    {
+      "start": 99,
+      "text": "劫血侵蚀",
+      "color": "E54C5E"
+    }
+  ],
+  "dragon_ability.malzeno.throw.desc": [
+    {
+      "start": 66,
+      "text": "力气足够大",
+      "color": "E54C5E"
+    }
+  ],
+  "dragon_ability.malzeno.blade.desc": [
+    {
+      "start": 29,
+      "text": "长按技能键",
+      "color": "EE822F"
+    },
+    {
+      "start": 58,
+      "text": "血气蚀烈",
+      "color": "E54C5E"
+    },
+    {
+      "start": 63,
+      "text": "无垢尊容",
+      "color": "4874CB"
+    },
+    {
+      "start": 117,
+      "text": "平衡值",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.blade.desc_shift": [
+    {
+      "start": 25,
+      "text": "血气蚀烈",
+      "color": "E54C5E"
+    },
+    {
+      "start": 65,
+      "text": "无垢尊容",
+      "color": "4874CB"
+    },
+    {
+      "start": 88,
+      "text": "蓄力",
+      "color": "EE822F"
+    },
+    {
+      "start": 120,
+      "text": "血气蚀烈",
+      "color": "E54C5E"
+    },
+    {
+      "start": 164,
+      "text": "无垢尊容",
+      "color": "4874CB"
+    },
+    {
+      "start": 182,
+      "text": "蓄力",
+      "color": "EE822F"
+    },
+    {
+      "start": 217,
+      "text": "2",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.shield.desc": [
+    {
+      "start": 38,
+      "text": "血气蚀烈",
+      "color": "E54C5E"
+    },
+    {
+      "start": 43,
+      "text": "无垢尊容",
+      "color": "4874CB"
+    },
+    {
+      "start": 91,
+      "text": "青年",
+      "color": "75BD42"
+    },
+    {
+      "start": 96,
+      "text": "直接松开将不会计入冷却时间。",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.shield.desc_shift": [
+    {
+      "start": 20,
+      "text": "血气蚀烈",
+      "color": "E54C5E"
+    },
+    {
+      "start": 69,
+      "text": "无垢尊容",
+      "color": "4874CB"
+    },
+    {
+      "start": 126,
+      "text": "血气蚀烈",
+      "color": "E54C5E"
+    },
+    {
+      "start": 139,
+      "text": "凶恶倒钩",
+      "color": "EE822F"
+    },
+    {
+      "start": 174,
+      "text": "无垢尊容",
+      "color": "4874CB"
+    }
+  ],
+  "dragon_ability.malzeno.flash_strike.desc": [
+    {
+      "start": 14,
+      "text": "血气蚀烈",
+      "color": "E54C5E"
+    },
+    {
+      "start": 19,
+      "text": "无垢尊容",
+      "color": "4874CB"
+    },
+    {
+      "start": 48,
+      "text": "高额伤害",
+      "color": "EE822F"
+    },
+    {
+      "start": 53,
+      "text": "额外效果",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.flash_strike.desc_shift": [
+    {
+      "start": 2,
+      "text": "血气蚀烈",
+      "color": "E54C5E"
+    },
+    {
+      "start": 56,
+      "text": "伤害翻倍",
+      "color": "EE822F"
+    },
+    {
+      "start": 64,
+      "text": "无垢尊容",
+      "color": "4874CB"
+    },
+    {
+      "start": 133,
+      "text": "X1.35倍",
+      "color": "EE822F"
+    },
+    {
+      "start": 158,
+      "text": "3点临时生命值",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.power_release.desc": [
+    {
+      "start": 37,
+      "text": "无垢尊容",
+      "color": "4874CB"
+    },
+    {
+      "start": 61,
+      "text": "血气蚀烈",
+      "color": "E54C5E"
+    }
+  ],
+  "dragon_ability.malzeno.power_release.desc_shift": [
+    {
+      "start": 1,
+      "text": "血气蚀烈",
+      "color": "E54C5E"
+    },
+    {
+      "start": 49,
+      "text": "劫血",
+      "color": "E54C5E"
+    },
+    {
+      "start": 58,
+      "text": "无垢尊容",
+      "color": "4874CB"
+    }
+  ],
+  "dragon_ability.malzeno.heavenly_tyrant.desc_shift": [
+    {
+      "start": 44,
+      "text": "会减少平衡值",
+      "color": "E54C5E"
+    },
+    {
+      "start": 94,
+      "text": "增加平衡值",
+      "color": "4874CB"
+    },
+    {
+      "start": 130,
+      "text": "15%",
+      "color": "4874CB"
+    },
+    {
+      "start": 150,
+      "text": "临时生命值",
+      "color": "E54C5E"
+    }
+  ],
+  "dragon_ability.malzeno.blood_awakening.desc": [
+    {
+      "start": 44,
+      "text": "5%/4%/3%/2%/1%",
+      "color": "EE822F"
+    },
+    {
+      "start": 100,
+      "text": "3%",
+      "color": "EE822F"
+    },
+    {
+      "start": 108,
+      "text": "15秒",
+      "color": "EE822F"
+    },
+    {
+      "start": 152,
+      "text": "三次",
+      "color": "EE822F"
+    },
+    {
+      "start": 158,
+      "text": "5%/10%/15%/20%/25%",
+      "color": "EE822F"
+    },
+    {
+      "start": 184,
+      "text": "30秒",
+      "color": "EE822F"
+    },
+    {
+      "start": 201,
+      "text": "三次",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.sun_and_moon.desc": [
+    {
+      "start": 95,
+      "text": "残日标记",
+      "color": "E54C5E"
+    },
+    {
+      "start": 102,
+      "text": "皎月印记",
+      "color": "4874CB"
+    },
+    {
+      "start": 112,
+      "text": "残日标记",
+      "color": "E54C5E"
+    },
+    {
+      "start": 132,
+      "text": "皎月印记",
+      "color": "4874CB"
+    }
+  ],
+  "dragon_ability.malzeno.expensive_stones.desc": [
+    {
+      "start": 35,
+      "text": "变得更长",
+      "color": "E54C5E"
+    },
+    {
+      "start": 48,
+      "text": "冷却时间单独计算",
+      "color": "F2BA02"
+    },
+    {
+      "start": 62,
+      "text": "珍贵物品",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.expensive_stones.desc_shift": [
+    {
+      "start": 41,
+      "text": "tacz",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.immaculate_scales.desc": [
+    {
+      "start": 2,
+      "text": "30%",
+      "color": "4874CB"
+    },
+    {
+      "start": 15,
+      "text": "免疫摔落伤害",
+      "color": "4874CB"
+    },
+    {
+      "start": 28,
+      "text": "持续时间-35%",
+      "color": "4874CB"
+    }
+  ],
+  "dragon_ability.malzeno.hunter_instinct.desc": [
+    {
+      "start": 24,
+      "text": "生命值低于35%",
+      "color": "E54C5E"
+    },
+    {
+      "start": 37,
+      "text": "伤害提高35%",
+      "color": "E54C5E"
+    }
+  ],
+  "item.malzeno.inactive_qurio.lore": [
+    {
+      "start": 84,
+      "text": "食用后，会大幅减少平衡值",
+      "color": "E54C5E"
+    }
+  ],
+  "item.malzeno.bunny_dango.lore": [
+    {
+      "start": 73,
+      "text": "大幅增加平衡值",
+      "color": "4874CB"
+    }
+  ],
+  "dragon_ability.malzeno.heavenly_tyrant.desc": [
+    {
+      "start": 129,
+      "text": "2%/5%/7%/10%/13%/18%。",
+      "color": "EE822F"
+    },
+    {
+      "start": 169,
+      "text": "2%/5%/7%/10%/13%/18%。",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_species.malzeno.maiden.altar.desc": [
+    {
+      "start": 1,
+      "text": "原初爵银龙",
+      "color": "EE822F"
+    },
+    {
+      "start": 54,
+      "text": "冥渊龙",
+      "color": "E54C5E"
+    },
+    {
+      "start": 67,
+      "text": "双形态",
+      "color": "EE822F"
+    },
+    {
+      "start": 89,
+      "text": "可化形龙娘",
+      "color": "1552D1"
+    },
+    {
+      "start": 99,
+      "text": "劫血侵蚀",
+      "color": "E54C5E"
+    }
+  ],
+  "dragon_ability.malzeno.maiden_passive.desc": [
+    {
+      "start": 93,
+      "text": "猎人们对您的追缉将会丢失",
+      "color": "EE822F"
+    },
+    {
+      "start": 115,
+      "text": "从村民处获得折扣",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.back_to_dragon.desc": [
+    {
+      "start": 77,
+      "text": "灭亡之歌",
+      "color": "E54C5E"
+    },
+    {
+      "start": 84,
+      "text": "灭亡之歌",
+      "color": "E54C5E"
+    },
+    {
+      "start": 101,
+      "text": "100%",
+      "color": "EE822F"
+    },
+    {
+      "start": 129,
+      "text": "35%",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.maiden.desc": [
+    {
+      "start": 79,
+      "text": "创生之柱",
+      "color": "55FFFF"
+    }
+  ],
+  "dragon_ability.malzeno.blood_awakening.desc_shift": [
+    {
+      "start": 3,
+      "text": "血气蚀烈",
+      "color": "E54C5E"
+    },
+    {
+      "start": 10,
+      "text": "无垢尊容",
+      "color": "4874CB"
+    },
+    {
+      "start": 43,
+      "text": "5%",
+      "color": "EE822F"
+    },
+    {
+      "start": 50,
+      "text": "20%",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.arcblade_cycle.desc": [
+    {
+      "start": 39,
+      "text": "25%",
+      "color": "EE822F"
+    },
+    {
+      "start": 47,
+      "text": "4次",
+      "color": "EE822F"
+    },
+    {
+      "start": 55,
+      "text": "灭亡之歌",
+      "color": "E54C5E"
+    },
+    {
+      "start": 98,
+      "text": "灭亡之歌",
+      "color": "E54C5E"
+    }
+  ],
+  "item.malzeno.moon_sword.lore": [
+    {
+      "start": 24,
+      "text": "缓慢Ⅱ",
+      "color": "EE822F"
+    },
+    {
+      "start": 30,
+      "text": "30秒",
+      "color": "EE822F"
+    }
+  ],
+  "item.malzeno.sun_blade.lore": [
+    {
+      "start": 4,
+      "text": "15%",
+      "color": "EE822F"
+    },
+    {
+      "start": 14,
+      "text": "双倍基础伤害",
+      "color": "EE822F"
+    },
+    {
+      "start": 31,
+      "text": "15个百分点",
+      "color": "EE822F"
+    },
+    {
+      "start": 40,
+      "text": "75%",
+      "color": "EE822F"
+    }
+  ],
+  "item.malzeno.mirror_hooks.lore": [
+    {
+      "start": 46,
+      "text": "10%",
+      "color": "EE822F"
+    },
+    {
+      "start": 54,
+      "text": "100%",
+      "color": "EE822F"
+    }
+  ]
+}

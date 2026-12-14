@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": {
+    "malzeno:primordial_cb_body": {
+      "malzeno:primordial_cb": "malzeno:textures/gui/custom/body/primordial_cb.png"
+    },
+    "malzeno:maiden_cb_body": {
+      "malzeno:maiden_cb": "malzeno:textures/gui/custom/body/maiden_cb.png"
+    }
+  }
+}

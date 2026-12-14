@@ -1,0 +1,1059 @@
+{
+  "meta": {
+    "modid": "malzeno",
+    "version": "1.0.0",
+    "cb": "原初爵银龙配置CB.docx",
+    "updated": "2026-11-28"
+  },
+  "growth": {
+    "formula": "0.5 + growth/100",
+    "baseline_growth": 50,
+    "max_range": 20
+  },
+  "balance": {
+    "min": -100,
+    "max": 100,
+    "per_skill_normal": 10,
+    "per_skill_sneak": -10,
+    "food": {
+      "inactive_qurio": -50,
+      "bunny_dango": 50
+    },
+    "tacz": {
+      "rifle": 1,
+      "mg": 1,
+      "sniper": 3,
+      "shotgun": 3,
+      "pistol": 0.5,
+      "rpg": 5
+    }
+  },
+  "damage_types": {
+    "melee": "minecraft:player_attack",
+    "dragon": "malzeno:dragon",
+    "projectile": "malzeno:sword_qi"
+  },
+  "audio_pools": {
+    "hit": [
+      "HookSlash",
+      "hookslash1",
+      "hookslash2",
+      "WetSlash1",
+      "WetSlash2",
+      "WetSlash3"
+    ],
+    "whiff": [
+      "minecraft:entity.player.attack.sweep"
+    ],
+    "block": [
+      "block1",
+      "block2",
+      "block3"
+    ],
+    "boom": [
+      "Boom"
+    ],
+    "sonic": [
+      "SonicBoom"
+    ],
+    "henshin": [
+      "henshin",
+      "Henshin_Blood",
+      "Henshin_Amala"
+    ]
+  },
+  "skills": [
+    {
+      "id": "throw",
+      "name": "扔石头",
+      "type": "throw",
+      "charged_after_ticks": 8,
+      "ballistics": {
+        "speed_base": 2.2,
+        "speed_charged_multiplier": 2.0,
+        "heavy_speed": 0.85,
+        "charge_ticks_full": 20,
+        "gravity": 0.03,
+        "charged_gravity_scale": 0.5,
+        "heavy_gravity_scale": 2.0
+      },
+      "cooldown_ticks": 80,
+      "forms": [
+        {
+          "id": "normal",
+          "animation_hold": "SpecialSkill_Through_Hold",
+          "animation_carry": "SpecialSkill_Through_Carry",
+          "animation_release": "SpecialSkill_Through"
+        }
+      ],
+      "notes": [
+        "蓄力只改速度/弹道，不改伤害",
+        "空手抓取生物，Ctrl 安全放下",
+        "0.0.1 先做石头/武器/普通生物"
+      ],
+      "grab": {
+        "range_base": 3.0,
+        "range_max": 6.0
+      },
+      "creature": {
+        "normal": 7,
+        "iron_golem": 14
+      }
+    },
+    {
+      "id": "heart_stab",
+      "name": "贯心刺",
+      "type": "active",
+      "cooldown_ticks": 100,
+      "forms": [
+        {
+          "id": "normal",
+          "animation": "Skill1_HeartStab_Normal",
+          "windows": [
+            {
+              "start_tick": 6,
+              "end_tick": 10,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 10,
+                "width": 4,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 12.5,
+              "note": "第一段，长10/宽4/高5（50%基准）",
+              "damage_share": 0.3333333333333333
+            },
+            {
+              "start_tick": 15,
+              "end_tick": 20,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 5,
+                "width": 10,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 15.7,
+              "note": "第二段，宽10/长5/高5",
+              "damage_share": 0.6666666666666666
+            }
+          ]
+        },
+        {
+          "id": "blood_erosion",
+          "animation": "Skill1_HeartStab_BloodErosion",
+          "windows": [
+            {
+              "start_tick": 6,
+              "end_tick": 10,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 10,
+                "width": 4,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 12,
+              "note": "左翼刺击",
+              "damage_share": 0.2833333333333333
+            },
+            {
+              "start_tick": 15,
+              "end_tick": 20,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 5,
+                "width": 10,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 14,
+              "note": "斩击",
+              "damage_share": 0.5666666666666667
+            },
+            {
+              "start_tick": 25,
+              "end_tick": 30,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 10,
+                "width": 4,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 12,
+              "note": "右翼刺击",
+              "damage_share": 0.3
+            },
+            {
+              "start_tick": 35,
+              "end_tick": 40,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 5,
+                "width": 10,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 14,
+              "note": "斩击",
+              "damage_share": 0.5666666666666667
+            }
+          ],
+          "heal": {
+            "requires": "blood_siphon",
+            "per_enemy": 2,
+            "cap": 10
+          }
+        },
+        {
+          "id": "amala",
+          "animation": "Skill1_HeartStab_Amala",
+          "windows": [
+            {
+              "start_tick": 8,
+              "end_tick": 11,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 12,
+                "width": 5,
+                "height": 6
+              },
+              "anchor": "breathsource",
+              "damage": 16,
+              "note": "第一段，范围1.2x",
+              "damage_share": 0.3,
+              "charged_damage_share": 0.32
+            },
+            {
+              "start_tick": 18,
+              "end_tick": 23,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 6,
+                "width": 12,
+                "height": 6
+              },
+              "anchor": "breathsource",
+              "damage": 20,
+              "note": "第二段",
+              "damage_share": 0.6,
+              "charged_damage_share": 0.96
+            }
+          ],
+          "extra": {
+            "delayed": {
+              "delay_seconds": 0.2,
+              "ratio": 0.5
+            },
+            "effect": "malzeno:armor_break",
+            "duration": 300
+          }
+        }
+      ],
+      "air": {
+        "displacement_blocks": 3,
+        "direction": "look"
+      },
+      "notes": [
+        "打击盒从 BreathSource 出发，沿准星方向"
+      ]
+    },
+    {
+      "id": "hagun_slash",
+      "name": "破军斩",
+      "type": "active",
+      "cooldown_ticks": 100,
+      "forms": [
+        {
+          "id": "normal",
+          "animation": "Skill1_HagunSlash_Normal",
+          "windows": [
+            {
+              "start_tick": 7,
+              "end_tick": 11,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 5,
+                "width": 10,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 8,
+              "note": "第一次横扫",
+              "damage_share": 0.31343283582089554
+            },
+            {
+              "start_tick": 13,
+              "end_tick": 20,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 5,
+                "width": 10,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 8,
+              "note": "第二次横扫",
+              "damage_share": 0.6865671641791045
+            }
+          ],
+          "movement": [
+            {
+              "tick": 7,
+              "right": 2.0
+            },
+            {
+              "tick": 15,
+              "right": -2.0
+            }
+          ]
+        },
+        {
+          "id": "blood_erosion",
+          "animation": "Skill1_HagunSlash_BloodErosion",
+          "windows": [
+            {
+              "start_tick": 5,
+              "end_tick": 10,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 5,
+                "width": 10,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 6,
+              "note": "第一斩",
+              "damage_share": 0.27
+            },
+            {
+              "start_tick": 13,
+              "end_tick": 20,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 5,
+                "width": 10,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 6,
+              "note": "第二斩",
+              "damage_share": 0.5835820895522388
+            },
+            {
+              "start_tick": 30,
+              "end_tick": 38,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 5,
+                "width": 10,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 8,
+              "note": "下劈",
+              "damage_share": 0.73
+            }
+          ],
+          "movement": [
+            {
+              "tick": 7,
+              "right": -2.0
+            },
+            {
+              "tick": 15,
+              "right": 2.0
+            }
+          ]
+        },
+        {
+          "id": "amala",
+          "animation": "Skill1_HagunSlash_Amala",
+          "windows": [
+            {
+              "start_tick": 8,
+              "end_tick": 11,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 5,
+                "width": 10,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 7,
+              "note": "第一次",
+              "damage_share": 0.35
+            },
+            {
+              "start_tick": 18,
+              "end_tick": 23,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 5,
+                "width": 10,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 7,
+              "note": "第二次 + 剑气",
+              "damage_share": 0.6
+            }
+          ],
+          "projectile": {
+            "particle": "moon_sword",
+            "length": 4,
+            "width": 1,
+            "damage_ratio": 0.75,
+            "speed": "crossbow",
+            "gravity": 0,
+            "effect": "minecraft:slowness",
+            "duration": 300
+          },
+          "movement": [
+            {
+              "tick": 7,
+              "right": 2.0
+            },
+            {
+              "tick": 15,
+              "right": -2.0
+            }
+          ],
+          "wave_share": 0.4,
+          "charged_wave_share": 0.3
+        }
+      ]
+    },
+    {
+      "id": "mountain_shield",
+      "name": "霸山盾",
+      "type": "active",
+      "cooldown_ticks": 160,
+      "forms": [
+        {
+          "id": "normal",
+          "animation_hold": "Skill2_Hold_Stand",
+          "animation_crouch": "Skill2_Hold_Crouch",
+          "animation_move": "Skill2_Hold_Move",
+          "animation_free": "Skill2_Hold_FreeState",
+          "windows": [],
+          "block": {
+            "angle": 120,
+            "break_damage": 10,
+            "break_window": 40
+          }
+        }
+      ],
+      "air": false,
+      "notes": [
+        "空中禁止释放",
+        "崩山破/开膛枪的伤害窗口挂在对应窗内"
+      ]
+    },
+    {
+      "id": "ruin_burst",
+      "name": "崩山破",
+      "type": "active",
+      "cooldown_ticks": 120,
+      "forms": [
+        {
+          "id": "normal",
+          "animation": "Skill2_RuinBurst_Normal",
+          "windows": [
+            {
+              "start_tick": 4,
+              "end_tick": 4,
+              "hit_mode": "once",
+              "shape": {
+                "type": "sphere",
+                "radius": 3
+              },
+              "anchor": "breathsource",
+              "damage": 10,
+              "note": "范围爆炸",
+              "damage_share": 1
+            }
+          ]
+        },
+        {
+          "id": "blood_erosion",
+          "animation": "Skill2_RuinBurst_BloodErosion",
+          "windows": [
+            {
+              "start_tick": 4,
+              "end_tick": 4,
+              "hit_mode": "once",
+              "shape": {
+                "type": "sphere",
+                "radius": 3
+              },
+              "anchor": "breathsource",
+              "damage": 10,
+              "note": "范围爆炸",
+              "damage_share": 0.78
+            },
+            {
+              "start_tick": 11,
+              "end_tick": 11,
+              "hit_mode": "once",
+              "shape": {
+                "type": "cylinder",
+                "length": 17,
+                "radius": 2
+              },
+              "anchor": "breathsource",
+              "damage": 8,
+              "note": "音波炮，穿墙",
+              "damage_share": 0.57
+            }
+          ],
+          "effects": [
+            "blood_siphon"
+          ]
+        },
+        {
+          "id": "amala",
+          "animation": "Skill2_RuinBurst_Amala",
+          "windows": [
+            {
+              "start_tick": 5,
+              "end_tick": 5,
+              "hit_mode": "once",
+              "shape": {
+                "type": "sphere",
+                "radius": 3.5
+              },
+              "anchor": "breathsource",
+              "damage": 10,
+              "note": "范围爆炸+击飞",
+              "damage_share": 1.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ripper_lance",
+      "name": "开膛枪",
+      "type": "active",
+      "cooldown_ticks": 160,
+      "forms": [
+        {
+          "id": "normal",
+          "animation": "Skill2_RipperLance_Normal",
+          "windows": [
+            {
+              "start_tick": 23,
+              "end_tick": 24,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 7,
+                "width": 3,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 12,
+              "note": "第一次前方范围",
+              "damage_share": 0.2
+            },
+            {
+              "start_tick": 35,
+              "end_tick": 40,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 10,
+                "width": 2,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 10,
+              "note": "第二次更远更窄",
+              "damage_share": 0.65
+            }
+          ],
+          "dash_share": 0.15
+        },
+        {
+          "id": "blood_erosion",
+          "animation": "Skill2_RipperLance_BloodErosion",
+          "windows": [
+            {
+              "start_tick": 23,
+              "end_tick": 24,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 7,
+                "width": 3,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 12,
+              "note": "第一次",
+              "damage_share": 0.24
+            },
+            {
+              "start_tick": 35,
+              "end_tick": 37,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 10,
+                "width": 2,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 10,
+              "note": "第二次",
+              "damage_share": 0.46
+            },
+            {
+              "start_tick": 40,
+              "end_tick": 55,
+              "hit_mode": "once",
+              "shape": {
+                "type": "sphere",
+                "radius": 7
+              },
+              "anchor": "breathsource",
+              "damage": 8,
+              "note": "360度拉回",
+              "damage_share": 0.5
+            }
+          ],
+          "effects": [
+            "blood_siphon"
+          ],
+          "dash_share": 0.15
+        },
+        {
+          "id": "amala",
+          "animation": "Skill2_RipperLance_Amala",
+          "windows": [
+            {
+              "start_tick": 23,
+              "end_tick": 24,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 9,
+                "width": 4,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 12,
+              "note": "范围1.35x",
+              "damage_share": 0.26
+            },
+            {
+              "start_tick": 35,
+              "end_tick": 40,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 16,
+                "width": 2,
+                "height": 5
+              },
+              "anchor": "breathsource",
+              "damage": 10,
+              "note": "范围1.35x",
+              "damage_share": 0.91
+            }
+          ],
+          "effects": [
+            "stun"
+          ],
+          "dash_share": 0.18
+        }
+      ]
+    },
+    {
+      "id": "flash_strike",
+      "name": "龙响转",
+      "type": "active",
+      "cooldown_ticks": 160,
+      "forms": [
+        {
+          "id": "normal",
+          "animation": null,
+          "windows": [],
+          "teleport": {
+            "max_distance": 20
+          }
+        },
+        {
+          "id": "blood_erosion",
+          "animation": "Skill3_FlashStrike_CrossSlash_Blooderosion",
+          "windows": [
+            {
+              "start_tick": 6,
+              "end_tick": 11,
+              "hit_mode": "once",
+              "shape": {
+                "type": "sphere",
+                "radius": 10
+              },
+              "anchor": "breathsource",
+              "damage": 26.25,
+              "note": "全身范围",
+              "damage_share": 1
+            }
+          ],
+          "teleport": {
+            "max_distance": 20,
+            "above_target": 0
+          },
+          "damage_curve": "flash_blood"
+        },
+        {
+          "id": "amala",
+          "animation": "Skill3_FlashStrike_CrossSlash_Amala",
+          "windows": [
+            {
+              "start_tick": 6,
+              "end_tick": 11,
+              "hit_mode": "once",
+              "shape": {
+                "type": "sphere",
+                "radius": 10
+              },
+              "anchor": "breathsource",
+              "damage": 21.0,
+              "note": "全身范围+击飞",
+              "damage_share": 1
+            }
+          ],
+          "teleport": {
+            "max_distance": 20,
+            "above_target": 0
+          },
+          "damage_curve": "flash_amala"
+        }
+      ]
+    },
+    {
+      "id": "power_release",
+      "name": "力量解放",
+      "type": "active",
+      "cooldown_ticks": 400,
+      "forms": [
+        {
+          "id": "blood_erosion",
+          "animation": "Skill4_Henshin",
+          "texture": "malzeno_blooderosion",
+          "glow": "malzeno_blooderosion_glow",
+          "channel_seconds": 4,
+          "duration_seconds": 100
+        },
+        {
+          "id": "amala",
+          "animation": "Skill4_Henshin",
+          "texture": "malzeno_amala",
+          "glow": "malzeno_amala_glow",
+          "channel_seconds": 4,
+          "duration_seconds": 100
+        }
+      ],
+      "notes": [
+        "长按吟唱4秒，期间可慢速移动/跳跃/飞行；松开则取消",
+        "完成才切形态"
+      ]
+    },
+    {
+      "id": "back_to_dragon",
+      "name": "变回去",
+      "type": "active",
+      "cooldown_ticks": 0,
+      "forms": [
+        {
+          "id": "normal",
+          "animation": "Skill1_BackToDragon",
+          "channel_seconds": 1
+        }
+      ]
+    },
+    {
+      "id": "moonlight_sonata",
+      "name": "月光剑",
+      "type": "active",
+      "cooldown_ticks": 60,
+      "forms": [
+        {
+          "id": "normal",
+          "animation": "Skill2_MoonlightSonata",
+          "windows": [
+            {
+              "start_tick": 0,
+              "end_tick": 0,
+              "hit_mode": "once",
+              "shape": {
+                "type": "projectile",
+                "count": 2,
+                "pierce": true
+              },
+              "anchor": "breathsource",
+              "note": "两道剑气，标记"
+            }
+          ],
+          "damage_reference": {
+            "curve": "heart_stab",
+            "charge_multiplier": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "sunset_slash",
+      "name": "残日刀",
+      "type": "active",
+      "cooldown_ticks": 100,
+      "forms": [
+        {
+          "id": "normal",
+          "animation": "Skill3_SunsetSlash",
+          "windows": [
+            {
+              "start_tick": 6,
+              "end_tick": 6,
+              "hit_mode": "once",
+              "shape": {
+                "type": "box",
+                "length": 8.1,
+                "width": 3.45,
+                "height": 4
+              },
+              "anchor": "breathsource",
+              "note": "突刺+切割，标记"
+            }
+          ],
+          "damage_reference": {
+            "curve": "hagun_slash",
+            "charge_multiplier": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "mirror_stance",
+      "name": "镜花构架",
+      "type": "active",
+      "cooldown_ticks": 120,
+      "forms": [
+        {
+          "id": "normal",
+          "animation": "Skill4_ViciousBarbs_block",
+          "windows": [],
+          "block": {
+            "max_hold_seconds": 4,
+            "tap_seconds": 1.5,
+            "invuln_seconds": 0.35
+          },
+          "counter": {
+            "animation": "Skill4_ViciousBarbs_Slash",
+            "damage_reference": {
+              "curve": "flash_amala",
+              "charge_multiplier": 1.0
+            },
+            "shape": {
+              "type": "box",
+              "length": 6,
+              "width": 5
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "inactive_qurio",
+      "name": "失活的啮生虫",
+      "food": {
+        "nutrition": 6,
+        "saturation": 1.2,
+        "eat_ticks": 32,
+        "always_eat": false,
+        "stack": 64
+      },
+      "balance_delta": -50
+    },
+    {
+      "id": "bunny_dango",
+      "name": "炎火村兔团子",
+      "food": {
+        "nutrition": 6,
+        "saturation": 1.2,
+        "eat_ticks": 32,
+        "always_eat": false,
+        "stack": 64
+      },
+      "balance_delta": 50
+    }
+  ],
+  "hitbox_defaults": {
+    "anchor_bone": "BreathSource",
+    "aim": "crosshair",
+    "skill1": "box/capsule from BreathSource along look",
+    "skill2": "forward box, height 6, can hit 2nd floor",
+    "skill3": "sphere radius 5 around self + below",
+    "girl_projectile": "from BreathSource"
+  },
+  "blade_fx": {
+    "bones": {
+      "wing_left": "wing_left_lower_bones",
+      "wing_right": "wing_right_lower_bones",
+      "tail": "tail_06",
+      "body": "body"
+    },
+    "rules": [
+      {
+        "skill": "ripper_lance",
+        "form": "blood_erosion",
+        "hits": {
+          "3": "slash"
+        },
+        "bone": "tail"
+      },
+      {
+        "skill": "heart_stab",
+        "form": "normal",
+        "hits": {
+          "1": "thrust",
+          "2": "slash"
+        },
+        "bone": "wing_left"
+      },
+      {
+        "skill": "heart_stab",
+        "form": "amala",
+        "hits": {
+          "1": "thrust",
+          "2": "slash"
+        },
+        "bone": "wing_left"
+      },
+      {
+        "skill": "heart_stab",
+        "form": "blood_erosion",
+        "hits": {
+          "1": "thrust",
+          "2": "slash",
+          "3": "thrust",
+          "4": "slash"
+        },
+        "bone": "wing_right"
+      },
+      {
+        "skill": "hagun_slash",
+        "form": "*",
+        "hits": {
+          "1": "slash",
+          "2": "slash"
+        },
+        "bone": "wing_right"
+      },
+      {
+        "skill": "ripper_lance",
+        "form": "*",
+        "hits": {
+          "2": "thrust"
+        },
+        "bone": "tail"
+      },
+      {
+        "skill": "flash_strike",
+        "form": "*",
+        "hits": {
+          "1": "slash",
+          "1_bone2": "wing_right"
+        },
+        "bone": "wing_left"
+      }
+    ]
+  },
+  "dragon_damage": {
+    "multiplier": 1.2,
+    "curves": {
+      "heart_stab": [
+        19,
+        68,
+        94,
+        120
+      ],
+      "hagun_slash": [
+        21,
+        76,
+        104,
+        134
+      ],
+      "ruin_burst": [
+        21,
+        76,
+        96,
+        122
+      ],
+      "ripper_lance": [
+        24,
+        86,
+        108,
+        138
+      ],
+      "flash_amala": [
+        50,
+        180,
+        250,
+        320
+      ],
+      "flash_blood": [
+        49,
+        176,
+        240,
+        300
+      ],
+      "genesis": [
+        83,
+        300,
+        405,
+        510
+      ],
+      "throw_item": [
+        7,
+        18,
+        24,
+        30
+      ],
+      "throw_heavy": [
+        16,
+        30,
+        40,
+        50
+      ],
+      "throw_golem": [
+        14,
+        30,
+        40,
+        50
+      ]
+    }
+  }
+}

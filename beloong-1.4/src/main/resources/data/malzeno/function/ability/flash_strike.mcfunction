@@ -1,0 +1,1 @@
+malzenocast flash_strike

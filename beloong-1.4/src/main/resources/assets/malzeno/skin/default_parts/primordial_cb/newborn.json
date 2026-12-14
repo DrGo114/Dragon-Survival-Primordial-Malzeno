@@ -1,0 +1,8 @@
+{
+  "species": "malzeno:primordial_cb",
+  "model": "malzeno:primordial",
+  "stage": "malzeno:newborn",
+  "parts": {
+    "base": "primordial"
+  }
+}

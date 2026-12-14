@@ -1,0 +1,59 @@
+{
+  "replace": false,
+  "values": {
+    "malzeno:primordial": {
+      "dragonsurvival:newborn": {
+        "default_skin": {
+          "skin": "malzeno:textures/dragon/primordial.png",
+          "glow_skin": "malzeno:textures/dragon/unlit.png"
+        },
+        "growth_icon": {
+          "icon": "malzeno:textures/gui/portraits/primordial_face.png",
+          "hover_icon": "malzeno:textures/gui/portraits/primordial_face.png"
+        }
+      },
+      "dragonsurvival:young": {
+        "default_skin": {
+          "skin": "malzeno:textures/dragon/primordial.png",
+          "glow_skin": "malzeno:textures/dragon/unlit.png"
+        },
+        "growth_icon": {
+          "icon": "malzeno:textures/gui/portraits/primordial_face.png",
+          "hover_icon": "malzeno:textures/gui/portraits/primordial_face.png"
+        }
+      },
+      "dragonsurvival:adult": {
+        "default_skin": {
+          "skin": "malzeno:textures/dragon/primordial.png",
+          "glow_skin": "malzeno:textures/dragon/unlit.png"
+        },
+        "growth_icon": {
+          "icon": "malzeno:textures/gui/portraits/primordial_face.png",
+          "hover_icon": "malzeno:textures/gui/portraits/primordial_face.png"
+        }
+      },
+      "dragonsurvival:ancient": {
+        "default_skin": {
+          "skin": "malzeno:textures/dragon/primordial.png",
+          "glow_skin": "malzeno:textures/dragon/unlit.png"
+        },
+        "growth_icon": {
+          "icon": "malzeno:textures/gui/portraits/primordial_face.png",
+          "hover_icon": "malzeno:textures/gui/portraits/primordial_face.png"
+        }
+      }
+    },
+    "malzeno:maiden": {
+      "malzeno:maiden": {
+        "default_skin": {
+          "skin": "malzeno:textures/dragon/maiden.png",
+          "glow_skin": "malzeno:textures/dragon/unlit.png"
+        },
+        "growth_icon": {
+          "icon": "malzeno:textures/gui/portraits/maiden_face.png",
+          "hover_icon": "malzeno:textures/gui/portraits/maiden_face.png"
+        }
+      }
+    }
+  }
+}

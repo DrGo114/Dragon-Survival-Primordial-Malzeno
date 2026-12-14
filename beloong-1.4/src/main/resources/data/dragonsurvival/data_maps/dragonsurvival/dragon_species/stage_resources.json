@@ -1,0 +1,79 @@
+{
+  "replace": false,
+  "values": {
+    "malzeno:primordial_cb": {
+      "malzeno:newborn": {
+        "default_skin": {
+          "skin": "malzeno:textures/dragon/primordial.png",
+          "glow_skin": "malzeno:textures/dragon/unlit.png"
+        },
+        "growth_icon": {
+          "icon": "malzeno:textures/gui/portraits/primordial_face.png",
+          "hover_icon": "malzeno:textures/gui/portraits/primordial_face.png"
+        }
+      },
+      "malzeno:young": {
+        "default_skin": {
+          "skin": "malzeno:textures/dragon/primordial.png",
+          "glow_skin": "malzeno:textures/dragon/unlit.png"
+        },
+        "growth_icon": {
+          "icon": "malzeno:textures/gui/portraits/primordial_face.png",
+          "hover_icon": "malzeno:textures/gui/portraits/primordial_face.png"
+        }
+      },
+      "malzeno:adult": {
+        "default_skin": {
+          "skin": "malzeno:textures/dragon/primordial.png",
+          "glow_skin": "malzeno:textures/dragon/unlit.png"
+        },
+        "growth_icon": {
+          "icon": "malzeno:textures/gui/portraits/primordial_face.png",
+          "hover_icon": "malzeno:textures/gui/portraits/primordial_face.png"
+        }
+      },
+      "malzeno:ancient": {
+        "default_skin": {
+          "skin": "malzeno:textures/dragon/primordial.png",
+          "glow_skin": "malzeno:textures/dragon/unlit.png"
+        },
+        "growth_icon": {
+          "icon": "malzeno:textures/gui/portraits/primordial_face.png",
+          "hover_icon": "malzeno:textures/gui/portraits/primordial_face.png"
+        }
+      },
+      "malzeno:archean": {
+        "default_skin": {
+          "skin": "malzeno:textures/dragon/primordial.png",
+          "glow_skin": "malzeno:textures/dragon/unlit.png"
+        },
+        "growth_icon": {
+          "icon": "malzeno:textures/gui/portraits/primordial_face.png",
+          "hover_icon": "malzeno:textures/gui/portraits/primordial_face.png"
+        }
+      },
+      "malzeno:progenitor": {
+        "default_skin": {
+          "skin": "malzeno:textures/dragon/primordial.png",
+          "glow_skin": "malzeno:textures/dragon/unlit.png"
+        },
+        "growth_icon": {
+          "icon": "malzeno:textures/gui/portraits/primordial_face.png",
+          "hover_icon": "malzeno:textures/gui/portraits/primordial_face.png"
+        }
+      }
+    },
+    "malzeno:maiden_cb": {
+      "malzeno:maiden": {
+        "default_skin": {
+          "skin": "malzeno:textures/dragon/maiden.png",
+          "glow_skin": "malzeno:textures/dragon/unlit.png"
+        },
+        "growth_icon": {
+          "icon": "malzeno:textures/gui/portraits/maiden_face.png",
+          "hover_icon": "malzeno:textures/gui/portraits/maiden_face.png"
+        }
+      }
+    }
+  }
+}

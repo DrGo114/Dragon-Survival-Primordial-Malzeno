@@ -1,0 +1,42 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "Malzeno Noncommercial Source License 1.0 (see LICENSE)"
+
+[[mods]]
+modId = "malzeno"
+version = "1.0.0"
+displayName = "Malzeno (Native)"
+logoFile = "icon.png"
+authors = "DrGo"
+description = '''原初爵银龙：龙形态 / 龙娘形态、技能、平衡值与投掷系统。'''
+
+[[dependencies.malzeno]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.malzeno]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.malzeno]]
+modId = "dragonsurvival"
+type = "required"
+versionRange = "[2.0.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[mixins]]
+config = "malzeno.mixins.json"
+
+[[dependencies.malzeno]]
+modId = "geckolib"
+type = "required"
+versionRange = "[4.9.3,4.10)"
+ordering = "NONE"
+side = "BOTH"

@@ -1,0 +1,8 @@
+{
+  "species": "malzeno:maiden",
+  "model": "malzeno:maiden",
+  "stage": "dragonsurvival:young",
+  "parts": {
+    "base": "maiden"
+  }
+}

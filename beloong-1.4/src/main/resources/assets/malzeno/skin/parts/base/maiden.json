@@ -1,0 +1,9 @@
+{
+  "key": "maiden",
+  "texture": "malzeno:textures/dragon/maiden.png",
+  "average_hue": 0,
+  "applicable_species": [
+    "malzeno:maiden_cb"
+  ],
+  "is_colorable": true
+}

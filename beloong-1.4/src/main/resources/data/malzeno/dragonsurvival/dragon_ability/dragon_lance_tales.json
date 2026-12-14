@@ -1,0 +1,24 @@
+{
+  "activation": {
+    "activation_type": "dragonsurvival:passive"
+  },
+  "actions": [],
+  "icon": {
+    "texture_entries": [
+      {
+        "from_level": 0,
+        "texture_resource": "malzeno:abilities/dragon_lance_tales"
+      }
+    ]
+  },
+  "can_be_manually_disabled": false,
+  "upgrade": {
+    "experience_cost": {
+      "type": "minecraft:linear",
+      "base": 12.0,
+      "per_level_above_first": 12.0
+    },
+    "maximum_level": 1,
+    "upgrade_type": "dragonsurvival:experience_points"
+  }
+}

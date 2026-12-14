@@ -1,0 +1,973 @@
+{
+  "item.malzeno.moon_sword.lore": [
+    {
+      "start": 20,
+      "text": "charge",
+      "color": "EE822F"
+    },
+    {
+      "start": 89,
+      "text": "Slowness II",
+      "color": "EE822F"
+    },
+    {
+      "start": 105,
+      "text": "30 seconds",
+      "color": "EE822F"
+    }
+  ],
+  "item.malzeno.sun_blade.lore": [
+    {
+      "start": 12,
+      "text": "15%",
+      "color": "EE822F"
+    },
+    {
+      "start": 48,
+      "text": "twice the base damage",
+      "color": "EE822F"
+    },
+    {
+      "start": 99,
+      "text": "15 percentage points",
+      "color": "EE822F"
+    },
+    {
+      "start": 127,
+      "text": "75%",
+      "color": "EE822F"
+    }
+  ],
+  "item.malzeno.mirror_hooks.lore": [
+    {
+      "start": 33,
+      "text": "charge",
+      "color": "EE822F"
+    },
+    {
+      "start": 132,
+      "text": "10%",
+      "color": "EE822F"
+    },
+    {
+      "start": 181,
+      "text": "100%",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.blade.desc": [
+    {
+      "start": 39,
+      "text": "Hold the skill key",
+      "color": "EE822F"
+    },
+    {
+      "start": 111,
+      "text": "Bloodlust",
+      "color": "E54C5E"
+    },
+    {
+      "start": 125,
+      "text": "Immaculate Majesty",
+      "color": "4874CB"
+    },
+    {
+      "start": 226,
+      "text": "Balance",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.shield.desc": [
+    {
+      "start": 69,
+      "text": "Bloodlust",
+      "color": "E54C5E"
+    },
+    {
+      "start": 83,
+      "text": "Immaculate Majesty",
+      "color": "4874CB"
+    },
+    {
+      "start": 162,
+      "text": "Young",
+      "color": "75BD42"
+    }
+  ],
+  "dragon_ability.malzeno.flash_strike.desc": [
+    {
+      "start": 48,
+      "text": "Bloodlust",
+      "color": "E54C5E"
+    },
+    {
+      "start": 61,
+      "text": "Immaculate Majesty",
+      "color": "4874CB"
+    }
+  ],
+  "dragon_ability.malzeno.power_release.desc": [
+    {
+      "start": 11,
+      "text": "Balance",
+      "color": "EE822F"
+    },
+    {
+      "start": 84,
+      "text": "Immaculate Majesty",
+      "color": "4874CB"
+    },
+    {
+      "start": 119,
+      "text": "Bloodlust",
+      "color": "E54C5E"
+    }
+  ],
+  "dragon_ability.malzeno.maiden.desc": [
+    {
+      "start": 187,
+      "text": "Pillar of Creation",
+      "color": "55FFFF"
+    }
+  ],
+  "dragon_ability.malzeno.back_to_dragon.desc": [
+    {
+      "start": 180,
+      "text": "Song of Ruin",
+      "color": "E54C5E"
+    },
+    {
+      "start": 232,
+      "text": "100%",
+      "color": "EE822F"
+    },
+    {
+      "start": 285,
+      "text": "Sun Mark",
+      "color": "E54C5E"
+    },
+    {
+      "start": 297,
+      "text": "Moon Mark",
+      "color": "4874CB"
+    },
+    {
+      "start": 311,
+      "text": "35%",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.moonlight_sonata.desc": [
+    {
+      "start": 31,
+      "text": "Charge",
+      "color": "EE822F"
+    },
+    {
+      "start": 92,
+      "text": "Moon Mark",
+      "color": "4874CB"
+    },
+    {
+      "start": 144,
+      "text": "Balance",
+      "color": "EE822F"
+    },
+    {
+      "start": 335,
+      "text": "Charge",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.sunset_slash.desc": [
+    {
+      "start": 37,
+      "text": "Charge",
+      "color": "EE822F"
+    },
+    {
+      "start": 112,
+      "text": "Sun Mark",
+      "color": "E54C5E"
+    },
+    {
+      "start": 162,
+      "text": "Balance",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_species.malzeno.primordial.altar.desc": [
+    {
+      "start": 1,
+      "text": "Primordial Malzeno",
+      "color": "EE822F"
+    },
+    {
+      "start": 155,
+      "text": "Gaismagorm",
+      "color": "E54C5E"
+    },
+    {
+      "start": 195,
+      "text": "Two forms",
+      "color": "EE822F"
+    },
+    {
+      "start": 301,
+      "text": "Bloodblight",
+      "color": "E54C5E"
+    }
+  ],
+  "dragon_species.malzeno.maiden.altar.desc": [
+    {
+      "start": 1,
+      "text": "Primordial Malzeno",
+      "color": "EE822F"
+    },
+    {
+      "start": 155,
+      "text": "Gaismagorm",
+      "color": "E54C5E"
+    },
+    {
+      "start": 195,
+      "text": "Two forms",
+      "color": "EE822F"
+    },
+    {
+      "start": 301,
+      "text": "Bloodblight",
+      "color": "E54C5E"
+    }
+  ],
+  "dragon_ability.malzeno.heavenly_tyrant.desc": [
+    {
+      "start": 249,
+      "text": "Balance",
+      "color": "EE822F"
+    },
+    {
+      "start": 267,
+      "text": "Balance",
+      "color": "EE822F"
+    },
+    {
+      "start": 281,
+      "text": "2%",
+      "color": "EE822F"
+    },
+    {
+      "start": 284,
+      "text": "5%",
+      "color": "EE822F"
+    },
+    {
+      "start": 287,
+      "text": "7%",
+      "color": "EE822F"
+    },
+    {
+      "start": 290,
+      "text": "10%",
+      "color": "EE822F"
+    },
+    {
+      "start": 294,
+      "text": "13%",
+      "color": "EE822F"
+    },
+    {
+      "start": 298,
+      "text": "18%",
+      "color": "EE822F"
+    },
+    {
+      "start": 324,
+      "text": "Balance",
+      "color": "EE822F"
+    },
+    {
+      "start": 338,
+      "text": "2%",
+      "color": "EE822F"
+    },
+    {
+      "start": 341,
+      "text": "5%",
+      "color": "EE822F"
+    },
+    {
+      "start": 344,
+      "text": "7%",
+      "color": "EE822F"
+    },
+    {
+      "start": 347,
+      "text": "10%",
+      "color": "EE822F"
+    },
+    {
+      "start": 351,
+      "text": "13%",
+      "color": "EE822F"
+    },
+    {
+      "start": 355,
+      "text": "18%",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.blood_awakening.desc": [
+    {
+      "start": 1,
+      "text": "Bloodblight",
+      "color": "E54C5E"
+    },
+    {
+      "start": 86,
+      "text": "5%",
+      "color": "EE822F"
+    },
+    {
+      "start": 89,
+      "text": "4%",
+      "color": "EE822F"
+    },
+    {
+      "start": 92,
+      "text": "3%",
+      "color": "EE822F"
+    },
+    {
+      "start": 95,
+      "text": "2%",
+      "color": "EE822F"
+    },
+    {
+      "start": 98,
+      "text": "1%",
+      "color": "EE822F"
+    },
+    {
+      "start": 118,
+      "text": "Bloodblight",
+      "color": "E54C5E"
+    },
+    {
+      "start": 148,
+      "text": "4%",
+      "color": "EE822F"
+    },
+    {
+      "start": 193,
+      "text": "three times",
+      "color": "EE822F"
+    },
+    {
+      "start": 249,
+      "text": "5%",
+      "color": "EE822F"
+    },
+    {
+      "start": 252,
+      "text": "10%",
+      "color": "EE822F"
+    },
+    {
+      "start": 256,
+      "text": "15%",
+      "color": "EE822F"
+    },
+    {
+      "start": 260,
+      "text": "20%",
+      "color": "EE822F"
+    },
+    {
+      "start": 264,
+      "text": "25%",
+      "color": "EE822F"
+    },
+    {
+      "start": 284,
+      "text": "30 seconds",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.sun_and_moon.desc": [
+    {
+      "start": 1,
+      "text": "Balance",
+      "color": "EE822F"
+    },
+    {
+      "start": 158,
+      "text": "Sun Mark",
+      "color": "E54C5E"
+    },
+    {
+      "start": 170,
+      "text": "Moon Mark",
+      "color": "4874CB"
+    },
+    {
+      "start": 213,
+      "text": "Balance",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.immaculate_scales.desc": [
+    {
+      "start": 5,
+      "text": "30% less physical damage",
+      "color": "4874CB"
+    },
+    {
+      "start": 34,
+      "text": "no fall damage",
+      "color": "4874CB"
+    },
+    {
+      "start": 75,
+      "text": "35% sooner",
+      "color": "4874CB"
+    }
+  ],
+  "dragon_ability.malzeno.hunter_instinct.desc": [
+    {
+      "start": 20,
+      "text": "15%",
+      "color": "EE822F"
+    },
+    {
+      "start": 49,
+      "text": "35% more damage to creatures",
+      "color": "E54C5E"
+    },
+    {
+      "start": 78,
+      "text": "below 35% health",
+      "color": "E54C5E"
+    }
+  ],
+  "dragon_ability.malzeno.terror.desc": [
+    {
+      "start": 107,
+      "text": "10%",
+      "color": "EE822F"
+    },
+    {
+      "start": 132,
+      "text": "10%",
+      "color": "EE822F"
+    }
+  ],
+  "item.malzeno.inactive_qurio.lore": [
+    {
+      "start": 156,
+      "text": "Primordial Malzeno",
+      "color": "EE822F"
+    },
+    {
+      "start": 191,
+      "text": "Balance",
+      "color": "EE822F"
+    }
+  ],
+  "item.malzeno.bunny_dango.lore": [
+    {
+      "start": 167,
+      "text": "Balance",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.maiden_passive.desc": [
+    {
+      "start": 196,
+      "text": "hunters lose your trail",
+      "color": "EE822F"
+    },
+    {
+      "start": 255,
+      "text": "a discount from villagers",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.arcblade_cycle.desc": [
+    {
+      "start": 76,
+      "text": "25%",
+      "color": "EE822F"
+    },
+    {
+      "start": 127,
+      "text": "4 times",
+      "color": "EE822F"
+    },
+    {
+      "start": 171,
+      "text": "50%",
+      "color": "EE822F"
+    },
+    {
+      "start": 228,
+      "text": "Song of Ruin",
+      "color": "E54C5E"
+    },
+    {
+      "start": 247,
+      "text": "Pillar of Creation",
+      "color": "55FFFF"
+    }
+  ],
+  "dragon_ability.malzeno.expensive_stones.desc": [
+    {
+      "start": 69,
+      "text": "longer cooldown",
+      "color": "E54C5E"
+    },
+    {
+      "start": 90,
+      "text": "each hotbar slot cools down separately",
+      "color": "F2BA02"
+    },
+    {
+      "start": 147,
+      "text": "valuable",
+      "color": "EE822F"
+    }
+  ],
+  "effect.malzeno.capital_strangulation.description": [
+    {
+      "start": 62,
+      "text": "5%",
+      "color": "EE822F"
+    },
+    {
+      "start": 113,
+      "text": "40%",
+      "color": "EE822F"
+    }
+  ],
+  "effect.malzeno.asset_depreciation.description": [
+    {
+      "start": 21,
+      "text": "30%",
+      "color": "EE822F"
+    },
+    {
+      "start": 53,
+      "text": "50%",
+      "color": "EE822F"
+    }
+  ],
+  "effect.malzeno.debt_interest.description": [
+    {
+      "start": 12,
+      "text": "1%",
+      "color": "EE822F"
+    },
+    {
+      "start": 66,
+      "text": "1%",
+      "color": "EE822F"
+    },
+    {
+      "start": 76,
+      "text": "5%",
+      "color": "EE822F"
+    }
+  ],
+  "effect.malzeno.hyperinflation.description": [
+    {
+      "start": 9,
+      "text": "80%",
+      "color": "EE822F"
+    },
+    {
+      "start": 42,
+      "text": "75%",
+      "color": "EE822F"
+    },
+    {
+      "start": 63,
+      "text": "50%",
+      "color": "EE822F"
+    }
+  ],
+  "effect.malzeno.legacy_bad_debt.description": [
+    {
+      "start": 45,
+      "text": "25%",
+      "color": "EE822F"
+    }
+  ],
+  "effect.malzeno.liquidity_crisis.description": [
+    {
+      "start": 37,
+      "text": "30%",
+      "color": "EE822F"
+    }
+  ],
+  "effect.malzeno.debt_extension.description": [
+    {
+      "start": 28,
+      "text": "30%",
+      "color": "EE822F"
+    }
+  ],
+  "effect.malzeno.leveraged_liquidation.description": [
+    {
+      "start": 0,
+      "text": "15%",
+      "color": "EE822F"
+    }
+  ],
+  "effect.malzeno.hostile_takeover.description": [
+    {
+      "start": 57,
+      "text": "10%",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.silver_wings.desc": [
+    {
+      "start": 145,
+      "text": "25%",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.sonic_spin.desc": [
+    {
+      "start": 101,
+      "text": "25%",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.blade.desc_shift": [
+    {
+      "start": 57,
+      "text": "Bloodlust",
+      "color": "E54C5E"
+    },
+    {
+      "start": 127,
+      "text": "Bloodblight",
+      "color": "E54C5E"
+    },
+    {
+      "start": 140,
+      "text": "Immaculate Majesty",
+      "color": "4874CB"
+    },
+    {
+      "start": 288,
+      "text": "Bloodlust",
+      "color": "E54C5E"
+    },
+    {
+      "start": 340,
+      "text": "Immaculate Majesty",
+      "color": "4874CB"
+    },
+    {
+      "start": 412,
+      "text": "Slowness II",
+      "color": "EE822F"
+    },
+    {
+      "start": 425,
+      "text": "Charge",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.shield.desc_shift": [
+    {
+      "start": 46,
+      "text": "Bloodlust",
+      "color": "E54C5E"
+    },
+    {
+      "start": 85,
+      "text": "Immaculate Majesty",
+      "color": "4874CB"
+    },
+    {
+      "start": 209,
+      "text": "Bloodlust",
+      "color": "E54C5E"
+    },
+    {
+      "start": 224,
+      "text": "Vicious Barb",
+      "color": "EE822F"
+    },
+    {
+      "start": 254,
+      "text": "Immaculate Majesty",
+      "color": "4874CB"
+    },
+    {
+      "start": 329,
+      "text": "Bloodlust",
+      "color": "E54C5E"
+    },
+    {
+      "start": 402,
+      "text": "Bloodblight",
+      "color": "E54C5E"
+    }
+  ],
+  "dragon_ability.malzeno.flash_strike.desc_shift": [
+    {
+      "start": 1,
+      "text": "Bloodlust",
+      "color": "E54C5E"
+    },
+    {
+      "start": 70,
+      "text": "Bloodblight",
+      "color": "E54C5E"
+    },
+    {
+      "start": 97,
+      "text": "double damage",
+      "color": "EE822F"
+    },
+    {
+      "start": 113,
+      "text": "Immaculate Majesty",
+      "color": "4874CB"
+    },
+    {
+      "start": 192,
+      "text": "3 absorption HP",
+      "color": "EE822F"
+    },
+    {
+      "start": 260,
+      "text": "1.35×",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.power_release.desc_shift": [
+    {
+      "start": 1,
+      "text": "Bloodlust",
+      "color": "E54C5E"
+    },
+    {
+      "start": 17,
+      "text": "Bloodblight",
+      "color": "E54C5E"
+    },
+    {
+      "start": 89,
+      "text": "Bloodblight",
+      "color": "E54C5E"
+    },
+    {
+      "start": 103,
+      "text": "Immaculate Majesty",
+      "color": "4874CB"
+    },
+    {
+      "start": 157,
+      "text": "20%",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.heavenly_tyrant.desc_shift": [
+    {
+      "start": 0,
+      "text": "Balance",
+      "color": "EE822F"
+    },
+    {
+      "start": 62,
+      "text": "Lower Balance",
+      "color": "E54C5E"
+    },
+    {
+      "start": 82,
+      "text": "1.15×",
+      "color": "EE822F"
+    },
+    {
+      "start": 123,
+      "text": "Bloodblight",
+      "color": "E54C5E"
+    },
+    {
+      "start": 139,
+      "text": "5 seconds",
+      "color": "EE822F"
+    },
+    {
+      "start": 160,
+      "text": "Raise Balance",
+      "color": "4874CB"
+    },
+    {
+      "start": 187,
+      "text": "15%",
+      "color": "EE822F"
+    },
+    {
+      "start": 247,
+      "text": "10%",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.expensive_stones.desc_shift": [
+    {
+      "start": 131,
+      "text": "TaCZ",
+      "color": "EE822F"
+    },
+    {
+      "start": 158,
+      "text": "Balance",
+      "color": "EE822F"
+    },
+    {
+      "start": 199,
+      "text": "Balance",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_species.malzeno.primordial_cb.altar.desc": [
+    {
+      "start": 1,
+      "text": "Primordial Malzeno",
+      "color": "EE822F"
+    },
+    {
+      "start": 155,
+      "text": "Gaismagorm",
+      "color": "E54C5E"
+    },
+    {
+      "start": 195,
+      "text": "Two forms",
+      "color": "EE822F"
+    },
+    {
+      "start": 301,
+      "text": "Bloodblight",
+      "color": "E54C5E"
+    }
+  ],
+  "dragon_species.malzeno.maiden_cb.altar.desc": [
+    {
+      "start": 1,
+      "text": "Primordial Malzeno",
+      "color": "EE822F"
+    },
+    {
+      "start": 155,
+      "text": "Gaismagorm",
+      "color": "E54C5E"
+    },
+    {
+      "start": 195,
+      "text": "Two forms",
+      "color": "EE822F"
+    },
+    {
+      "start": 301,
+      "text": "Bloodblight",
+      "color": "E54C5E"
+    }
+  ],
+  "dragon_species.malzeno.primordial_cb.banner.desc": [
+    {
+      "start": 1,
+      "text": "Primordial Malzeno",
+      "color": "EE822F"
+    },
+    {
+      "start": 155,
+      "text": "Gaismagorm",
+      "color": "E54C5E"
+    }
+  ],
+  "effect.malzeno.blood_awakening.description": [
+    {
+      "start": 5,
+      "text": "5%",
+      "color": "EE822F"
+    },
+    {
+      "start": 8,
+      "text": "10%",
+      "color": "EE822F"
+    },
+    {
+      "start": 12,
+      "text": "15%",
+      "color": "EE822F"
+    },
+    {
+      "start": 16,
+      "text": "20%",
+      "color": "EE822F"
+    },
+    {
+      "start": 20,
+      "text": "25%",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.blood_awakening.desc_shift": [
+    {
+      "start": 8,
+      "text": "Bloodlust",
+      "color": "E54C5E"
+    },
+    {
+      "start": 21,
+      "text": "Immaculate Majesty",
+      "color": "4874CB"
+    },
+    {
+      "start": 94,
+      "text": "5%",
+      "color": "EE822F"
+    },
+    {
+      "start": 104,
+      "text": "20%",
+      "color": "EE822F"
+    },
+    {
+      "start": 131,
+      "text": "Balance",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_penalty.malzeno.blood_erosion.desc": [
+    {
+      "start": 53,
+      "text": "Bloodblight",
+      "color": "E54C5E"
+    },
+    {
+      "start": 168,
+      "text": "Bloodblight",
+      "color": "E54C5E"
+    }
+  ],
+  "ability.malzeno.maiden_passive.desc": [
+    {
+      "start": 196,
+      "text": "hunters lose your trail",
+      "color": "EE822F"
+    },
+    {
+      "start": 255,
+      "text": "a discount from villagers",
+      "color": "EE822F"
+    }
+  ]
+}

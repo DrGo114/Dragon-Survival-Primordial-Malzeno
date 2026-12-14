@@ -1,0 +1,8 @@
+{
+  "species": "malzeno:maiden_cb",
+  "model": "malzeno:maiden",
+  "stage": "malzeno:maiden",
+  "parts": {
+    "base": "maiden"
+  }
+}

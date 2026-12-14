@@ -1,0 +1,15 @@
+{
+  "values": [
+    "minecraft:slowness",
+    "minecraft:darkness",
+    {
+      "id": "irons_spellbooks:slowed",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:chilled",
+      "required": false
+    },
+    "dragonsurvival:magic_disabled"
+  ]
+}

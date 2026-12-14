@@ -1,0 +1,24 @@
+{
+  "type": "malzeno:hook_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SDD",
+    "SDS",
+    "BSS"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "B": {
+      "item": "minecraft:breeze_rod"
+    },
+    "S": {
+      "item": "minecraft:netherite_scrap"
+    }
+  },
+  "result": {
+    "id": "malzeno:sun_hook",
+    "count": 1
+  }
+}

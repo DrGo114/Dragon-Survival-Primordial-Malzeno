@@ -1,0 +1,117 @@
+{
+  "block1": {
+    "sounds": [
+      "malzeno:block1"
+    ]
+  },
+  "block2": {
+    "sounds": [
+      "malzeno:block2"
+    ]
+  },
+  "block3": {
+    "sounds": [
+      "malzeno:block3"
+    ]
+  },
+  "boom": {
+    "sounds": [
+      "malzeno:boom"
+    ]
+  },
+  "dragdance": {
+    "sounds": [
+      "malzeno:dragdance"
+    ]
+  },
+  "henshin": {
+    "sounds": [
+      "malzeno:henshin"
+    ]
+  },
+  "henshin_amala": {
+    "sounds": [
+      "malzeno:henshin_amala"
+    ]
+  },
+  "henshin_blood": {
+    "sounds": [
+      "malzeno:henshin_blood"
+    ]
+  },
+  "hookslash": {
+    "sounds": [
+      "malzeno:hookslash"
+    ]
+  },
+  "hookslash1": {
+    "sounds": [
+      "malzeno:hookslash1"
+    ]
+  },
+  "hookslash2": {
+    "sounds": [
+      "malzeno:hookslash2"
+    ]
+  },
+  "sonicboom": {
+    "sounds": [
+      "malzeno:sonicboom"
+    ]
+  },
+  "wetslash1": {
+    "sounds": [
+      "malzeno:wetslash1"
+    ]
+  },
+  "wetslash2": {
+    "sounds": [
+      "malzeno:wetslash2"
+    ]
+  },
+  "wetslash3": {
+    "sounds": [
+      "malzeno:wetslash3"
+    ]
+  },
+  "herald_of_darkness": {
+    "sounds": [
+      "malzeno:herald_of_darkness"
+    ]
+  },
+  "landing_girl": {
+    "sounds": [
+      "malzeno:landing_girl"
+    ]
+  },
+  "landing_dragon": {
+    "sounds": [
+      "malzeno:landing_dragon"
+    ]
+  },
+  "terry_sa2": {
+    "sounds": [
+      "malzeno:terry_sa2"
+    ]
+  },
+  "sa3_explose": {
+    "sounds": [
+      "malzeno:sa3_explose"
+    ]
+  },
+  "maiden_28k": {
+    "sounds": [
+      "malzeno:maiden_28k"
+    ]
+  },
+  "air_crush": {
+    "sounds": [
+      "malzeno:air_crush"
+    ]
+  },
+  "maiden_46p": {
+    "sounds": [
+      "malzeno:maiden_46p"
+    ]
+  }
+}

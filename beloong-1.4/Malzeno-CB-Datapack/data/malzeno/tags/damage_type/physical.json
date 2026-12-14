@@ -1,0 +1,28 @@
+{
+  "values": [
+    "#minecraft:is_projectile",
+    "#minecraft:is_explosion",
+    "minecraft:player_attack",
+    "minecraft:mob_attack",
+    "minecraft:mob_attack_no_aggro",
+    "minecraft:sting",
+    "minecraft:cactus",
+    "minecraft:sweet_berry_bush",
+    "minecraft:fly_into_wall",
+    "minecraft:falling_block",
+    "minecraft:falling_anvil",
+    "minecraft:cramming",
+    "minecraft:falling_stalactite",
+    "minecraft:stalagmite",
+    "malzeno:skill",
+    "malzeno:charged_throw",
+    {
+      "id": "minecraft:mace_smash",
+      "required": false
+    },
+    {
+      "id": "#tacz:bullets",
+      "required": false
+    }
+  ]
+}

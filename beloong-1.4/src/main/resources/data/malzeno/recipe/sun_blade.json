@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " NF",
+    "NFN",
+    "LN "
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "F": {
+      "item": "minecraft:fire_charge"
+    },
+    "L": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "id": "malzeno:sun_blade",
+    "count": 1
+  }
+}

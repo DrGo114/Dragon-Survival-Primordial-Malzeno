@@ -1,0 +1,55 @@
+{
+  "activation": {
+    "activation_type": "dragonsurvival:passive"
+  },
+  "actions": [],
+  "icon": {
+    "texture_entries": [
+      {
+        "from_level": 0,
+        "texture_resource": "malzeno:abilities/heavenly_tyrant_lv0"
+      },
+      {
+        "from_level": 1,
+        "texture_resource": "malzeno:abilities/heavenly_tyrant_lv1"
+      },
+      {
+        "from_level": 2,
+        "texture_resource": "malzeno:abilities/heavenly_tyrant_lv2"
+      },
+      {
+        "from_level": 3,
+        "texture_resource": "malzeno:abilities/heavenly_tyrant_lv3"
+      },
+      {
+        "from_level": 4,
+        "texture_resource": "malzeno:abilities/heavenly_tyrant_lv4"
+      },
+      {
+        "from_level": 5,
+        "texture_resource": "malzeno:abilities/heavenly_tyrant_lv5"
+      },
+      {
+        "from_level": 6,
+        "texture_resource": "malzeno:abilities/heavenly_tyrant_lv6"
+      }
+    ]
+  },
+  "can_be_manually_disabled": false,
+  "upgrade": {
+    "experience_cost": {
+      "type": "minecraft:lookup",
+      "values": [
+        7,
+        27,
+        55,
+        91,
+        135,
+        187
+      ],
+      "fallback": 187
+    },
+    "maximum_level": 6,
+    "upgrade_type": "dragonsurvival:experience_points"
+  }
+}

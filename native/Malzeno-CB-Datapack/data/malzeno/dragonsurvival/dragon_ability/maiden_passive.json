@@ -1,0 +1,15 @@
+{
+  "activation": {
+    "activation_type": "dragonsurvival:passive"
+  },
+  "actions": [],
+  "icon": {
+    "texture_entries": [
+      {
+        "from_level": 0,
+        "texture_resource": "malzeno:abilities/maiden"
+      }
+    ]
+  },
+  "can_be_manually_disabled": false
+}

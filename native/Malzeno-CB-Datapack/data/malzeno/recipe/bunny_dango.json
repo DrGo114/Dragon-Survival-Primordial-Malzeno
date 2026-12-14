@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HMT",
+    "HMT",
+    "BBB"
+  ],
+  "key": {
+    "H": {
+      "item": "minecraft:hay_block"
+    },
+    "M": {
+      "item": "minecraft:milk_bucket"
+    },
+    "T": {
+      "item": "minecraft:torchflower"
+    },
+    "B": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "id": "malzeno:bunny_dango",
+    "count": 1
+  }
+}

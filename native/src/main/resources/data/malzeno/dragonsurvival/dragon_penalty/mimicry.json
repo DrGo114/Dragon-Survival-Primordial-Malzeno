@@ -1,0 +1,10 @@
+{
+  "effect": {
+    "penalty_type": "dragonsurvival:informational"
+  },
+  "icon": "malzeno:penalties/mimicry",
+  "trigger": {
+    "penalty_trigger": "dragonsurvival:instant",
+    "trigger_rate": 1
+  }
+}

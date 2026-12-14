@@ -1,0 +1,8 @@
+{
+  "species": "malzeno:primordial",
+  "model": "malzeno:primordial",
+  "stage": "dragonsurvival:ancient",
+  "parts": {
+    "base": "primordial"
+  }
+}

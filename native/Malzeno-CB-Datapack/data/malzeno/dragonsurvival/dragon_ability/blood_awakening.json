@@ -1,0 +1,49 @@
+{
+  "activation": {
+    "activation_type": "dragonsurvival:passive"
+  },
+  "actions": [],
+  "icon": {
+    "texture_entries": [
+      {
+        "from_level": 0,
+        "texture_resource": "malzeno:abilities/blood_awakening_lv0"
+      },
+      {
+        "from_level": 1,
+        "texture_resource": "malzeno:abilities/blood_awakening_lv1"
+      },
+      {
+        "from_level": 2,
+        "texture_resource": "malzeno:abilities/blood_awakening_lv2"
+      },
+      {
+        "from_level": 3,
+        "texture_resource": "malzeno:abilities/blood_awakening_lv3"
+      },
+      {
+        "from_level": 4,
+        "texture_resource": "malzeno:abilities/blood_awakening_lv4"
+      },
+      {
+        "from_level": 5,
+        "texture_resource": "malzeno:abilities/blood_awakening_lv5"
+      }
+    ]
+  },
+  "can_be_manually_disabled": false,
+  "upgrade": {
+    "experience_cost": {
+      "type": "minecraft:clamped",
+      "value": {
+        "type": "minecraft:linear",
+        "base": 0.0,
+        "per_level_above_first": 2.0
+      },
+      "min": 1,
+      "max": 8
+    },
+    "maximum_level": 5,
+    "upgrade_type": "dragonsurvival:experience_points"
+  }
+}

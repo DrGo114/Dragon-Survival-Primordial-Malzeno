@@ -1,0 +1,11 @@
+{
+  "emotes": [
+    {
+      "animation_key": "emoji_RatDance",
+      "blend": false,
+      "can_move": false,
+      "loops": false,
+      "duration": 720
+    }
+  ]
+}

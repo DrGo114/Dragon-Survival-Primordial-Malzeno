@@ -1,0 +1,115 @@
+{
+  "emotes": [
+    {
+      "animation_key": "bite",
+      "blend": true,
+      "can_move": true,
+      "duration": 8
+    },
+    {
+      "animation_key": "eat_item_left",
+      "blend": true,
+      "can_move": true,
+      "loops": true,
+      "duration": 8
+    },
+    {
+      "animation_key": "sit",
+      "can_move": true,
+      "loops": true,
+      "duration": 28
+    },
+    {
+      "animation_key": "sit_on_magic_source",
+      "can_move": true,
+      "loops": true,
+      "duration": 28
+    },
+    {
+      "animation_key": "sleep_left",
+      "can_move": true,
+      "loops": true,
+      "duration": -1
+    },
+    {
+      "animation_key": "swim_fast",
+      "can_move": true,
+      "loops": true,
+      "duration": 20
+    },
+    {
+      "animation_key": "fly_land",
+      "can_move": true,
+      "loops": true,
+      "duration": 15
+    },
+    {
+      "animation_key": "fly_soaring",
+      "can_move": true,
+      "loops": true,
+      "duration": 8
+    },
+    {
+      "animation_key": "fly",
+      "can_move": true,
+      "loops": true,
+      "duration": 15
+    },
+    {
+      "animation_key": "emoji_HeraldOfDarkness",
+      "blend": false,
+      "can_move": false,
+      "loops": false,
+      "duration": 2678
+    },
+    {
+      "animation_key": "emoji_agree",
+      "blend": false,
+      "can_move": false,
+      "loops": false,
+      "duration": 30
+    },
+    {
+      "animation_key": "emoji_clap",
+      "blend": false,
+      "can_move": false,
+      "loops": false,
+      "duration": 30
+    },
+    {
+      "animation_key": "emoji_hellothere",
+      "blend": false,
+      "can_move": false,
+      "loops": false,
+      "duration": 30
+    },
+    {
+      "animation_key": "emoji_letsgoooo",
+      "blend": false,
+      "can_move": false,
+      "loops": false,
+      "duration": 20
+    },
+    {
+      "animation_key": "emoji_showweapon_DualHook",
+      "blend": false,
+      "can_move": false,
+      "loops": false,
+      "duration": 100
+    },
+    {
+      "animation_key": "emoji_showweapon_SunsetBlade",
+      "blend": false,
+      "can_move": false,
+      "loops": false,
+      "duration": 100
+    },
+    {
+      "animation_key": "emoji_showweapon_moonlightsword",
+      "blend": false,
+      "can_move": false,
+      "loops": false,
+      "duration": 100
+    }
+  ]
+}

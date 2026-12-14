@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "preview_fps": 24,
+  "texture_alpha": "straight",
+  "palette": [
+    "#FFFFFF",
+    "#D5EAF5",
+    "#8ABCD8"
+  ],
+  "assets": [
+    {
+      "asset_id": "fx_charge_airburst",
+      "asset_type": "rgba_png_sequence",
+      "resource_path": "cb_vfx_cb_vfx_1_minecraf:textures/vfx/charge_moves/fx_charge_airburst_{frame:02d}.png",
+      "texture_path": "cb_vfx_cb_vfx_1_minecraf:textures/vfx/charge_moves/fx_charge_airburst_{frame:02d}.png",
+      "frame_count": 8,
+      "frame_width": 128,
+      "frame_height": 128,
+      "local_forward_axis": null,
+      "pivot": {
+        "units": "pixels",
+        "origin": "top_left",
+        "coordinates": [
+          64,
+          64
+        ]
+      },
+      "frame_start": 0,
+      "preview_fps": 24,
+      "recommended_blend_mode": "source_alpha_over"
+    },
+    {
+      "asset_id": "fx_charge_speedline",
+      "asset_type": "rgba_png_sequence",
+      "resource_path": "cb_vfx_cb_vfx_1_minecraf:textures/vfx/charge_moves/fx_charge_speedline_{frame:02d}.png",
+      "texture_path": "cb_vfx_cb_vfx_1_minecraf:textures/vfx/charge_moves/fx_charge_speedline_{frame:02d}.png",
+      "frame_count": 6,
+      "frame_width": 64,
+      "frame_height": 64,
+      "local_forward_axis": "+X",
+      "pivot": {
+        "units": "pixels",
+        "origin": "top_left",
+        "coordinates": [
+          32,
+          32
+        ]
+      },
+      "frame_start": 0,
+      "preview_fps": 24,
+      "recommended_blend_mode": "source_alpha_over"
+    },
+    {
+      "asset_id": "fx_28k_dive_cone",
+      "asset_type": "transparent_obj_mesh",
+      "resource_path": "cb_vfx_cb_vfx_1_minecraf:models/vfx/charge_moves/fx_28k_dive_cone.obj",
+      "frame_count": 1,
+      "frame_width": 128,
+      "frame_height": 128,
+      "texture_path": "cb_vfx_cb_vfx_1_minecraf:textures/vfx/charge_moves/fx_28k_dive_cone_tex.png",
+      "local_forward_axis": "-Y",
+      "pivot": {
+        "units": "model_units",
+        "coordinates": [
+          0,
+          0,
+          0
+        ]
+      },
+      "radial_sides": 12,
+      "longitudinal_segments": 4,
+      "texture_address_mode": {
+        "u": "repeat",
+        "v": "repeat"
+      },
+      "model_units_per_block": 16,
+      "preview_fps": 24,
+      "recommended_blend_mode": "source_alpha_over"
+    },
+    {
+      "asset_id": "fx_28k_ground_ring",
+      "asset_type": "rgba_png_sequence",
+      "resource_path": "cb_vfx_cb_vfx_1_minecraf:textures/vfx/charge_moves/fx_28k_ground_ring_{frame:02d}.png",
+      "texture_path": "cb_vfx_cb_vfx_1_minecraf:textures/vfx/charge_moves/fx_28k_ground_ring_{frame:02d}.png",
+      "frame_count": 8,
+      "frame_width": 128,
+      "frame_height": 128,
+      "local_forward_axis": "+Y",
+      "pivot": {
+        "units": "pixels",
+        "origin": "top_left",
+        "coordinates": [
+          64,
+          64
+        ]
+      },
+      "frame_start": 0,
+      "preview_fps": 24,
+      "recommended_blend_mode": "source_alpha_over"
+    },
+    {
+      "asset_id": "fx_46p_helix_strip",
+      "asset_type": "rgba_png_strip",
+      "resource_path": "cb_vfx_cb_vfx_1_minecraf:textures/vfx/charge_moves/fx_46p_helix_strip.png",
+      "frame_count": 1,
+      "frame_width": 128,
+      "frame_height": 32,
+      "texture_path": "cb_vfx_cb_vfx_1_minecraf:textures/vfx/charge_moves/fx_46p_helix_strip.png",
+      "local_forward_axis": null,
+      "pivot": {
+        "units": "pixels",
+        "origin": "top_left",
+        "coordinates": [
+          64,
+          16
+        ]
+      },
+      "texture_address_mode": {
+        "u": "repeat",
+        "v": "clamp"
+      },
+      "texture_flow_axis": "+U",
+      "preview_fps": 24,
+      "recommended_blend_mode": "source_alpha_over"
+    },
+    {
+      "asset_id": "fx_46p_nose_cone",
+      "asset_type": "transparent_obj_mesh",
+      "resource_path": "cb_vfx_cb_vfx_1_minecraf:models/vfx/charge_moves/fx_46p_nose_cone.obj",
+      "frame_count": 1,
+      "frame_width": 128,
+      "frame_height": 128,
+      "texture_path": "cb_vfx_cb_vfx_1_minecraf:textures/vfx/charge_moves/fx_46p_nose_cone_tex.png",
+      "local_forward_axis": "+Z",
+      "pivot": {
+        "units": "model_units",
+        "coordinates": [
+          0,
+          0,
+          0
+        ]
+      },
+      "radial_sides": 16,
+      "longitudinal_segments": 4,
+      "texture_address_mode": {
+        "u": "repeat",
+        "v": "repeat"
+      },
+      "model_units_per_block": 16,
+      "preview_fps": 24,
+      "recommended_blend_mode": "source_alpha_over"
+    }
+  ],
+  "animation_reference": {
+    "skill0_28k": 0.5,
+    "skill0_2KK": 0.42,
+    "skill0_2kk_fallloop": 0.5,
+    "skill0_2kkhitground": 0.33,
+    "46P": {
+      "animation_id": null,
+      "duration_seconds": 0.75,
+      "status": "not_found_in_available_repository"
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "malzeno:item/moon_sword"
+  },
+  "base": {
+    "loader": "neoforge:obj",
+    "model": "malzeno:models/item/moon_sword.obj",
+    "automatic_culling": false,
+    "flip_v": false,
+    "emissive_ambient": false,
+    "textures": {
+      "particle": "malzeno:item/moon_sword"
+    },
+    "display": {
+      "ground": {
+        "rotation": [
+          0,
+          0,
+          -45
+        ],
+        "translation": [
+          0,
+          1,
+          0
+        ],
+        "scale": [
+          0.33,
+          0.33,
+          0.33
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          180,
+          45
+        ],
+        "translation": [
+          0,
+          -4,
+          0
+        ],
+        "scale": [
+          0.46,
+          0.46,
+          0.46
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          0,
+          -90,
+          10
+        ],
+        "translation": [
+          0,
+          -1.5,
+          -0.5
+        ],
+        "scale": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      "firstperson_righthand": {
+        "rotation": [
+          0,
+          -90,
+          -20
+        ],
+        "translation": [
+          1.13,
+          -1,
+          0
+        ],
+        "scale": [
+          0.52,
+          0.52,
+          0.52
+        ]
+      },
+      "thirdperson_lefthand": {
+        "rotation": [
+          0,
+          90,
+          -10
+        ],
+        "translation": [
+          0,
+          -1.5,
+          -0.5
+        ],
+        "scale": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      "firstperson_lefthand": {
+        "rotation": [
+          0,
+          90,
+          20
+        ],
+        "translation": [
+          1.13,
+          -1,
+          0
+        ],
+        "scale": [
+          0.52,
+          0.52,
+          0.52
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "textures": {
+        "icon": "malzeno:item/moon_sword",
+        "particle": "malzeno:item/moon_sword"
+      },
+      "gui_light": "front",
+      "elements": [
+        {
+          "from": [
+            0,
+            0,
+            7.95
+          ],
+          "to": [
+            16,
+            16,
+            8.05
+          ],
+          "faces": {
+            "south": {
+              "texture": "#icon",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "north": {
+              "texture": "#icon",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

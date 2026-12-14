@@ -1,0 +1,9 @@
+{
+  "key": "primordial",
+  "texture": "malzeno:textures/dragon/primordial.png",
+  "average_hue": 0,
+  "applicable_species": [
+    "malzeno:primordial_cb"
+  ],
+  "is_colorable": true
+}

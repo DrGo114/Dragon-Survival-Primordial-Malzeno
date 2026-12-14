@@ -1,0 +1,10 @@
+{
+  "effect": {
+    "penalty_type": "dragonsurvival:informational"
+  },
+  "icon": "malzeno:penalties/blood_erosion",
+  "trigger": {
+    "penalty_trigger": "dragonsurvival:instant",
+    "trigger_rate": 1
+  }
+}

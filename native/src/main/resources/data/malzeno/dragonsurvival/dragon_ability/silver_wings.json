@@ -1,0 +1,55 @@
+{
+  "actions": [
+    {
+      "target_selection": {
+        "applied_effects": {
+          "entity_effect": [
+            {
+              "effect_type": "dragonsurvival:flight",
+              "icon": "dragonsurvival:textures/ability_effect/cave_dragon_wings.png",
+              "level_requirement": 1
+            },
+            {
+              "effect_type": "dragonsurvival:modifier",
+              "modifiers": [
+                {
+                  "base": {
+                    "id": "malzeno:silver_wingblade_flight",
+                    "is_hidden": true,
+                    "should_remove_automatically": true
+                  },
+                  "modifiers": [
+                    {
+                      "attribute": "dragonsurvival:flight_speed",
+                      "amount": 0.25,
+                      "operation": "add_multiplied_total"
+                    },
+                    {
+                      "attribute": "dragonsurvival:flight_stamina",
+                      "amount": 0.25,
+                      "operation": "add_multiplied_total"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "targeting_mode": "allies_and_self"
+        },
+        "target_type": "dragonsurvival:self"
+      }
+    }
+  ],
+  "activation": {
+    "activation_type": "dragonsurvival:passive"
+  },
+  "icon": {
+    "texture_entries": [
+      {
+        "from_level": 0,
+        "texture_resource": "malzeno:abilities/silver_wing"
+      }
+    ]
+  },
+  "can_be_manually_disabled": false
+}
