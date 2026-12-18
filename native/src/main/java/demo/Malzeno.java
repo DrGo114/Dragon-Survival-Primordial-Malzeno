@@ -517,7 +517,7 @@ public class Malzeno {
   s.action=key;s.age=0;s.form=form(p);if(s.form.equals("blood_erosion")&&FormIds.owns(p))Passives.selfBloodblight(p,100);s.hits.clear();s.veinKeys.clear();s.transmitted=List.of();s.launched.clear();s.healed=0;s.fxOrdinal=0;s.fxWindow=-1;s.aggressive=negative(p);var v=variant(key,s.form);if(v.has("animation")&&!v.get("animation").isJsonNull())anim(p,v.get("animation").getAsString());if(s.form.equals("normal")&&species(p).equals("malzeno:primordial")&&!Set.of("power_release","back_to_dragon").contains(key)){int change=s.aggressive?-10:10;if(Options.level(p,"sun_and_moon")>0&&(s.aggressive?p.level().isDay():p.level().isNight()))change+=s.aggressive?-2:2;bal(p,bal(p)+change);if(s.aggressive)Passives.selfBloodblight(p,100);}}
  static void cast(ServerPlayer p,String key){
   String id=species(p);if(!id.startsWith("malzeno:"))return;if(HiddenUltimate.locked(p))return;State s=state(p);long now=p.level().getGameTime();
-  boolean girl=id.equals("malzeno:maiden");if(girl!=Set.of("back_to_dragon","moonlight_sonata","sunset_slash","mirror_stance").contains(key))return;
+  boolean girl=id.equals("malzeno:maiden");if(!key.equals("settings")&&girl!=Set.of("back_to_dragon","moonlight_sonata","sunset_slash","mirror_stance").contains(key))return;
   String cdKey=(key.equals("blade")||key.equals("shield"))?"malzeno:"+key:key;
   // 退出形态不受冷却限制：已经在无垢/血气状态时，再按一次就该回到常态
   if(key.equals("power_release")&&!form(p).equals("normal")){
@@ -1197,7 +1197,7 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
      try{nuke(p,s.superArcStacks);}
      finally{ArcbladeCycle.finishSuper(p,s);}
      vein(p,Math.max(0,vein(p)-6));
-     int b=bal(p);int nb=Integer.signum(b)*Math.max(0,Math.abs(b)-50);bal(p,nb);
+     int b=bal(p);int nb=Integer.signum(b)*Math.max(0,Math.abs(b)-40);bal(p,nb);
      if(nb==0){s.holdEmpower=true;s.terminatedThisCast=true;}
     }
     if(age>=40&&age<45)descendEntity(p,6.875-(age-39)*(5.625/6.0));

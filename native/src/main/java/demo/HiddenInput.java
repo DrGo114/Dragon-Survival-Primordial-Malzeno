@@ -50,7 +50,7 @@ public final class HiddenInput {
             reset();
             activeForm = form;
         }
-        if (!FormIds.owns(form) || mc.screen != null || !mc.player.isAlive() || mc.player.isSpectator()) {
+        if (!FormIds.owns(form) || BranchInput.shieldFire(mc) || mc.screen != null || !mc.player.isAlive() || mc.player.isSpectator()) {
             reset();
             return;
         }
@@ -167,7 +167,7 @@ public final class HiddenInput {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onClick(InputEvent.InteractionKeyMappingTriggered event) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.screen != null || !owns(mc)) return;
+        if (mc.player == null || mc.screen != null || !owns(mc) || BranchInput.shieldFire(mc)) return;
         if (event.isAttack() || event.isUseItem()) {
             if (mc.player.tickCount <= suppressUntil) {
                 event.setSwingHand(false);

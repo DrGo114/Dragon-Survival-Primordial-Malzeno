@@ -5,13 +5,13 @@
     "malzeno:shield",
     "malzeno:flash_strike",
     "malzeno:power_release",
-    "malzeno:settings",
     "malzeno:maiden",
     "malzeno:silver_wings",
     "malzeno:sonic_spin",
     "malzeno:back_to_dragon",
     "malzeno:moonlight_sonata",
     "malzeno:sunset_slash",
-    "malzeno:mirror_stance"
+    "malzeno:mirror_stance",
+    "malzeno:settings"
   ]
 }

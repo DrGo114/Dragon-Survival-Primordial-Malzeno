@@ -11,7 +11,8 @@ public final class MalzenoConfigScreen extends Screen {
     private final int balance;
     private boolean reverse, impactFlash, draggingBar;
     private int boxX,boxY,boxW,boxH,top,view,scroll,grab;
-    private final Button[] rows=new Button[4];
+    private final Button[] rows=new Button[10];
+    private int binding=-1;
 
     public MalzenoConfigScreen(int balance, boolean reverse, boolean impactFlash) {
         super(Component.translatable("malzeno.panel.title"));
@@ -34,7 +35,7 @@ public final class MalzenoConfigScreen extends Screen {
 
     @Override protected void init() {
         boxW=Math.min(460,width-24);
-        boxH=Math.min(showHidden?320:186,height-16);
+        boxH=Math.min(showHidden?476:342,height-16);
         boxX=(width-boxW)/2; boxY=(height-boxH)/2;
         top=boxY+44; view=Math.max(1,boxH-54); draggingBar=false;
         addRenderableWidget(Button.builder(Component.literal("×"), b -> onClose())
@@ -54,10 +55,26 @@ public final class MalzenoConfigScreen extends Screen {
             Diag.setEnabled(!Diag.enabled());
             b.setMessage(label("probe",Diag.enabled()));
         });
+        rows[4]=row(label("shield_fire",BranchKeys.shieldFire), b -> {
+            BranchKeys.shieldFire=!BranchKeys.shieldFire;
+            BranchKeys.save();
+            b.setMessage(label("shield_fire",BranchKeys.shieldFire));
+        });
+        for (int i=0;i<4;i++) {
+            int slot=i;
+            rows[5+i]=row(BranchKeys.label(i), b -> {
+                binding=slot;
+                b.setMessage(Component.translatable("malzeno.panel.listen"));
+            });
+        }
+        rows[9]=row(Component.translatable("malzeno.panel.reset_keys"), b -> {
+            BranchKeys.reset();
+            rebuildWidgets();
+        });
         moveTo(scroll);
     }
 
-    private int content(){ return showHidden?266:132; }
+    private int content(){ return showHidden?422:288; }
     private int limit(){ return Math.max(0,content()-view); }
     private int barX(){ return boxX+boxW-10; }
     private int thumb(){ return Math.max(14,view*view/content()); }
@@ -74,6 +91,13 @@ public final class MalzenoConfigScreen extends Screen {
     }
 
     @Override public boolean keyPressed(int key,int scan,int mods){
+        if(binding>=0){
+            if(key==-1) return true;
+            if(key!=256) BranchKeys.bind(binding,com.mojang.blaze3d.platform.InputConstants.getKey(key,scan));
+            binding=-1;
+            rebuildWidgets();
+            return true;
+        }
         if(limit()>0 && (key==266 || key==267)){
             moveTo(scroll+(key==266?-1:1)*Math.max(26,view-26));
             return true;
@@ -81,11 +105,18 @@ public final class MalzenoConfigScreen extends Screen {
         return super.keyPressed(key,scan,mods);
     }
     @Override public boolean mouseScrolled(double x,double y,double dx,double dy){
+        if(binding>=0)return true;
         if(limit()==0 || dy==0)return super.mouseScrolled(x,y,dx,dy);
         moveTo(scroll-(int)Math.copySign(Math.max(1,Math.round(Math.abs(dy)*26)),dy));
         return true;
     }
     @Override public boolean mouseClicked(double x,double y,int button){
+        if(binding>=0){
+            BranchKeys.bind(binding,com.mojang.blaze3d.platform.InputConstants.Type.MOUSE.getOrCreate(button));
+            binding=-1;
+            rebuildWidgets();
+            return true;
+        }
         if(button==0 && limit()>0 && x>=barX()-4 && x<=barX()+7 && y>=top && y<top+view){
             draggingBar=true;
             grab=y>=barY()&&y<barY()+thumb()?(int)y-barY():thumb()/2;
@@ -120,7 +151,7 @@ public final class MalzenoConfigScreen extends Screen {
         rows[3].setMessage(label("probe",Diag.enabled()));
         super.render(g,x,y,dt);
         g.enableScissor(boxX+10,top,boxX+boxW-14,top+view);
-        int pos=top+104-scroll;
+        int pos=top+26*rows.length-scroll;
         g.drawString(font,Component.translatable("malzeno.panel.local"),boxX+16,pos,GREY);
         g.drawString(font,"logs/malzeno-diag.log",boxX+16,pos+13,Diag.enabled()?GOLD:GREY);
         if(showHidden){

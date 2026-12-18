@@ -1,43 +1,133 @@
 package demo;
+
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.bus.api.*;
-import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.*;
+import org.lwjgl.glfw.GLFW;
 
 @EventBusSubscriber(modid="malzeno",value=Dist.CLIENT)
 public class BranchInput {
- private static boolean ctrlDown;
- private static String serverReady="";
- private static String pressedSide="";
- static void setReady(String skill){serverReady=skill;}
- @SubscribeEvent public static void disconnect(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut event){serverReady="";ctrlDown=false;pressedSide="";}
- @SubscribeEvent public static void onTick(net.neoforged.neoforge.client.event.ClientTickEvent.Post e){
-  var mc=Minecraft.getInstance();
-  boolean down=net.minecraft.client.gui.screens.Screen.hasControlDown();
-  if(down&&!ctrlDown&&mc.player!=null&&mc.screen==null)mc.player.connection.sendCommand("malzenorelease");
-  ctrlDown=down;
-  if(!pressedSide.isEmpty()){
-   if(mc.player==null){pressedSide="";return;}
-   String ready=serverReady.isEmpty()?Malzeno.casting(mc.player):serverReady;
-   boolean branchReady=BranchReady.supports(ready);
-   boolean held=pressedSide.equals("left")?mc.options.keyAttack.isDown():mc.options.keyUse.isDown();
-   if(!branchReady||!held){
-    if(branchReady)mc.player.connection.sendCommand("malzenobranch "+pressedSide+" stop");
-    pressedSide="";
-   }
-  }
- }
- @SubscribeEvent(priority=EventPriority.HIGHEST)
- public static void onClick(InputEvent.InteractionKeyMappingTriggered event){
-  var mc=Minecraft.getInstance();if(mc.screen!=null||mc.player==null||!(event.isAttack()||event.isUseItem()))return;
-  String ready=serverReady.isEmpty()?Malzeno.casting(mc.player):serverReady;
-  if(!BranchReady.supports(ready))return;
-  event.setSwingHand(false);event.setCanceled(true);
-  if(event.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND){
-   String side=event.isAttack()?"left":"right";
-   mc.player.connection.sendCommand("malzenobranch "+side+" press");
-   pressedSide=side;
-  }
- }
+    private static boolean ctrlDown;
+    private static String serverReady="";
+    private static int pressed=-1;
+
+    static void setReady(String skill) { serverReady=skill; }
+
+    private static boolean ranged(ItemStack item) {
+        return !item.isEmpty() && (item.getItem() instanceof CrossbowItem || TaczCompat.isGun(item));
+    }
+
+    private static String ready(Minecraft mc) {
+        if (mc.player==null || !FormIds.PRIMORDIAL.equals(FormIds.species(mc.player))) return "";
+        return serverReady.isEmpty() ? Malzeno.casting(mc.player) : serverReady;
+    }
+
+    static boolean shieldFire(Minecraft mc) {
+        return BranchKeys.shieldFire && "malzeno:shield".equals(ready(mc))
+            && (ranged(mc.player.getMainHandItem()) || ranged(mc.player.getOffhandItem()));
+    }
+
+    private static int activePair(Minecraft mc) {
+        if (mc.screen!=null || !mc.isWindowActive() || mc.player==null || !mc.player.isAlive()
+                || mc.player.isSpectator()) return -1;
+        return switch (ready(mc)) {
+            case "malzeno:blade" -> 0;
+            case "malzeno:shield" -> shieldFire(mc) ? -1 : 2;
+            default -> -1;
+        };
+    }
+
+    private static void send(Minecraft mc,String action) {
+        mc.player.connection.sendCommand("malzenobranch "+(pressed%2==0?"left ":"right ")+action);
+    }
+
+    private static boolean press(Minecraft mc,InputConstants.Key key) {
+        int pair=activePair(mc);
+        if (pair<0) return false;
+        for (int i=pair;i<pair+2;i++) {
+            if (!BranchKeys.key(i).equals(key)) continue;
+            if (pressed<0) {
+                pressed=i;
+                send(mc,"press");
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @SubscribeEvent public static void disconnect(ClientPlayerNetworkEvent.LoggingOut event) {
+        serverReady=""; ctrlDown=false; pressed=-1;
+    }
+
+    @SubscribeEvent public static void tick(ClientTickEvent.Post e) {
+        var mc=Minecraft.getInstance();
+        boolean down=net.minecraft.client.gui.screens.Screen.hasControlDown();
+        if (down && !ctrlDown && mc.player!=null && mc.screen==null)
+            mc.player.connection.sendCommand("malzenorelease");
+        ctrlDown=down;
+        if (pressed<0) return;
+        if (mc.player==null) { pressed=-1; return; }
+        if (activePair(mc)!=(pressed & ~1)) {
+            send(mc,"cancel");
+            pressed=-1;
+            return;
+        }
+        var key=BranchKeys.key(pressed);
+        long window=mc.getWindow().getWindow();
+        boolean held=key.getType()==InputConstants.Type.MOUSE
+            ? GLFW.glfwGetMouseButton(window,key.getValue())==GLFW.GLFW_PRESS
+            : InputConstants.isKeyDown(window,key.getValue());
+        if (!held) {
+            send(mc,"stop");
+            pressed=-1;
+        }
+    }
+
+    @SubscribeEvent public static void keyboard(InputEvent.Key event) {
+        if (event.getAction()==GLFW.GLFW_PRESS && event.getKey()!=GLFW.GLFW_KEY_UNKNOWN)
+            press(Minecraft.getInstance(),InputConstants.getKey(event.getKey(),event.getScanCode()));
+    }
+
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void mouse(InputEvent.MouseButton.Pre event) {
+        if (event.getAction()==GLFW.GLFW_PRESS
+                && press(Minecraft.getInstance(),InputConstants.Type.MOUSE.getOrCreate(event.getButton())))
+            event.setCanceled(true);
+    }
+
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void onClick(InputEvent.InteractionKeyMappingTriggered event) {
+        if (!(event.isAttack() || event.isUseItem())) return;
+        var mc=Minecraft.getInstance();
+        int pair=activePair(mc);
+        if (pair<0) return;
+        var key=event.getKeyMapping().getKey();
+        if (key.equals(BranchKeys.key(pair)) || key.equals(BranchKeys.key(pair+1))) {
+            event.setSwingHand(false);
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent public static void hint(ClientChatReceivedEvent.System event) {
+        if (!event.isOverlay() || !(event.getMessage().getContents() instanceof TranslatableContents text)) return;
+        int pair=switch(text.getKey()) {
+            case "malzeno.ui.blade" -> 0;
+            case "malzeno.ui.shield" -> 2;
+            default -> -1;
+        };
+        if (pair<0) return;
+        if (pair==2 && shieldFire(Minecraft.getInstance())) {
+            event.setMessage(Component.translatable("malzeno.panel.firing"));
+        } else {
+            event.setMessage(Component.empty().append(BranchKeys.label(pair)).append(" | ")
+                .append(BranchKeys.label(pair+1)).withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
+    }
 }

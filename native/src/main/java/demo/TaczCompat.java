@@ -34,6 +34,10 @@ public final class TaczCompat {
         } catch (Throwable t) { return null; }
     }
 
+    static boolean isGun(ItemStack stack) {
+        return present() && cIGun.isInstance(stack.getItem());
+    }
+
     static String gunId(ItemStack stack) {
         if (!present()) return null;
         Object g = gun(stack);
