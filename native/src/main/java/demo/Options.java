@@ -33,7 +33,6 @@ final class Options {
     }
     static void register(RegisterCommandsEvent e){
         var cmd=Commands.literal("malzeno").requires(src->src.getEntity() instanceof ServerPlayer p&&Malzeno.species(p).startsWith("malzeno:"));
-        cmd.then(Commands.literal("status").executes(ctx->{var p=ctx.getSource().getPlayerOrException();var s=Malzeno.state(p);ctx.getSource().sendSuccess(()->Component.literal(Malzeno.species(p)+" / "+Malzeno.form(p)+" / "+s.action+" / balance "+Malzeno.bal(p)),false);return 1;}));
         cmd.then(Commands.literal("reverse").executes(ctx->{var p=ctx.getSource().getPlayerOrException();var d=p.getPersistentData();d.putBoolean("mz_reverse",!d.getBoolean("mz_reverse"));menu(p);return 1;}));
         cmd.then(Commands.literal("impactflash").executes(ctx->{var p=ctx.getSource().getPlayerOrException();p.getPersistentData().putBoolean("mz_impactflash",!impactFlash(p));menu(p);return 1;}));
         e.getDispatcher().register(cmd);

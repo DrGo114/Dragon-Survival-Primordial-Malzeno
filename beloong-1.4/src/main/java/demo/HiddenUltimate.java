@@ -17,7 +17,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/** 隐藏必杀：首版服务端动作链，输入由 HiddenInput 通过 mzhidden 命令提交。 */
+/** 隐藏必杀：首版服务端动作链，输入由 HiddenInput 通过 HiddenAction 数据包提交。 */
 final class HiddenUltimate {
     private static final Map<UUID, State> STATES = new HashMap<>();
 

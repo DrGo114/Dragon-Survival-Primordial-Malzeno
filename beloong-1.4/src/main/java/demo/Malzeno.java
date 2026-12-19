@@ -57,7 +57,7 @@ public class Malzeno {
  static final String EMP_LANDING_GIRL="Skill1_DragonToGirl_SP";
  static final String EMP_LANDING_DRAGON="Skill6_Henshin_Super_Herald_Landing_SP";
  static class State {
-  String action="",form="normal",hold="",shieldPose="",sentReady=""; boolean empowered,veinSuper,holdEmpower,terminatedThisCast,testSuper; boolean charged,bloodCdProc; java.util.Set<String> castClaims=new java.util.HashSet<>(); java.util.Set<UUID> chargedEcho=new java.util.HashSet<>(); String chargingBranch=""; long branchChargeStart=0; String branchSide=""; Vec3 flashTarget; String flashPhase=""; boolean flashHover; String gunAnim=""; long gunFireUntil=0;
+  String action="",form="normal",hold="",shieldPose="",sentReady=""; boolean empowered,veinSuper,holdEmpower,terminatedThisCast; boolean charged,bloodCdProc; java.util.Set<String> castClaims=new java.util.HashSet<>(); java.util.Set<UUID> chargedEcho=new java.util.HashSet<>(); String chargingBranch=""; long branchChargeStart=0; String branchSide=""; Vec3 flashTarget; String flashPhase=""; boolean flashHover; String gunAnim=""; long gunFireUntil=0;
   String dashSkill=""; Vec3 dashDir=Vec3.ZERO,dashPrev=Vec3.ZERO; double dashSpeed=0,dashRemaining=0; float dashDamage=0; boolean dashInvuln=false; long dashUntil=0; java.util.Set<UUID> dashHits=new java.util.HashSet<>(); double superLift,groundY; long invulnUntil; long castStart; String superForm=""; java.util.Set<String> veinKeys=new java.util.HashSet<>(); int guardStart; List<MobEffectInstance> transmitted=List.of(); Set<UUID> launched=new HashSet<>(); int age,holdTick,guard,fxOrdinal,fxWindow=-1; long lastHold,transformEnd;
   float attackArcMultiplier=1f,guardArcMultiplier=1f,dashArcMultiplier=1f;
   int superArcStacks=-1;
@@ -422,95 +422,7 @@ public class Malzeno {
   p.teleportTo(p.getX(),s.groundY,p.getZ());
   s.superLift=0;restoreSkillGravity(p);
  }
- static void clearTestSuper(ServerPlayer p){State s=state(p);ArcbladeCycle.finishSuper(p,s);s.testSuper=false;s.empowered=false;s.veinSuper=false;s.superForm="";s.holdEmpower=false;p.removeEffect(Assets.BLOOD);p.removeEffect(Assets.AMALA);bal(p,0);p.getPersistentData().remove("mz_transform_end");s.transformEnd=0;vein(p,0);syncHud(p);}
- static void forceCast(ServerPlayer p,boolean ruin,boolean blood){
-  State s=state(p);
-  int arcStacks=ArcbladeCycle.currentStacks(p);
-  s.superDragonGrowth=FormIds.PRIMORDIAL.equals(species(p))?DragonDamage.growth(p)
-    :Math.clamp(p.getPersistentData().getCompound("mz_form_growth").getDouble(FormIds.PRIMORDIAL),
-      FormIds.DRAGON_MIN_GROWTH,FormIds.DRAGON_MAX_GROWTH);
-  try{
-   if(ruin){if(!species(p).equals(FormIds.PRIMORDIAL))switchForm(p,FormIds.PRIMORDIAL);}
-   else{if(!species(p).equals(FormIds.MAIDEN))switchForm(p,FormIds.MAIDEN);}
-  }catch(Throwable t){}
-  s.empowered=true;s.veinSuper=true;s.terminatedThisCast=false;s.holdEmpower=false;s.testSuper=true;
-  s.superArcStacks=arcStacks;
-  s.form=blood?"blood_erosion":"amala";
-  // 测试用：直接把强化 buff 与平衡值铺好，让客户端材质层也能走同一条路径
-  p.removeEffect(Assets.BLOOD);p.removeEffect(Assets.AMALA);
-  balForce(p,blood?-100:100);
-  s.transformEnd=p.level().getGameTime()+4000;
-  p.getPersistentData().putLong("mz_transform_end",s.transformEnd);
-  p.addEffect(new net.minecraft.world.effect.MobEffectInstance(blood?Assets.BLOOD:Assets.AMALA,4000,0,false,false,true));
-  if(ruin){s.action="landing_dragon";s.age=0;}
-  else{s.action="landing_girl";s.age=0;}
-  msg(p,ruin?"fr":"fp");
-  syncHud(p);
- }
- int grantFinance(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> c,int seconds,int level)throws com.mojang.brigadier.exceptions.CommandSyntaxException{
-  var p=c.getSource().getPlayerOrException();
-  String key=com.mojang.brigadier.arguments.StringArgumentType.getString(c,"effect");
-  if(!Finance.grant(p,key,seconds,level)){p.displayClientMessage(net.minecraft.network.chat.Component.translatable("malzeno.ui.unknown",key),false);return 0;}
-  p.displayClientMessage(net.minecraft.network.chat.Component.translatable("effect.malzeno."+key)
-   .append(net.minecraft.network.chat.Component.literal(" §7"+seconds+"s Lv"+level))
-   .append(net.minecraft.network.chat.Component.literal("\n"))
-   .append(net.minecraft.network.chat.Component.translatable("effect.malzeno."+key+".description")
-    .withStyle(net.minecraft.ChatFormatting.GRAY)),false);
-  return 1;
- }
-
  void commands(RegisterCommandsEvent e){
-  // 调试：龙脉 / 平衡值 / 强化 / 形态（仅 OP 2，生存模式不暴露）
-  e.getDispatcher().register(Commands.literal("mzvein").requires(c->c.hasPermission(2))
-   .then(Commands.argument("n",com.mojang.brigadier.arguments.IntegerArgumentType.integer(0,6)).executes(c->{
-    var p=c.getSource().getPlayerOrException();vein(p,com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"n"));
-    p.displayClientMessage(net.minecraft.network.chat.Component.translatable("malzeno.ui.veins",vein(p)),true);return 1;})));
-  e.getDispatcher().register(Commands.literal("mzfix").requires(c->c.hasPermission(2)).executes(c->{
-    var p=c.getSource().getPlayerOrException();
-    State st=state(p);st.flashHover=false;st.superLift=0;st.action="";st.age=0;
-    restoreSkillGravity(p);p.setNoGravity(false);push(p,Vec3.ZERO);p.fallDistance=0;
-    p.displayClientMessage(net.minecraft.network.chat.Component.translatable("malzeno.ui.clear"),true);
-    if(Diag.enabled()) Diag.log("[MZFIX] cleared noGravity entity="+p.getId());
-    return 1;}));
-  e.getDispatcher().register(Commands.literal("mzbal").requires(c->c.hasPermission(2))
-   .then(Commands.argument("n",com.mojang.brigadier.arguments.IntegerArgumentType.integer(-100,100)).executes(c->{
-    var p=c.getSource().getPlayerOrException();balForce(p,com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"n"));
-    p.displayClientMessage(net.minecraft.network.chat.Component.translatable("malzeno.ui.bal",bal(p)),true);return 1;})));
-  e.getDispatcher().register(Commands.literal("mzpower").requires(c->c.hasPermission(2))
-   .then(Commands.argument("n",com.mojang.brigadier.arguments.IntegerArgumentType.integer(-1,1)).executes(c->{
-    var p=c.getSource().getPlayerOrException();int n=com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"n");
-    p.removeEffect(Assets.BLOOD);p.removeEffect(Assets.AMALA);
-    if(n==0){bal(p,0);p.getPersistentData().remove("mz_transform_end");}
-    else{balForce(p,n*100);p.getPersistentData().putLong("mz_transform_end",p.level().getGameTime()+999999);vein(p,0);}
-    State st=state(p);st.transformEnd=p.getPersistentData().getLong("mz_transform_end");st.empowered=n!=0;syncHud(p);
-    p.displayClientMessage(net.minecraft.network.chat.Component.translatable("malzeno.ui.emp",Component.translatable(n==0?"malzeno.ui.none":n>0?"effect.malzeno.amala":"effect.malzeno.blood_erosion")),true);return 1;})));
-  e.getDispatcher().register(Commands.literal("mzfin").requires(c->c.hasPermission(2))
-   .then(Commands.argument("effect",com.mojang.brigadier.arguments.StringArgumentType.word())
-    .suggests((c,b)->{Finance.keys().forEach(b::suggest);return b.buildFuture();})
-    .executes(c->grantFinance(c,30,1))
-    .then(Commands.argument("seconds",com.mojang.brigadier.arguments.IntegerArgumentType.integer(1,600))
-     .executes(c->grantFinance(c,com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"seconds"),1))
-     .then(Commands.argument("level",com.mojang.brigadier.arguments.IntegerArgumentType.integer(1,5))
-      .executes(c->grantFinance(c,com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"seconds"),
-        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"level")))))));
-  e.getDispatcher().register(Commands.literal("mzsuper").requires(c->c.hasPermission(2))
-   .then(Commands.literal("pillar")
-    .then(Commands.literal("pure").executes(c->{forceCast(c.getSource().getPlayerOrException(),false,false);return 1;}))
-    .then(Commands.literal("blood").executes(c->{forceCast(c.getSource().getPlayerOrException(),false,true);return 1;})))
-   .then(Commands.literal("ruin")
-    .then(Commands.literal("pure").executes(c->{forceCast(c.getSource().getPlayerOrException(),true,false);return 1;}))
-    .then(Commands.literal("blood").executes(c->{forceCast(c.getSource().getPlayerOrException(),true,true);return 1;}))));
-  e.getDispatcher().register(Commands.literal("mzhidden")
-   .then(Commands.literal("rise").executes(c->{HiddenUltimate.rise(c.getSource().getPlayerOrException());return 1;}))
-   .then(Commands.literal("chord").executes(c->{HiddenUltimate.chord(c.getSource().getPlayerOrException());return 1;}))
-   .then(Commands.literal("airjump").executes(c->{HiddenUltimate.airJump(c.getSource().getPlayerOrException());return 1;}))
-   .then(Commands.literal("drill").executes(c->{HiddenUltimate.drill(c.getSource().getPlayerOrException());return 1;}))
-   .then(Commands.literal("reset").executes(c->{HiddenUltimate.reset(c.getSource().getPlayerOrException());return 1;})));
-  // 测试用：直接在自己屏幕上放一次黑白闪
-  e.getDispatcher().register(Commands.literal("mzflash")
-   .executes(c->flash(c.getSource().getPlayerOrException(),8))
-   .then(Commands.argument("ticks",com.mojang.brigadier.arguments.IntegerArgumentType.integer(1,60))
-    .executes(c->flash(c.getSource().getPlayerOrException(),com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"ticks")))));
   Options.register(e);e.getDispatcher().register(Commands.literal("malzenorelease").executes(c->{Carry.cancel(c.getSource().getPlayerOrException());return 1;}));
   e.getDispatcher().register(Commands.literal("malzenocast").requires(c->c.hasPermission(2)).then(Commands.argument("skill",StringArgumentType.word()).executes(c->{var p=c.getSource().getPlayer();if(p!=null)cast(p,StringArgumentType.getString(c,"skill"));return 1;})));
   e.getDispatcher().register(Commands.literal("malzenobranch").then(Commands.argument("side",StringArgumentType.word())
@@ -1226,7 +1138,7 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
     if(age==27)Vfx.dark(p,8);
     if(age==28)Vfx.cross(p,8);
     if(age==40)Vfx.clearDark(p);
-    if(age>=53){s.action="";s.veinSuper=false;s.holdEmpower=false;s.superForm="";if(s.testSuper)clearTestSuper(p);}
+    if(age>=53){s.action="";s.veinSuper=false;s.holdEmpower=false;s.superForm="";}
    }else{
     if(age==6){
      Area(p,5.0,10f,true);
@@ -1274,7 +1186,6 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
      s.action="";s.veinSuper=false;s.superForm="";
      Vfx.clearDark(p);Vfx.camera(p,false);
      if(s.terminatedThisCast||bal(p)==0){s.empowered=false;s.holdEmpower=false;s.terminatedThisCast=false;syncHud(p);}
-     if(s.testSuper)clearTestSuper(p);
     }
    }else{
     if(age==7){sound(p,"landing_dragon");Assets.particle(p,"landing_dragon",p.position(),Vec3.ZERO);Area(p,6.5,12f,false);}

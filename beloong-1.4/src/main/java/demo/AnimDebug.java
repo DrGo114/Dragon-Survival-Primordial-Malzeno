@@ -1,12 +1,9 @@
 package demo;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 
 
 /** 临时调试：把 DS 能力动画槽位变化写到文件，绕开 stdout 抓不到的问题。 */
@@ -96,30 +93,6 @@ public final class AnimDebug {
         log("[T] #"+traceCast+" t="+t+" slot="+slot+" begun="+fld(dragon,"begunPlayingAbilityAnimation")
             +" wingRot="+wing+" wingPos="+pos);
         if(traceLeft<=1) log("=== 采样结束 #"+traceCast+" ===");
-    }
-
-    @SubscribeEvent public static void register(RegisterClientCommandsEvent event){
-        event.getDispatcher().register(Commands.literal("mz_anim").executes(ctx->{
-            StringBuilder sb=new StringBuilder();
-            try{ dump(sb); }catch(Throwable t){ sb.append("\n兜底异常: ").append(t); }
-            ctx.getSource().sendSuccess(()->Component.literal(sb.toString()),false);
-            log("[指令]"+sb);
-            return 1;
-        }));
-    }
-
-    static void dump(StringBuilder sb) throws Exception {
-        Minecraft mc=Minecraft.getInstance();
-        var p=mc.player;
-        if(p==null){sb.append("玩家为空");return;}
-        Object dragon=by.dragonsurvivalteam.dragonsurvival.client.render.ClientDragonRenderer.getDragon(p);
-        if(dragon==null){sb.append("dragon=null");return;}
-        Object pair=fld(dragon,"currentAbilityAnimation");
-        sb.append("\n槽: ").append(pair==null?"空":String.valueOf(fld(fld(pair,"first"),"animationKey")));
-        sb.append("\n层: ").append(pair==null?"-":String.valueOf(fld(fld(pair,"first"),"layer")));
-        sb.append("\nbegun=").append(fld(dragon,"begunPlayingAbilityAnimation"));
-        sb.append("  neckLocked=").append(fld(dragon,"neckLocked"));
-        sb.append("\n onGround=").append(p.onGround()).append(" fallFlying=").append(p.isFallFlying());
     }
 
     static Object fld(Object o,String name){
