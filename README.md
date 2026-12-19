@@ -81,7 +81,7 @@ python beloong-1.4/build.py --game "$env:APPDATA\.minecraft" --jdk-bin "$env:JAV
 - 请免费提供所发布版本中本项目部分的对应源码、配置和构建说明，或提供有效的免费获取链接，并延续相同条件。
 - 未经相关权利人许可，禁止付费分发、出售资产、商业性再发布或其他营利性使用。
 
-完整条款见[项目许可](LICENSE)和[第三方内容说明](THIRD_PARTY_NOTICES.md)。《怪物猎人》系列、原初形态爵银龙及相关角色、世界观、商标、音乐、音效和其他第三方内容归各自权利人所有，须遵守各自的授权条件。本项目不主张拥有这些权利，也不代表已获官方授权或有权转授。
+中英双语条款与使用示例见[项目许可](LICENSE)，另请参阅[第三方内容说明](THIRD_PARTY_NOTICES.md)。《怪物猎人》系列、原初形态爵银龙及相关角色、世界观、商标、音乐、音效和其他第三方内容归各自权利人所有，须遵守各自的授权条件。本项目不主张拥有这些权利，也不代表已获官方授权或有权转授。
 
 使用者应依法对自己的使用和传播行为负责。如权利人对项目内容有异议，请通过发布页联系作者处理。
 
@@ -174,7 +174,7 @@ The source and original artwork are available for noncommercial use. For materia
 - Provide the corresponding source, configuration, and build instructions for this project’s portion of the distributed version, free of charge or through a working free link. Keep the same terms for that portion and your changes to it.
 - Paid distribution, asset sales, commercial rereleases, and other for-profit uses require permission from the relevant rights holders.
 
-See the [project license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md) for the full terms in Chinese. *Monster Hunter*, Primordial Malzeno, related characters, settings, trademarks, music, sound effects, and other third-party material belong to their respective rights holders and remain subject to their own terms. This project claims no ownership, official authorization, or right to sublicense those works.
+See the [project license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md) for the bilingual license, practical examples and third-party rights information. *Monster Hunter*, Primordial Malzeno, related characters, settings, trademarks, music, sound effects, and other third-party material belong to their respective rights holders and remain subject to their own terms. This project claims no ownership, official authorization, or right to sublicense those works.
 
 You are responsible for how you use and distribute the project under applicable law. Rights holders with concerns can contact me through the project’s download page.
 

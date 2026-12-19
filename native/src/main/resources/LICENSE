@@ -9,3 +9,61 @@ Malzeno Noncommercial Source License 1.0
 3. 转载与再发布须保留原作者和贡献者署名、原项目名称、来源及可用的原始项目链接、许可全文与第三方权利声明。修改版须注明改动，不得冒充原作或官方版本。
 4. 再发布本项目或其修改版时，须免费提供所发布版本中本项目部分的对应源代码、配置和构建说明，或随附有效的免费获取链接，并对本项目及其修改部分延续上述条件。独立整合的其他模组仍适用各自许可。
 5. 在适用法律允许的范围内，本项目按现状提供，不承诺适用于特定用途。本许可不限制法定权利，亦不撤销任何已依据其他许可取得的权利。
+
+
+English translation
+
+Project: Dragon Survival: Primordial Malzeno
+Original author: DrGo
+Source: https://github.com/DrGo114/Dragon-Survival-Primordial-Malzeno
+
+1. Scope
+This license covers only the original code, data and artwork that the respective rights holders have authority to license under these terms. This is an unofficial fan project. Third-party characters, trademarks, music, sound effects, other mods and their assets are excluded. See THIRD_PARTY_NOTICES.md.
+
+2. Noncommercial use
+For noncommercial purposes, you may use, study, copy, modify, integrate, repost and redistribute the covered material free of charge. Use for profit is prohibited. Examples include selling the project, charging for downloads or modpacks, and using the project to offer paid benefits. Uses outside this grant require separate permission from the relevant rights holders.
+
+3. Credit and changes
+When reposting or redistributing the project, retain credit to the original author and contributors, the original project name, source information, available original project links, the full license and third-party rights notices. Identify changes in modified versions. Do not present a modified version as the original project or an official release.
+
+4. Corresponding source and continued terms
+When redistributing the project or a modified version, provide the corresponding source code, configuration and build instructions for this project's portion of the version you distribute, free of charge. You may instead include a working link where recipients can obtain those materials for free. Keep these terms for this project and your modifications to it. Other independently included mods retain their own licenses.
+
+5. Disclaimer and existing rights
+To the extent permitted by applicable law, the project is provided as is, with no warranty of fitness for any particular purpose. This license does not limit statutory rights or revoke rights already obtained under other licenses.
+
+
+Practical guide for players, creators and viewers
+玩家、创作者与观众使用说明
+
+These examples explain sections 1–5. They do not change the license or grant rights in third-party material.
+以下示例解释第 1 至 5 条，不改变许可条件，也不授予第三方素材的使用权。
+
+Players and server hosts / 玩家与服主
+
+You may play solo or with friends, run a free noncommercial server and change your private copy. You do not have to publish private edits. If you give players a copy of the mod, follow sections 3 and 4. Selling access to Malzeno, its skills, items or related server perks requires separate permission.
+可以单机、联机、开设免费非商业服务器，也可私下修改，无须公开自用修改。向玩家提供模组副本时须遵守第 3、4 条。出售爵银龙种族、技能、物品或相关服务器特权需另行取得许可。
+
+Modpack authors, mirrors and developers / 整合包作者、转载者与开发者
+
+You may link to the original download. If you bundle a JAR, mirror it or publish a fork, keep the notices and provide the materials listed in section 4 for that exact build. For an unchanged release, a free link to a matching source archive with configuration and build instructions can satisfy this requirement. For a patched build, include your changes and describe them. A link to the unmodified upstream code alone is insufficient. You need not publish the source of unrelated mods under this license.
+可以分享原下载链接。打包、镜像分发 JAR 或发布分支时，须保留声明，并按第 4 条提供与该构建对应的材料。未修改版可链接至包含配置与构建说明的对应免费源码包。发布修改版须包含并说明自己的改动，仅链接未修改的原仓库不够。本许可不要求公开无关模组的源码。
+
+Video creators, streamers and artists / 视频作者、主播与画师
+
+You may share noncommercial gameplay videos, streams, screenshots, guides and fan art within the scope of section 1. Showing gameplay alone does not require you to publish your recording files or the mod's source. We appreciate a credit and project link. If you also distribute the mod or its covered assets, follow sections 3 and 4 for those materials. Check music and other third-party rights separately.
+在第 1 条范围内，可以非商业方式分享实况、直播、截图、攻略与同人作品。仅展示游戏画面无须公开录制工程或模组源码。欢迎署名并附项目链接。另行分发模组或受许可资产时，对这些材料须遵守第 3、4 条。音乐及其他第三方权利须单独核实。
+
+This license gives no blanket permission for monetization. If your use is for profit, obtain separate permission first. For ad revenue, sponsorships, tips or server cost sharing, describe the arrangement to the relevant rights holders if you are unsure whether it qualifies. Free access alone does not settle the question.
+本许可未统一授权变现。以营利为目的使用须事先另获许可。涉及广告分成、赞助、打赏或服务器费用分摊时，如不确定是否属于非商业使用，请向相关权利人说明具体安排并确认。仅凭免费观看或免费下载无法判断。
+
+Viewers and other creators / 观众与其他创作者
+
+You may share links to the project and to a creator's original post. This license gives you no rights to reupload, translate, clip or sell someone else's video, narration, music or artwork. Check that creator's terms or obtain permission unless the law permits your use independently. The same applies to the mod author wishing to reuse a player's work.
+可以分享项目和创作者原帖的链接。本许可不授予搬运、翻译、剪辑或出售他人视频、解说、音乐或画作的权利。除法律另有允许外，应遵循创作者的授权条件或取得许可。模组作者希望使用玩家作品时亦须遵循同一原则。
+
+Suggested credit / 署名示例
+Dragon Survival: Primordial Malzeno by DrGo and contributors
+https://github.com/DrGo114/Dragon-Survival-Primordial-Malzeno
+For redistribution, also include the notices and corresponding materials required by sections 3 and 4.
+再分发时还须附上第 3、4 条规定的声明与对应材料。
