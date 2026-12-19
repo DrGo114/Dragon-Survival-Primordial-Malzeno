@@ -51,33 +51,33 @@ public final class MalzenoConfigScreen extends Screen {
         rows[2]=row(label("flash",impactFlash), b -> {
             impactFlash=!impactFlash; b.setMessage(label("flash",impactFlash)); ConfigAction.send("impactflash");
         });
-        rows[3]=row(label("probe",Diag.enabled()), b -> {
-            Diag.setEnabled(!Diag.enabled());
-            b.setMessage(label("probe",Diag.enabled()));
-        });
-        rows[4]=row(label("shield_fire",BranchKeys.shieldFire), b -> {
+        rows[3]=row(label("shield_fire",BranchKeys.shieldFire), b -> {
             BranchKeys.shieldFire=!BranchKeys.shieldFire;
             BranchKeys.save();
             b.setMessage(label("shield_fire",BranchKeys.shieldFire));
         });
         for (int i=0;i<4;i++) {
             int slot=i;
-            rows[5+i]=row(BranchKeys.label(i), b -> {
+            rows[4+i]=row(BranchKeys.label(i), b -> {
                 binding=slot;
                 b.setMessage(Component.translatable("malzeno.panel.listen"));
             });
         }
-        rows[9]=row(Component.translatable("malzeno.panel.reset_keys"), b -> {
+        rows[8]=row(Component.translatable("malzeno.panel.reset_keys"), b -> {
             BranchKeys.reset();
             rebuildWidgets();
         });
-        for(int i=10;i<=11;i++) {
-            boolean guitar=i==11;
+        for(int i=9;i<=10;i++) {
+            boolean guitar=i==10;
             rows[i]=row(EmoteMusic.label(guitar), b -> {
                 EmoteMusic.cycle(guitar, Screen.hasShiftDown() ? -1 : 1);
                 b.setMessage(EmoteMusic.label(guitar));
             });
         }
+        rows[rows.length-1]=row(label("probe",Diag.enabled()), b -> {
+            Diag.setEnabled(!Diag.enabled());
+            b.setMessage(label("probe",Diag.enabled()));
+        });
         moveTo(scroll);
     }
 
@@ -155,7 +155,7 @@ public final class MalzenoConfigScreen extends Screen {
             g.fill(barX(),top,barX()+4,top+view,0xFF444444);
             g.fill(barX(),barY(),barX()+4,barY()+thumb(),GOLD);
         }
-        rows[3].setMessage(label("probe",Diag.enabled()));
+        rows[rows.length-1].setMessage(label("probe",Diag.enabled()));
         super.render(g,x,y,dt);
         g.enableScissor(boxX+10,top,boxX+boxW-14,top+view);
         int pos=top+26*rows.length-scroll;

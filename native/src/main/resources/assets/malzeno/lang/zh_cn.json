@@ -81,8 +81,8 @@
   "dragon_emote.dragonsurvival.emoji_showweapon_SunsetBlade": "展示武器-残日刀",
   "dragon_emote.malzeno.emoji_showweapon_DualHook": "展示武器-镜花护手钩",
   "dragon_emote.dragonsurvival.emoji_showweapon_DualHook": "展示武器-镜花护手钩",
-  "dragon_emote.malzeno.emoji_HeraldOfDarkness": "黑暗使者（第一章）",
-  "dragon_emote.dragonsurvival.emoji_HeraldOfDarkness": "黑暗使者（第一章）",
+  "dragon_emote.malzeno.emoji_HeraldOfDarkness": "弹吉他",
+  "dragon_emote.dragonsurvival.emoji_HeraldOfDarkness": "弹吉他",
   "effect.malzeno.sun_mark": "残日印记",
   "effect.malzeno.moon_mark": "皎月印记",
   "item.malzeno.inactive_qurio.lore": "许多年后，埃尔嘉德的观测据点已经对啮生虫的生态研究有了长足进步。使用特殊的溶液浸泡这种虫子，便可以使其失去活性，同时保留该生物体内的能量。作为原初爵银龙的口粮正好合适。食用后，会大幅减少平衡值",
@@ -144,6 +144,7 @@
   "dragon_ability.malzeno.sonic_spin": "音爆旋冲",
   "dragon_ability.malzeno.sonic_spin.desc": "依靠不讲道理的身体强度，您从诞生起便可以随意使用旋冲，而不需要前往末地学习。\n旋冲速度更快，距离更远，造成的伤害更高（+25%）。\n“抱歉让让，借个过啊”",
   "dragon_emote.malzeno.emoji_RatDance": "交叉舞步",
+  "dragon_emote.dragonsurvival.emoji_RatDance": "交叉舞步",
   "dragon_ability.malzeno.blade.desc_shift": "■长按技能选择释放的招式。\n■贯心刺：距离较远。在血气蚀烈状态下，攻击次数增加。命中带有【劫血】效果的敌人时减少其他技能的冷却。在无垢尊容状态下，攻击动作变慢，距离更远，且可以蓄力，拥有附带伤害，会给予敌人破甲效果。\n■破军斩：伤害较高。在血气蚀烈状态下，攻击次数将会增加，同时命中带有【劫血】效果的敌人时减少其他技能的冷却。在无垢尊容状态下，攻击动作变慢，但可以蓄力，斩击将发射剑气，并赋予敌人【缓慢Ⅱ】的效果。如果蓄力，剑气将发射2枚。",
   "dragon_ability.malzeno.shield.desc_shift": "■长按技能选择释放的招式。\n■崩山破：在血气蚀烈状态下将会追加释放啮生虫波动，发射并穿透敌人，命中携带劫血效果的敌人将缩短其他技能冷却。在无垢尊容状态下技能将可以蓄力，攻击将附带击飞效果，同时命中敌人将赋予自己一段时间减伤与生命恢复效果。\n■开膛枪：在血气蚀烈状态下将会追加释放凶恶倒钩，将敌人拉向自己，命中携带劫血效果的敌人将缩短其他技能冷却。在无垢尊容状态下技能将可以蓄力，突刺范围更长，并会眩晕敌人。",
   "dragon_ability.malzeno.flash_strike.desc_shift": "■在血气蚀烈状态下，瞬移过后立刻派生残日十字斩，如果被命中的敌人此时拥有【劫血】效果，则移除改效果，并且使受到的伤害翻倍。\n■在无垢尊容状态下，瞬移过后立刻派生皎月十字斩，猛烈的冲击将击飞敌人。如果此时被击飞的敌人身上有任意负面效果，则使其被击飞的高度更高，摔落伤害X1.35倍结算。同时，每击飞一名敌人，则自己获得3点临时生命值。如果在命中敌人时自身拥有负面效果，则净化自身，并将负面效果传导给被命中的所有敌人。",
@@ -220,7 +221,7 @@
   "malzeno.panel.shield_fire": "霸山盾持枪或弩时禁用技能派生  %s",
   "malzeno.panel.firing": "霸山盾 · 枪弩射击",
   "malzeno.panel.listen": "按键或点击鼠标，Esc 取消",
-  "malzeno.panel.dance": "龙舞唱片  ‹ %s ›",
-  "malzeno.panel.guitar": "龙娘吉他唱片  ‹ %s ›",
+  "malzeno.panel.dance": "交叉舞步播放音乐  ‹ %s ›",
+  "malzeno.panel.guitar": "弹吉他播放音乐  ‹ %s ›",
   "malzeno.panel.reset_keys": "恢复派生默认按键"
 }
