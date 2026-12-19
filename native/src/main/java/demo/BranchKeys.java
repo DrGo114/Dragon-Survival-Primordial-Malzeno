@@ -13,12 +13,15 @@ final class BranchKeys {
     private static final InputConstants.Key[] keys = new InputConstants.Key[names.length];
     private static final Path path = FMLPaths.CONFIGDIR.get().resolve("malzeno-input.properties");
     static boolean shieldFire;
+    static String danceDisc="pigstep", guitarDisc="creator";
 
     static {
         if (Files.isRegularFile(path)) {
             Properties data = new Properties();
             try (var reader = Files.newBufferedReader(path)) {
                 data.load(reader);
+                danceDisc=data.getProperty("danceDisc",danceDisc);
+                guitarDisc=data.getProperty("guitarDisc",guitarDisc);
                 shieldFire = Boolean.parseBoolean(data.getProperty("shieldFire"));
                 for (int i=0; i<keys.length; i++) {
                     String value = data.getProperty(names[i]);
@@ -53,6 +56,8 @@ final class BranchKeys {
 
     static void save() {
         Properties data = new Properties();
+        data.setProperty("danceDisc",danceDisc);
+        data.setProperty("guitarDisc",guitarDisc);
         data.setProperty("shieldFire", Boolean.toString(shieldFire));
         for (int i=0; i<keys.length; i++)
             if (keys[i]!=null) data.setProperty(names[i], keys[i].getName());

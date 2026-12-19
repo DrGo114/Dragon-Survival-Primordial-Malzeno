@@ -45493,6 +45493,7 @@
       }
     },
     "emoji_HeraldOfDarkness": {
+      "loop": true,
       "animation_length": 133.886,
       "bones": {
         "MUpperBody": {

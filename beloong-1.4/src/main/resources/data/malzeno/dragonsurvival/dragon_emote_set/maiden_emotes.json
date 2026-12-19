@@ -59,7 +59,7 @@
       "animation_key": "emoji_HeraldOfDarkness",
       "blend": false,
       "can_move": false,
-      "loops": false,
+      "loops": true,
       "duration": 2678
     },
     {

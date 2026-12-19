@@ -220,5 +220,7 @@
   "malzeno.panel.shield_fire": "霸山盾持枪或弩时禁用技能派生  %s",
   "malzeno.panel.firing": "霸山盾 · 枪弩射击",
   "malzeno.panel.listen": "按键或点击鼠标，Esc 取消",
+  "malzeno.panel.dance": "龙舞唱片  ‹ %s ›",
+  "malzeno.panel.guitar": "龙娘吉他唱片  ‹ %s ›",
   "malzeno.panel.reset_keys": "恢复派生默认按键"
 }

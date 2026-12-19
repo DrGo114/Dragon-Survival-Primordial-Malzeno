@@ -232,5 +232,7 @@
   "malzeno.panel.shield_fire": "Shield + gun/crossbow disables follow-ups  %s",
   "malzeno.panel.firing": "Shield · Ranged fire",
   "malzeno.panel.listen": "Press a key or mouse button (Esc to cancel)",
+  "malzeno.panel.dance": "Dragon dance  ‹ %s ›",
+  "malzeno.panel.guitar": "Maiden guitar  ‹ %s ›",
   "malzeno.panel.reset_keys": "Reset follow-up controls"
 }

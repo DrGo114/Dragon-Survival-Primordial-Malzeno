@@ -19,11 +19,6 @@
       "malzeno:boom"
     ]
   },
-  "dragdance": {
-    "sounds": [
-      "malzeno:dragdance"
-    ]
-  },
   "henshin": {
     "sounds": [
       "malzeno:henshin"
@@ -72,11 +67,6 @@
   "wetslash3": {
     "sounds": [
       "malzeno:wetslash3"
-    ]
-  },
-  "herald_of_darkness": {
-    "sounds": [
-      "malzeno:herald_of_darkness"
     ]
   },
   "landing_girl": {

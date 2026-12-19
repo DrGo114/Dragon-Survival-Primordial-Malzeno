@@ -11,7 +11,7 @@ public final class MalzenoConfigScreen extends Screen {
     private final int balance;
     private boolean reverse, impactFlash, draggingBar;
     private int boxX,boxY,boxW,boxH,top,view,scroll,grab;
-    private final Button[] rows=new Button[10];
+    private final Button[] rows=new Button[12];
     private int binding=-1;
 
     public MalzenoConfigScreen(int balance, boolean reverse, boolean impactFlash) {
@@ -35,7 +35,7 @@ public final class MalzenoConfigScreen extends Screen {
 
     @Override protected void init() {
         boxW=Math.min(460,width-24);
-        boxH=Math.min(showHidden?476:342,height-16);
+        boxH=Math.min(content()+54,height-16);
         boxX=(width-boxW)/2; boxY=(height-boxH)/2;
         top=boxY+44; view=Math.max(1,boxH-54); draggingBar=false;
         addRenderableWidget(Button.builder(Component.literal("×"), b -> onClose())
@@ -71,10 +71,17 @@ public final class MalzenoConfigScreen extends Screen {
             BranchKeys.reset();
             rebuildWidgets();
         });
+        for(int i=10;i<=11;i++) {
+            boolean guitar=i==11;
+            rows[i]=row(EmoteMusic.label(guitar), b -> {
+                EmoteMusic.cycle(guitar, Screen.hasShiftDown() ? -1 : 1);
+                b.setMessage(EmoteMusic.label(guitar));
+            });
+        }
         moveTo(scroll);
     }
 
-    private int content(){ return showHidden?422:288; }
+    private int content(){ return 26*rows.length+(showHidden?162:28); }
     private int limit(){ return Math.max(0,content()-view); }
     private int barX(){ return boxX+boxW-10; }
     private int thumb(){ return Math.max(14,view*view/content()); }
