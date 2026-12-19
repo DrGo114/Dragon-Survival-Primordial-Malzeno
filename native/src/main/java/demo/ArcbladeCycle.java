@@ -85,7 +85,15 @@ final class ArcbladeCycle {
         chain.putInt("stacks", stacks);
         data.put(CHAIN, chain);
         showStacks(player, stacks);
-        return 1f + stacks * .25f;
+        return damageMultiplier(stacks);
+    }
+
+    static float damageMultiplier(int stacks) {
+        return 1f + Math.max(0, stacks) * .25f;
+    }
+
+    static boolean piercesArmor(float castMultiplier) {
+        return castMultiplier >= damageMultiplier(3);
     }
 
     static int currentStacks(ServerPlayer player) {

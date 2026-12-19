@@ -61,8 +61,8 @@ public class Malzeno {
   String action="",form="normal",hold="",shieldPose="",sentReady=""; boolean empowered,veinSuper,holdEmpower,terminatedThisCast; boolean charged,bloodCdProc; java.util.Set<String> castClaims=new java.util.HashSet<>(); java.util.Set<UUID> chargedEcho=new java.util.HashSet<>(); String chargingBranch=""; long branchChargeStart=0; String branchSide=""; Vec3 flashTarget; String flashPhase=""; boolean flashHover; String gunAnim=""; long gunFireUntil=0;
   String dashSkill=""; Vec3 dashDir=Vec3.ZERO,dashPrev=Vec3.ZERO; double dashSpeed=0,dashRemaining=0; float dashDamage=0; boolean dashInvuln=false; long dashUntil=0; java.util.Set<UUID> dashHits=new java.util.HashSet<>(); double superLift,groundY; long invulnUntil; long castStart; String superForm=""; java.util.Set<String> veinKeys=new java.util.HashSet<>(); int guardStart; List<MobEffectInstance> transmitted=List.of(); Set<UUID> launched=new HashSet<>(); int age,holdTick,guard,fxOrdinal,fxWindow=-1; long lastHold,transformEnd;
   int superArcStacks=-1;
-  float attackArcMultiplier=1f,guardArcMultiplier=1f;
-  record Echo(UUID target,float amount,long due,String action,long castId,boolean reward){} List<Combat.Wave> waves=new ArrayList<>(); List<Echo> delayed=new ArrayList<>(); boolean aggressive,throwCancelled; Vec3 dashOrigin; int guardUntil; boolean guardLatch; Entity carried; float healed;
+  float attackArcMultiplier=1f,guardArcMultiplier=1f,dashArcMultiplier=1f;
+  record Echo(UUID target,float amount,long due,String action,long castId,float arcMultiplier,boolean reward){} List<Combat.Wave> waves=new ArrayList<>(); List<Echo> delayed=new ArrayList<>(); boolean aggressive,throwCancelled; Vec3 dashOrigin; int guardUntil; boolean guardLatch; Entity carried; float healed;
   net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim;
   Map<String,Long> available=new HashMap<>(); Map<Integer,Set<UUID>> hits=new HashMap<>();
  }
@@ -539,10 +539,14 @@ public class Malzeno {
  static void xRotOf(MalzenoWave w,float pitch){w.setXRot(pitch);w.xRotO=pitch;}
  /** 以玩家为中心的球形冲击：radius 格内敌对目标。 */
  static void Area(ServerPlayer p,double radius,float damage,boolean knock){
+  area(p,radius,damage,knock,1f);
+ }
+ static void area(ServerPlayer p,double radius,float damage,boolean knock,float arcMultiplier){
+  var cast=state(p);
   var box=p.getBoundingBox().inflate(radius);
   for(var t:p.level().getEntitiesOfClass(LivingEntity.class,box,x->Combat.hostile(p,x))){
    if(p.distanceToSqr(t)>radius*radius)continue;
-   if(!Combat.deal(p,t,damage))continue;
+   if(!Combat.deal(p,t,damage,cast.action,cast.castStart,arcMultiplier))continue;
    if(knock){Vec3 d=t.position().subtract(p.position());if(d.horizontalDistanceSqr()<1e-4)d=p.getLookAngle();push(t,new Vec3(d.x,0,d.z).normalize().scale(0.9).add(0,0.55,0));}
   }
  }
@@ -576,6 +580,7 @@ public class Malzeno {
    float radius=cfg!=null&&cfg.has("radius")?cfg.get("radius").getAsFloat():2.2f;
    var cast=state(p);
    w.setup(life,damage*cast.attackArcMultiplier,speed*speedMul,radius*effectScale(p));w.action(cast.action);w.castId(cast.castStart);
+   ArcbladeCycle.captureThrow(w,cast.attackArcMultiplier);
    w.kind(kind);
    p.level().addFreshEntity(w);
   }catch(Throwable t){com.mojang.logging.LogUtils.getLogger().error("Malzeno projectile failure",t);}
@@ -625,8 +630,9 @@ public class Malzeno {
   State st=state(p);
   endDash(st);
   // The form command replaces the ability tree. Snapshot the casting form first.
-  boolean song=st.veinSuper && st.action.equals("back_to_dragon") && target.equals("primordial");
-  int outgoingStacks=song ? ArcbladeCycle.currentStacks(p) : -1;
+  boolean landingSuper=st.veinSuper && ((st.action.equals("back_to_dragon") && target.equals("primordial"))
+   || (st.action.equals("maiden") && target.equals("maiden")));
+  int outgoingStacks=landingSuper ? ArcbladeCycle.currentStacks(p) : -1;
   var h=DragonStateProvider.getData(p);
   double growth=h.getGrowth();String stage=h.stageId().toString();
   var registry=p.registryAccess();var magic=MagicData.getData(p);
@@ -678,7 +684,7 @@ public class Malzeno {
   }
   BloodAwakening.refreshHealthBonus(p);
   st.superArcStacks=outgoingStacks;
-  if(!song)ArcbladeCycle.reset(p);
+  if(!landingSuper)ArcbladeCycle.reset(p);
   ArcbladeCycle.addCard(p);
   state(p).attackArcMultiplier=1f;
   state(p).guardArcMultiplier=1f;
@@ -723,7 +729,11 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
     arrow.pickup=net.minecraft.world.entity.projectile.AbstractArrow.Pickup.DISALLOWED;
     arrow.shootFromRotation(p,p.getXRot(),p.getYRot(),0,3.1f*(1+Math.min(1,(p.tickCount-s.holdTick)/24f)),0);
     launched=p.level().addFreshEntity(arrow);
-    if(launched)arrow.setBaseDamage(arrow.getBaseDamage()*ArcbladeCycle.use(p,"throw"));
+    if(launched){
+     float arcMultiplier=ArcbladeCycle.use(p,"throw");
+     arrow.setBaseDamage(arrow.getBaseDamage()*arcMultiplier);
+     ArcbladeCycle.captureThrow(arrow,arcMultiplier);
+    }
     if(slotThrow&&launched)FinanceThrow.startCooldown(p,slot);
     if((launched||!slotThrow)&&!p.isCreative())stack.shrink(1);
    } else if(!stack.isEmpty()){
@@ -815,7 +825,8 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
  static void endDash(State s){s.dashSkill="";s.dashRemaining=0;s.dashInvuln=false;s.dashUntil=0;s.dashHits.clear();}
   static void beginDash(ServerPlayer p,State s,String skill,double speed,double dist,float damage,boolean invuln){
    s.dashSkill=skill;s.dashDir=p.getLookAngle().normalize();s.dashSpeed=speed;s.dashRemaining=dist;
-   s.dashDamage=skill.equals(s.action)?damage*s.attackArcMultiplier:damage;
+   s.dashArcMultiplier=skill.equals(s.action)?s.attackArcMultiplier:1f;
+   s.dashDamage=damage*s.dashArcMultiplier;
    s.dashInvuln=invuln;
    s.dashUntil=p.level().getGameTime()+(long)(Math.ceil(dist/Math.max(0.01,speed))+40);s.dashPrev=p.position();s.dashHits.clear();
    if(Diag.enabled()) Diag.log("[MZDASH] begin skill="+skill+" dist="+dist+" speed="+speed+" chargedDamage="+damage);
@@ -827,7 +838,7 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
    for(var t:p.level().getEntitiesOfClass(LivingEntity.class,union,x->Combat.hostile(p,x))){
     if(s.dashHits.contains(t.getUUID()))continue;
     if(segDist(from,to,t.getBoundingBox().getCenter())>1.0+t.getBbWidth())continue;
-    if(Combat.deal(p,t,s.dashDamage,s.dashSkill,s.castStart))s.dashHits.add(t.getUUID());
+    if(Combat.deal(p,t,s.dashDamage,s.dashSkill,s.castStart,s.dashArcMultiplier))s.dashHits.add(t.getUUID());
     else s.dashHits.add(t.getUUID());
    }
   }
@@ -898,7 +909,7 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
    if(action.equals("flash_strike")&&blood&&Passives.infected(target)){damage*=2;}
    float healthBefore=target.getHealth();
    boolean targetHadBlood=Passives.infected(target);
-   if(!Combat.deal(p,target,damage,action,castId))continue;
+   if(!Combat.deal(p,target,damage,action,castId,arcMultiplier))continue;
    float healthDamage=Math.max(0,healthBefore-target.getHealth());
     if(action.equals("ripper_lance")&&skillForm.equals("blood_erosion")&&i==2){
      if(s.hits.get(i).size()==1){String[] pool={"hookslash","hookslash1","hookslash2","wetslash1","wetslash2","wetslash3"};sound(p,pool[p.getRandom().nextInt(pool.length)]);}
@@ -943,10 +954,10 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
     long due=p.level().getGameTime()+4;
     if(chargedStab){
      if(s.chargedEcho.add(target.getUUID())){
-      s.delayed.add(new State.Echo(target.getUUID(),damage*.5f,due,action,castId,false));
-      s.delayed.add(new State.Echo(target.getUUID(),damage*.5f,due+4,action,castId,false));
+      s.delayed.add(new State.Echo(target.getUUID(),damage*.5f,due,action,castId,arcMultiplier,false));
+      s.delayed.add(new State.Echo(target.getUUID(),damage*.5f,due+4,action,castId,arcMultiplier,false));
      }
-    }else s.delayed.add(new State.Echo(target.getUUID(),damage*.5f,due,action,castId,true));
+    }else s.delayed.add(new State.Echo(target.getUUID(),damage*.5f,due,action,castId,arcMultiplier,true));
    }
   }
  }
@@ -1001,7 +1012,9 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
   updateGunAnim(p,s);
    if(species(p).equals("malzeno:maiden"))killFlight(p);
   if(!p.isAlive()||!species(p).startsWith("malzeno:")||(s.dim!=null&&s.dim!=p.level().dimension())){if(!s.sentReady.isEmpty())PacketDistributor.sendToPlayer(p,new BranchReady(""));restoreSkillGravity(p);ArcbladeCycle.finishSuper(p,s);states.remove(p);return;}BranchReady.sync(p,s);s.dim=p.level().dimension();long now=p.level().getGameTime();
-  if(s.superArcStacks>=0 && !(s.veinSuper && s.action.equals("landing_dragon") && FormIds.PRIMORDIAL.equals(species(p))))
+  if(s.superArcStacks>=0 && !(s.veinSuper && (
+     s.action.equals("landing_dragon") && FormIds.PRIMORDIAL.equals(species(p))
+     || s.action.equals("landing_girl") && FormIds.MAIDEN.equals(species(p)))))
    ArcbladeCycle.finishSuper(p,s);
   if(s.hold.equals("mirror_stance")&&s.guardLatch&&s.guardUntil>0&&p.tickCount>=s.guardUntil&&casting(p).equals("malzeno:mirror_stance"))MagicData.getData(p).stopCasting(p);
   if((s.hold.equals("moonlight_sonata")||s.hold.equals("sunset_slash"))&&s.action.isEmpty()&&s.holdTick>0){
@@ -1028,7 +1041,7 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
   s.waves.removeIf(w->w.advance(p));s.delayed.removeIf(hit->{
    if(now<hit.due())return false;
    if(p.serverLevel().getEntity(hit.target()) instanceof LivingEntity t&&Combat.hostile(p,t)
-     &&Combat.deal(p,t,hit.amount(),hit.action(),hit.castId())&&hit.reward())
+     &&Combat.deal(p,t,hit.amount(),hit.action(),hit.castId(),hit.arcMultiplier())&&hit.reward())
      chargeVein(p,"echo:"+hit.target()+":"+hit.due());
    return true;});
   if(!s.dashSkill.isEmpty())advanceDash(p,s);
@@ -1075,8 +1088,14 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
     if(age==0)s.superForm=s.form;
     // 创生之柱：三段能量喷泉 0.29s / 1.04s / 1.96s，手部十字闪 1.38-1.75s
     
-    if(age==6||age==21){Area(p,6.0,15f,true);Vfx.geyser(p,age,12f);}
-    if(age==39){Area(p,7.5,20f,true);Vfx.geyser(p,age,18f);vein(p,Math.max(0,vein(p)-6));}
+    float bonus=ArcbladeCycle.superMultiplier(s.superArcStacks);
+    float arcMultiplier=ArcbladeCycle.damageMultiplier(s.superArcStacks);
+    if(age==6||age==21){area(p,6.0,15f*bonus,true,arcMultiplier);Vfx.geyser(p,age,12f);}
+    if(age==39){
+     try{area(p,7.5,20f*bonus,true,arcMultiplier);}
+     finally{ArcbladeCycle.finishSuper(p,s);}
+     Vfx.geyser(p,age,18f);vein(p,Math.max(0,vein(p)-6));
+    }
     if(age==27)Vfx.dark(p,8);
     if(age==28)Vfx.cross(p,8);
     if(age==40)Vfx.clearDark(p);

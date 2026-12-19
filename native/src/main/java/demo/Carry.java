@@ -65,7 +65,7 @@ final class Carry {
         return e instanceof IronGolem?golem:normal;
     }
     static boolean dealCreatureThrowHit(ServerPlayer owner,LivingEntity thrown,LivingEntity victim,long castId,float arcMultiplier){
-        return Combat.deal(owner,victim,creatureBaseDamage(thrown)*arcMultiplier,"throw",castId);
+        return Combat.deal(owner,victim,creatureBaseDamage(thrown)*arcMultiplier,"throw",castId,arcMultiplier);
     }
     static void collide(LivingEntity thrown){
         var data=thrown.getPersistentData();if(!data.hasUUID("mz_throw_owner")||!(thrown.level() instanceof net.minecraft.server.level.ServerLevel level))return;
@@ -81,14 +81,15 @@ final class Carry {
         var targets=level.getEntitiesOfClass(LivingEntity.class,thrown.getBoundingBox().inflate(.35),t->t!=thrown&&Combat.hostile(p,t));
         if(targets.isEmpty()&&!thrown.onGround()&&!thrown.horizontalCollision)return;
         data.remove("mz_throw_owner");
-        float amount=creatureBaseDamage(thrown)*ArcbladeCycle.thrownMultiplier(thrown);
+        float arcMultiplier=ArcbladeCycle.thrownMultiplier(thrown);
+        float amount=creatureBaseDamage(thrown)*arcMultiplier;
         ArcbladeCycle.captureThrow(thrown,1f);
         for(var target:targets){
             if(target instanceof net.minecraft.world.entity.player.Player pl&&pl.isBlocking()&&pl.getLookAngle().dot(thrown.position().subtract(pl.position()))>0){pl.disableShield();continue;}
-            Combat.deal(p,target,amount,"throw",data.getLong("mz_throw_cast"));
+            Combat.deal(p,target,amount,"throw",data.getLong("mz_throw_cast"),arcMultiplier);
             if(thrown instanceof Blaze||thrown instanceof MagmaCube)target.igniteForSeconds(4);
         }
-        Combat.deal(p,thrown,amount,"throw",data.getLong("mz_throw_cast"));
+        Combat.deal(p,thrown,amount,"throw",data.getLong("mz_throw_cast"),arcMultiplier);
         if(!thrown.isAlive()&&level.random.nextFloat()<.25f){
             if(thrown instanceof net.minecraft.world.entity.npc.Villager villager){
                 var offers=villager.getOffers();

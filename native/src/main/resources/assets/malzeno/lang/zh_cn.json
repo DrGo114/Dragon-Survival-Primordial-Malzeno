@@ -90,7 +90,7 @@
   "dragon_ability.malzeno.maiden_passive": "善意伪装",
   "dragon_ability.malzeno.maiden_passive.desc": "在漫长的生命中您学会了用这副更加柔软的外表接触弱小的生物。以放弃飞行为代价，收敛了自身的威压。以这种形态活动，您不会引发弱小动物的恐慌，且可以灵活穿梭狭小的空间。\n于此同时，切换形态后，猎人们对您的追缉将会丢失。而可爱的外表更利于从村民处获得折扣",
   "dragon_ability.malzeno.arcblade_cycle": "弧刃回天",
-  "dragon_ability.malzeno.arcblade_cycle.desc": "以行云流水的攻击淹没敌人。每当你使用的技能与上一个不同时，都将使本次的伤害增加25%。最多叠加4次。满层时，【灭亡之歌】的基础伤害翻倍，再结算其他伤害加成。使用相同技能或切换形态时效果结束。释放【灭亡之歌】时，伤害结算后清除层数。",
+  "dragon_ability.malzeno.arcblade_cycle.desc": "以行云流水的攻击淹没敌人。每当你使用的技能与上一个不同时，都将使本次的伤害增加25%。最多叠加4次。至少3层时，技能无视目标50%的护甲。满层时，【灭亡之歌】与【创生支柱】的基础伤害翻倍，再结算其他伤害加成。切换形态或使用相同技能时效果结束。变形超杀在最后一次伤害结算后清除层数。",
   "effect.malzeno.arcblade_cycle": "弧刃回天",
   "effect.malzeno.laceration": "裂伤",
   "effect.malzeno.fear": "恐惧",

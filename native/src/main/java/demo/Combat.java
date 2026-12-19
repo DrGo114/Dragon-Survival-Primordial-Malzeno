@@ -111,13 +111,17 @@ final class Combat {
         return deal(p,target,amount,act,Malzeno.state(p).castStart);
     }
     static boolean deal(ServerPlayer p,LivingEntity target,float amount,String act,long castId){
+        return deal(p,target,amount,act,castId,1f);
+    }
+    static boolean deal(ServerPlayer p,LivingEntity target,float amount,String act,long castId,float arcMultiplier){
         var st=Malzeno.state(p);
         boolean hadBlood=Passives.infected(target);
         boolean moon=act.equals("moonlight_sonata"),sun=act.equals("sunset_slash");
         boolean oldSun=target.hasEffect(Assets.SUN_MARK),oldMoon=target.hasEffect(Assets.MOON_MARK);
         boolean cross=(moon&&oldSun)||(sun&&oldMoon);
         float dmg=(cross?amount*1.5f:amount)*Malzeno.damageScale(p)*ACTION_VALUE_SCALE;
-        boolean hit=target.hurt(new net.minecraft.world.damagesource.DamageSource(p.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypesCB.SKILL),p),dmg);
+        var type=p.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypesCB.SKILL);
+        boolean hit=target.hurt(ArcbladeDamageSource.create(type,p,p,arcMultiplier),dmg);
         if(!hit)return false;
         if(st.form.equals("blood_erosion")&&!act.equals("flash_strike")){
             if(hadBlood&&!st.bloodCdProc&&(act.equals("heart_stab")||act.equals("hagun_slash")||act.equals("ruin_burst")||act.equals("ripper_lance"))){

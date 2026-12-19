@@ -481,14 +481,24 @@
       "color": "EE822F"
     },
     {
-      "start": 55,
+      "start": 52,
+      "text": "3层",
+      "color": "EE822F"
+    },
+    {
+      "start": 62,
+      "text": "50%",
+      "color": "EE822F"
+    },
+    {
+      "start": 74,
       "text": "灭亡之歌",
       "color": "E54C5E"
     },
     {
-      "start": 98,
-      "text": "灭亡之歌",
-      "color": "E54C5E"
+      "start": 81,
+      "text": "创生支柱",
+      "color": "55FFFF"
     }
   ],
   "item.malzeno.moon_sword.lore": [

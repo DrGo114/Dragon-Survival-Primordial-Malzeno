@@ -510,14 +510,24 @@
       "color": "EE822F"
     },
     {
-      "start": 179,
+      "start": 139,
+      "text": "3 or more stacks",
+      "color": "EE822F"
+    },
+    {
+      "start": 171,
+      "text": "50%",
+      "color": "EE822F"
+    },
+    {
+      "start": 228,
       "text": "Song of Ruin",
       "color": "E54C5E"
     },
     {
-      "start": 268,
-      "text": "Song of Ruin",
-      "color": "E54C5E"
+      "start": 247,
+      "text": "Pillar of Creation",
+      "color": "55FFFF"
     }
   ],
   "dragon_ability.malzeno.expensive_stones.desc": [

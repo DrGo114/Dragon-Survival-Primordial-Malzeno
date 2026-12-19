@@ -90,7 +90,7 @@ public class MalzenoWave extends Projectile {
             if (itemMoon) { MaidenArms.moonHit(this, t, damage); continue; }
             Entity owner=getOwner();
             if(owner instanceof net.minecraft.server.level.ServerPlayer sp){
-                Combat.deal(sp,t,damage,action,castId);
+                Combat.deal(sp,t,damage,action,castId,ArcbladeCycle.thrownMultiplier(this));
             }
             else if(owner instanceof LivingEntity le){
                 t.hurt(level().damageSources().mobProjectile(this,le),damage);

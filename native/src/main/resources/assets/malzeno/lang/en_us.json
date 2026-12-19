@@ -90,7 +90,7 @@
   "dragon_ability.malzeno.maiden_passive": "A Friendly Face",
   "dragon_ability.malzeno.maiden_passive.desc": "Over the centuries, you learned to put smaller creatures at ease. In maiden form you give up flight, but animals no longer flee from you and you can slip through tight spaces.\nWhen you transform, hunters lose your trail. That friendly face also earns you a discount from villagers.",
   "dragon_ability.malzeno.arcblade_cycle": "Arcblade Cascade",
-  "dragon_ability.malzeno.arcblade_cycle.desc": "Overwhelm your foes with a flowing combo. Each time you switch skills, gain 25% damage starting with that attack. Stacks up to 4 times. At full stacks, double the base damage of [Song of Ruin] before other bonuses. Repeating a skill or changing form ends the effect. [Song of Ruin] deals damage before the stacks clear.",
+  "dragon_ability.malzeno.arcblade_cycle.desc": "Overwhelm your foes with a flowing combo. Each time you switch skills, gain 25% damage starting with that attack. Stacks up to 4 times. At 3 or more stacks, skills ignore 50% of armor. At full stacks, double the base damage of [Song of Ruin] and [Pillar of Creation] before other bonuses. Repeating a skill or changing form clears the stacks. Transformation finishers keep the bonus through the final hit.",
   "effect.malzeno.arcblade_cycle": "Arcblade Cascade",
   "effect.malzeno.laceration": "Bleeding",
   "effect.malzeno.fear": "Fear",
