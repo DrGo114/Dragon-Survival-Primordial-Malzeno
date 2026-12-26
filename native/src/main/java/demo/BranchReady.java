@@ -25,7 +25,7 @@ record BranchReady(String skill) implements CustomPacketPayload {
 
     static void sync(ServerPlayer player,Malzeno.State state){
         String key=Malzeno.casting(player);
-        if(!supports(key)||!state.action.isEmpty()||player.level().getGameTime()<state.available.getOrDefault(key,0L))key="";
+        if(!supports(key)||(!state.action.isEmpty()&&!Zanshin.learned(player))||player.level().getGameTime()<state.available.getOrDefault(key,0L))key="";
         if(key.equals(state.sentReady))return;
         state.sentReady=key;
         PacketDistributor.sendToPlayer(player,new BranchReady(key));

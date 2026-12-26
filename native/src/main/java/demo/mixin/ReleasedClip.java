@@ -18,6 +18,6 @@ abstract class ReleasedClip {
         var state=DragonStateProvider.getData(player);
         if(!state.isDragon() || !state.speciesId().getNamespace().equals("malzeno")) return;
         String name=currentAbilityAnimation.getFirst().getName();
-        if(name.startsWith("Skill") || name.equals("SpecialSkill_Through")) ci.cancel();
+        if(name.startsWith("Skill") || name.startsWith("skill0_") || name.startsWith("SpecialSkill_Through")) ci.cancel();
     }
 }

@@ -16,8 +16,13 @@ record VisualSync(int entity,String clip,long tick,int balance) implements Custo
     public Type<VisualSync> type(){return TYPE;}
     static void register(RegisterPayloadHandlersEvent event){
         event.registrar("1").playToClient(TYPE,CODEC,(packet,ctx)->ctx.enqueueWork(()->{
+            if(packet.clip.startsWith("@flow/")){ FlowHud.receive(packet); return; }
             if(packet.clip.startsWith("@eye/")){ EyeState.receive(ctx.player(),packet.entity,packet.clip.substring(5)); return; }
-            if(ctx.player().getId()==packet.entity)meter=packet.balance;
+            if(ctx.player().getId()==packet.entity){
+                meter=packet.balance;
+                if(packet.clip.equals("skill0_2KK")||packet.clip.equals("skill0_2KK_flow"))
+                    HiddenLocal.fast=packet.clip.endsWith("_flow");
+            }
             if(!packet.clip.isEmpty()){
                 running.entrySet().removeIf(e->e.getValue().tick<packet.tick-100||e.getValue().tick>packet.tick);
                 running.put(packet.entity,packet);

@@ -1,4 +1,38 @@
 {
+  "dragon_ability.malzeno.form_and_flow.desc": [
+    {
+      "start": 111,
+      "text": "Zanshin",
+      "color": "37DDFB"
+    },
+    {
+      "start": 171,
+      "text": "Breath Control",
+      "color": "37DDFB"
+    },
+    {
+      "start": 202,
+      "text": "25%",
+      "color": "EE822F"
+    },
+    {
+      "start": 223,
+      "text": "10%/15%/20%/25%/30%/35%",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.form_and_flow.desc_shift": [
+    {
+      "start": 113,
+      "text": "Zanshin",
+      "color": "37DDFB"
+    },
+    {
+      "start": 286,
+      "text": "1/3/5/7/9/11",
+      "color": "EE822F"
+    }
+  ],
   "item.malzeno.moon_sword.lore": [
     {
       "start": 20,

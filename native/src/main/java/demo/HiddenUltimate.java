@@ -26,6 +26,17 @@ final class HiddenUltimate {
     private static final class State {
         String species;
         String phase = "";
+        float flow=1f, arc=1f;
+        int duration(int ticks){return Zanshin.duration(ticks,flow);}
+        String clip(String name){return flow>1 ? name+"_flow" : name;}
+        void startCast(ServerPlayer p,String key){
+            flow=Malzeno.state(p).flow.consume(p);
+            arc=key.isEmpty()?1f:ArcbladeCycle.use(p,key);
+        }
+        void finish(ServerPlayer p){
+            phase="";
+            Malzeno.state(p).flow.schedule(p,0);
+        }
         long start;
         long end;
         long followupEnd;
@@ -91,8 +102,11 @@ final class HiddenUltimate {
     static void rise(ServerPlayer p) {
         if (!FormIds.owns(p) || !p.isAlive() || p.isSpectator()) return;
         State s = state(p);
-        if (locked(p) || !FormIds.owns(p) || s.jumpUsed) return;
+        if (locked(p) || !Malzeno.state(p).action.isEmpty() || s.jumpUsed) return;
         boolean maiden = maiden(p);
+        s.startCast(p,maiden?"":"hidden_28k");
+        s.fxRiseStarted=false;s.fxSecond=false;s.fxLanding=false;s.fxStompBurst=false;
+        s.riseOrigin=p.position();
         s.jumpUsed = true;
         s.sawAir = false;
         s.wingOpened = false;
@@ -102,7 +116,7 @@ final class HiddenUltimate {
                 + " vy=" + p.getDeltaMovement().y);
         s.phase = "RISE";
         s.start = p.level().getGameTime();
-        s.end = s.start + (maiden ? 10 : 14);
+        s.end = s.start + s.duration(maiden ? 10 : 14);
         s.castId = s.start;
         s.riseHit = false;
         s.riseFx = false;
@@ -110,7 +124,7 @@ final class HiddenUltimate {
         s.airJumped = false;
         s.hits.clear();
         if (maiden) Malzeno.sound(p, "maiden_28k");
-        Malzeno.anim(p, maiden ? "skill0_28K" : "Skill0_28K");
+        Malzeno.anim(p, s.clip(maiden ? "skill0_28K" : "Skill0_28K"));
         Malzeno.push(p, new Vec3(0, 1.0, 0));
     }
 
@@ -122,15 +136,16 @@ final class HiddenUltimate {
             // 龙娘大跳只靠蹲+空格；空中任意时刻可双键踩头，不需要先蓄力。
             if (!s.stompUsed && !p.onGround()
                     && (s.phase.equals("FREE") || s.phase.equals("FALL") || s.phase.equals("RISE"))) {
+                s.arc=ArcbladeCycle.use(p,"hidden_stomp");
                 s.stompUsed = true;
                 s.phase = "STOMP";
                 s.start = now;
-                s.end = now + 9;
+                s.end = now + s.duration(9);
                 s.castId = now;
                 s.stompHit = false;
                 s.hits.clear();
                 HiddenState.send(p, true);
-                Malzeno.anim(p, "skill0_2KK");
+                Malzeno.anim(p, s.clip("skill0_2KK"));
                 Malzeno.push(p, new Vec3(0, -0.2, 0));
             }
             return;
@@ -169,9 +184,11 @@ final class HiddenUltimate {
         }
         if (!s.phase.isEmpty() && !s.phase.equals("FREE")) return;
         if(Diag.enabled()) Diag.log("[MZHIDDEN] drill y=" + p.getY());
+        if(!Malzeno.state(p).action.isEmpty())return;
+        s.startCast(p,"hidden_drill");
         s.phase = "DRILL";
         s.start = p.level().getGameTime();
-        s.end = s.start + 15;
+        s.end = s.start + s.duration(15);
         s.castId = s.start;
         s.dir = p.getLookAngle().normalize();
         s.remaining = 12.0;
@@ -180,12 +197,12 @@ final class HiddenUltimate {
         p.teleportTo(p.getX(), p.getY() + 0.5, p.getZ());
         Malzeno.beginSkillHover(p);
         Malzeno.grantInvuln(p, 2);
-        Malzeno.anim(p, "skill0_46P");
+        Malzeno.anim(p, s.clip("skill0_46P"));
         ChargeFx.burst(p, p.position().add(0, 1.0, 0), 1.8f, 5);
         s.noseFx = ChargeFx.owned(p, CbVfx.NOSE_CONE, 15, 1.2f, 1.2f);
         s.helixFx = ChargeFx.owned(p, CbVfx.HELIX, 15, 1.0f, 1.0f);
         s.fxDrillTicks = 15;
-        Malzeno.push(p, s.dir.scale(2.1));
+        Malzeno.push(p, s.dir.scale(s.flow>1?2.625:2.1));
     }
 
     static void reset(ServerPlayer p) {
@@ -236,14 +253,14 @@ final class HiddenUltimate {
                     ChargeFx.speedlines(p, p.position(), p.getDeltaMovement().scale(-1), 2);
                     s.fxRiseTicks--;
                 }
-                if (!maiden(p) && now - s.start >= 5 && !s.riseFx) {
+                if (!maiden(p) && now - s.start >= s.duration(5) && !s.riseFx) {
                     s.riseFx = true;
                     dragon28Fx(p, true);
                 }
                 if (!maiden(p)) {
                     dragonRiseHit(p, s);
                 }
-                if (!maiden(p) && !s.fxSecond && now - s.start >= 10) {
+                if (!maiden(p) && !s.fxSecond && now - s.start >= s.duration(10)) {
                     s.fxSecond = true;
                     dragon28Fx(p, false);
                 }
@@ -255,6 +272,7 @@ final class HiddenUltimate {
                         s.crossQueued = false;
                         enterCross(p, s, now);
                     } else {
+                        Malzeno.state(p).flow.schedule(p,0);
                         openWings(p, s);
                         s.phase = "FOLLOW";
                         s.followupEnd = now + 20;
@@ -266,13 +284,13 @@ final class HiddenUltimate {
                 if (now >= s.followupEnd) s.phase = "";
             }
             case "CROSS" -> {
-                if (s.hits.isEmpty() && now - s.start == 6) {
+                if (s.hits.isEmpty() && now - s.start == s.duration(6)) {
                     dragonCrossHit(p, s);
                 }
-                if (now >= s.end) s.phase = "";
+                if (now >= s.end) s.finish(p);
             }
             case "STOMP" -> {
-                long age = now - s.start;
+                long age = (now - s.start)*(s.flow>1?5:4)/4;
                 // 前 6 tick 缓降；之后加速下落，但起手动画 skill0_2KK 保留 9 tick。
                 double y = age < 6 ? 0.08 : -Math.min(3.2, 0.2 + 0.5 * (age - 5));
                 p.setDeltaMovement(0, y, 0);
@@ -315,7 +333,7 @@ final class HiddenUltimate {
                     drill(p);
                     return;
                 }
-                if (now >= s.end) { s.phase = ""; s.jumpUsed = false; s.stompUsed = false; s.airJumped = false; }
+                if (now >= s.end) { s.finish(p); s.jumpUsed = false; s.stompUsed = false; s.airJumped = false; }
             }
             case "DRILL" -> tickDrill(p, s, now);
             default -> s.phase = "";
@@ -362,9 +380,10 @@ final class HiddenUltimate {
                 flight.sync(p);
             }
         } catch (Throwable ignored) {}
+        s.startCast(p,"hidden_cross");
         s.phase = "CROSS";
         s.start = now;
-        s.end = now + 42;
+        s.end = now + s.duration(42);
         s.castId = now;
         s.hits.clear();
         Vec3 look = p.getLookAngle();
@@ -374,12 +393,12 @@ final class HiddenUltimate {
         // 斜下方冲量：朝视线水平前方 + 向下，避免纯垂直砸地。
         Malzeno.push(p, new Vec3(flat.x * 0.9, -0.9, flat.z * 0.9));
         Vfx.cross(p, 10);
-        Malzeno.anim(p, "Skill0_2KK");
+        Malzeno.anim(p, s.clip("Skill0_2KK"));
     }
 
     private static void enterLand(ServerPlayer p, State s, long now) {
         s.phase = "LAND";
-        s.end = now + 7;
+        s.end = now + s.duration(7);
         s.jumpUsed = false;
         s.sawAir = false;
         if (s.diveFx != null) {
@@ -392,7 +411,7 @@ final class HiddenUltimate {
         }
         if (maiden(p)) Malzeno.sound(p, "air_crush");
         HiddenState.send(p, false);
-        Malzeno.anim(p, "skill0_2KK_HitGround");
+        Malzeno.anim(p, s.clip("skill0_2KK_HitGround"));
     }
 
     private static void dragonRiseHit(ServerPlayer p, State s) {
@@ -405,7 +424,7 @@ final class HiddenUltimate {
             found++;
             if (s.hits.add(target.getUUID())) {
                 s.riseHit = true;
-                Combat.deal(p, target, 12.5f, "hidden_28k", s.castId);
+                Combat.deal(p, target, 12.5f*s.flow*s.arc, "hidden_28k", s.castId,s.arc);
                 String[] pool = {"hookslash", "hookslash1", "hookslash2", "wetslash1", "wetslash2", "wetslash3"};
                 Malzeno.sound(p, pool[p.getRandom().nextInt(pool.length)]);
             }
@@ -420,7 +439,7 @@ final class HiddenUltimate {
         for (LivingEntity target : p.level().getEntitiesOfClass(LivingEntity.class,
                 p.getBoundingBox().inflate(13), x -> Combat.hostile(p, x))) {
             if (s.hits.add(target.getUUID()) && target.getBoundingBox().getCenter().distanceTo(center) <= 10.0) {
-                Combat.deal(p, target, amount, "hidden_cross", s.castId);
+                Combat.deal(p, target, amount*s.flow*s.arc, "hidden_cross", s.castId,s.arc);
                 String[] pool = {"hookslash", "hookslash1", "hookslash2", "wetslash1", "wetslash2", "wetslash3"};
                 Malzeno.sound(p, pool[p.getRandom().nextInt(pool.length)]);
             }
@@ -434,14 +453,14 @@ final class HiddenUltimate {
         for (LivingEntity target : p.level().getEntitiesOfClass(LivingEntity.class,
                 box, x -> Combat.hostile(p, x))) {
             if (center.distanceTo(target.getBoundingBox().getCenter()) <= 3.0 && s.hits.add(target.getUUID())) {
-                Combat.deal(p, target, amount, "hidden_stomp", s.castId);
+                Combat.deal(p, target, amount*s.flow*s.arc, "hidden_stomp", s.castId,s.arc);
             }
         }
     }
 
     private static void tickDrill(ServerPlayer p, State s, long now) {
         if (now >= s.end || s.remaining <= 0.05) {
-            s.phase = "";
+            s.finish(p);
             endDrillFx(s);
             Malzeno.restoreSkillGravity(p);
             return;
@@ -451,7 +470,7 @@ final class HiddenUltimate {
             ChargeFx.speedlines(p, p.position().add(0, 1.0, 0), s.dir.scale(-1), 2);
             s.fxDrillTicks--;
         }
-        Malzeno.push(p, s.dir.scale(2.1));
+        Malzeno.push(p, s.dir.scale(s.flow>1?2.625:2.1));
         Vec3 to = p.position();
         s.remaining -= from.distanceTo(to);
         float damage = 15f;
@@ -460,12 +479,12 @@ final class HiddenUltimate {
         for (LivingEntity target : p.level().getEntitiesOfClass(LivingEntity.class,
                 cube, x -> Combat.hostile(p, x))) {
             if (s.hits.add(target.getUUID())) {
-                Combat.deal(p, target, damage, "hidden_drill", s.castId);
+                Combat.deal(p, target, damage*s.flow*s.arc, "hidden_drill", s.castId,s.arc);
                 queueMarkBlast(p, s, target, now);
             }
         }
         if (p.horizontalCollision || p.verticalCollision) {
-            s.phase = "";
+            s.finish(p);
             endDrillFx(s);
             Malzeno.restoreSkillGravity(p);
         }

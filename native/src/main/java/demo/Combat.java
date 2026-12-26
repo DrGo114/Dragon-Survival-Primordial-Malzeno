@@ -221,7 +221,7 @@ final class Combat {
                 if(item.getItem() instanceof TieredItem weapon)amount+=.75f*weapon.getTier().getAttackDamageBonus();
                 var type=ball.getTags().contains("mz_charged")?DamageTypesCB.CHARGED:DamageTypesCB.SKILL;
                 var source=new net.minecraft.world.damagesource.DamageSource(p.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getHolderOrThrow(type),ball,p);
-                var damage=FinanceThrow.hurt(ball,target,source,amount*ArcbladeCycle.thrownMultiplier(ball));
+                var damage=FinanceThrow.hurt(ball,target,source,amount*ArcbladeCycle.thrownMultiplier(ball)*Math.max(1f,ball.getPersistentData().getFloat("mz_direct_flow")));
                 landed=damage.landed();
                 if(landed){
                     Malzeno.chargeVein(p);

@@ -115,6 +115,18 @@ public class BranchInput {
         }
     }
 
+    private static Component cooldown(int i,Object[] args) {
+        var label=BranchKeys.label(i).copy();
+        if(args.length==2){
+            try{
+                int ticks=Integer.parseInt(args[i%2].toString());
+                if(ticks>0)return label.append(String.format(java.util.Locale.ROOT," %.1fs",ticks/20f)).withStyle(net.minecraft.ChatFormatting.GRAY);
+                return label.withStyle(net.minecraft.ChatFormatting.AQUA);
+            }catch(NumberFormatException ignored){}
+        }
+        return label;
+    }
+
     @SubscribeEvent public static void hint(ClientChatReceivedEvent.System event) {
         if (!event.isOverlay() || !(event.getMessage().getContents() instanceof TranslatableContents text)) return;
         int pair=switch(text.getKey()) {
@@ -126,8 +138,8 @@ public class BranchInput {
         if (pair==2 && shieldFire(Minecraft.getInstance())) {
             event.setMessage(Component.translatable("malzeno.panel.firing"));
         } else {
-            event.setMessage(Component.empty().append(BranchKeys.label(pair)).append(" | ")
-                .append(BranchKeys.label(pair+1)).withStyle(net.minecraft.ChatFormatting.GRAY));
+            event.setMessage(Component.empty().append(cooldown(pair,text.getArgs())).append(" | ")
+                .append(cooldown(pair+1,text.getArgs())).withStyle(net.minecraft.ChatFormatting.GRAY));
         }
     }
 }

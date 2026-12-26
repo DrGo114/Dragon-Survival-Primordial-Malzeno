@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** The two passives express their configured experience costs in player levels. */
+/** Selected passives express their configured experience costs in player levels. */
 @Mixin(value = ExperiencePointsUpgrade.class, remap = false)
 abstract class PassiveXpGate {
     @Shadow

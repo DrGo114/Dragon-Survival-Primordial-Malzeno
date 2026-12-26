@@ -23,7 +23,7 @@ final class ArcbladeCycle {
 
     static void tick(ServerPlayer player) {
         if (player.tickCount % 10 != 0) return;
-        if (addCard(player)) {
+        if (addCard(player) | ensureFlow(player)) {
             var magic = MagicData.getData(player);
             PacketDistributor.sendToPlayer(player, new SyncMagicData(magic.serializeNBT(player.registryAccess())));
         }
@@ -40,15 +40,21 @@ final class ArcbladeCycle {
         showStacks(player, chain.getInt("stacks"));
     }
 
-    static boolean addCard(ServerPlayer player) {
+    static boolean addCard(ServerPlayer player) { return addCard(player,ABILITY); }
+
+    static boolean ensureFlow(ServerPlayer player) {
+        return addCard(player,ResourceKey.create(DragonAbility.REGISTRY,ResourceLocation.parse("malzeno:form_and_flow")));
+    }
+
+    private static boolean addCard(ServerPlayer player, ResourceKey<DragonAbility> abilityKey) {
         String id = Malzeno.species(player);
         if (!supported(id)) return false;
         var magic = MagicData.getData(player);
-        if (magic.getAbility(ABILITY) != null) return false;
+        if (magic.getAbility(abilityKey) != null) return false;
         var registries = player.registryAccess();
         var species = registries.registryOrThrow(DragonSpecies.REGISTRY).getHolder(
             ResourceKey.create(DragonSpecies.REGISTRY, ResourceLocation.parse(id))).orElse(null);
-        var ability = registries.registryOrThrow(DragonAbility.REGISTRY).getHolder(ABILITY).orElse(null);
+        var ability = registries.registryOrThrow(DragonAbility.REGISTRY).getHolder(abilityKey).orElse(null);
         return species != null && ability != null && species.value().abilities().contains(ability)
             && magic.addAbility(player, ability);
     }
@@ -63,7 +69,7 @@ final class ArcbladeCycle {
     }
 
     static float use(ServerPlayer player, String action) {
-        String skill = skillId(action);
+        String skill = Zanshin.BRANCHES.contains(action) && Zanshin.learned(player) ? action : skillId(action);
         if (skill.isEmpty()) return 1f;
         var state = Malzeno.states.get(player);
         if (state != null && state.superArcStacks >= 0) return 1f;
@@ -80,7 +86,7 @@ final class ArcbladeCycle {
             chain.putString("species", species);
         }
         String previous = chain.getString("last_skill");
-        int stacks = nextStacks(previous, skill, chain.getInt("stacks"));
+        int stacks = FlowTiming.stacks(Zanshin.learned(player),previous,skill,chain.getInt("stacks"));
         chain.putString("last_skill", skill);
         chain.putInt("stacks", stacks);
         data.put(CHAIN, chain);
@@ -116,14 +122,14 @@ final class ArcbladeCycle {
         return switch (action) {
             case "heart_stab", "hagun_slash" -> "blade";
             case "ruin_burst", "ripper_lance" -> "shield";
-            case "flash_strike", "power_release", "throw",
+            case "hidden_28k", "hidden_cross", "hidden_stomp", "hidden_drill", "flash_strike", "power_release", "throw",
                  "moonlight_sonata", "sunset_slash", "mirror_stance" -> action;
             default -> "";
         };
     }
 
     static int nextStacks(String previous, String skill, int stacks) {
-        return previous.isEmpty() || previous.equals(skill) ? 0 : Math.clamp(stacks + 1, 1, MAX_STACKS);
+        return FlowTiming.stacks(false,previous,skill,stacks);
     }
 
     static void reset(ServerPlayer player) {

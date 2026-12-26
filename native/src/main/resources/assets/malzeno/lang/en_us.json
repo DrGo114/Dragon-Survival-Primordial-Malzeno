@@ -1,4 +1,7 @@
 {
+  "dragon_ability.malzeno.form_and_flow": "Form and Flow",
+  "dragon_ability.malzeno.form_and_flow.desc": "Each blade and shield attack has its own cooldown and counts as a separate skill for Arcblade Cascade.\nUnlocks Zanshin. Use your next attack as the rings align to trigger Breath Control. That attack is 25% faster and deals 10%/15%/20%/25%/30%/35% more damage.",
+  "dragon_ability.malzeno.form_and_flow.desc_shift": "Start charging during the previous move and time the release. Guarding, counters and Latent Power do not trigger Zanshin. Throws gain bonus damage on direct hits only. A perfectly timed rising jump empowers the follow-up stomp until landing. Both forms share ranks.\nXP levels per rank: 1/3/5/7/9/11.\nWith this passive, the opening attack grants one stack of Arcblade Cascade. Repeating a move resets the chain.",
   "effect.malzeno.dizzy": "Disoriented",
   "block.malzeno.honey_floor": "Temporary Honey Block",
   "item.malzeno.moon_sword.lore": "Hold right-click to charge. Release to fire a sword wave that marks enemies and inflicts Slowness II for 30 seconds. Kill a target before Slowness wears off to mend your gear based on the XP it drops.\n\n“A replica of a noble’s longsword. Pricey? Who knows. Sturdy? Absolutely. Wear it past a hunter patrol and you might just look the part.”",

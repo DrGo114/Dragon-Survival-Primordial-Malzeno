@@ -61,6 +61,7 @@ public class Malzeno {
   String action="",form="normal",hold="",shieldPose="",sentReady=""; boolean empowered,veinSuper,holdEmpower,terminatedThisCast; boolean charged,bloodCdProc; java.util.Set<String> castClaims=new java.util.HashSet<>(); java.util.Set<UUID> chargedEcho=new java.util.HashSet<>(); String chargingBranch=""; long branchChargeStart=0; String branchSide=""; Vec3 flashTarget; String flashPhase=""; boolean flashHover; String gunAnim=""; long gunFireUntil=0;
   String dashSkill=""; Vec3 dashDir=Vec3.ZERO,dashPrev=Vec3.ZERO; double dashSpeed=0,dashRemaining=0; float dashDamage=0; boolean dashInvuln=false; long dashUntil=0; java.util.Set<UUID> dashHits=new java.util.HashSet<>(); double superLift,groundY; long invulnUntil; long castStart; String superForm=""; java.util.Set<String> veinKeys=new java.util.HashSet<>(); int guardStart; List<MobEffectInstance> transmitted=List.of(); Set<UUID> launched=new HashSet<>(); int age,holdTick,guard,fxOrdinal,fxWindow=-1; long lastHold,transformEnd;
   int superArcStacks=-1;
+  final Zanshin flow=new Zanshin();
   float attackArcMultiplier=1f,guardArcMultiplier=1f,dashArcMultiplier=1f;
   record Echo(UUID target,float amount,long due,String action,long castId,float arcMultiplier,boolean reward){} List<Combat.Wave> waves=new ArrayList<>(); List<Echo> delayed=new ArrayList<>(); boolean aggressive,throwCancelled; Vec3 dashOrigin; int guardUntil; boolean guardLatch; Entity carried; float healed;
   net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim;
@@ -127,7 +128,7 @@ public class Malzeno {
    level.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER,c.x,c.y,c.z,1,0,0,0,0);
    Vfx.nukeBurst(p,c.x,c.y,c.z);
    // One snapshot for the whole blast, even if the first hit heals the caster.
-   float dmg=p.getMaxHealth()*ArcbladeCycle.superMultiplier(arcStacks);
+   float dmg=p.getMaxHealth()*state(p).flow.damage*ArcbladeCycle.superMultiplier(arcStacks);
    var type=p.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
        .getHolderOrThrow(DamageTypesCB.EXTINCTION_SONG);
    for(var e:level.getEntitiesOfClass(LivingEntity.class,box,x->Combat.hostile(p,x))){
@@ -323,6 +324,7 @@ public class Malzeno {
    "malzeno:power_release","malzeno:throw","malzeno:mirror_stance","malzeno:maiden",
    "malzeno:back_to_dragon","malzeno:flash_strike"));
   keys.remove(self);
+  keys.addAll(Zanshin.BRANCHES);keys.remove(action);
   long now=p.level().getGameTime();State s=state(p);
   for(String k:keys){
    long cur=s.available.getOrDefault(k,0L);
@@ -348,7 +350,7 @@ public class Malzeno {
  }
  @Deprecated static boolean wingOnly(String n){return layerForClip(n)==AnimationLayer.BREATH;}
  static void anim(ServerPlayer p,String n,AnimationType t){if(n.isEmpty())return;
-  if(Diag.enabled() && (layerForClip(n)!=AnimationLayer.BASE||n.startsWith("SpecialSkill_"))) Diag.log("[SEND] "+n+" layer="+layerForClip(n).name());PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new VisualSync(p.getId(),n,p.level().getGameTime(),bal(p)));PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new SyncAbilityAnimation(p.getId(),t,Either.right(new SimpleAbilityAnimation(n,layerForClip(n),2,false,false))));}
+  if(Diag.enabled() && (layerForClip(n)!=AnimationLayer.BASE||n.startsWith("SpecialSkill_"))) Diag.log("[SEND] "+n+" layer="+layerForClip(n).name());PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new VisualSync(p.getId(),n,p.level().getGameTime(),bal(p)));PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new SyncAbilityAnimation(p.getId(),t,Either.right(new SimpleAbilityAnimation(t==AnimationType.PLAY_ONCE?state(p).flow.animation(p,n):n,layerForClip(n),2,false,false))));}
  static void command(ServerPlayer p,String s){p.server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(2).withSuppressedOutput(),s);}
  static void grantInvuln(ServerPlayer p,int seconds){
   State s=state(p);long u=p.level().getGameTime()+seconds*20L;
@@ -363,7 +365,7 @@ public class Malzeno {
  }
  static void cutAllCooldowns(ServerPlayer p,int ticks){
   State s=state(p);long now=p.level().getGameTime();
-  String[] keys=new String[]{"malzeno:blade","malzeno:shield","blade","shield","moonlight_sonata","sunset_slash","power_release","throw","mirror_stance","maiden","back_to_dragon","flash_strike"};
+  String[] keys=new String[]{"heart_stab","hagun_slash","ruin_burst","ripper_lance","malzeno:blade","malzeno:shield","blade","shield","moonlight_sonata","sunset_slash","power_release","throw","mirror_stance","maiden","back_to_dragon","flash_strike"};
   for(String k:keys){
    long cur=s.available.getOrDefault(k,0L);
    if(cur>now)s.available.put(k,Math.max(now,cur-ticks));
@@ -434,15 +436,19 @@ public class Malzeno {
  static int chargeTicks(){return 20;}
  static void clearBranchCharge(State s){s.chargingBranch="";s.branchChargeStart=0;s.branchSide="";}
  static void start(ServerPlayer p,String key){start(p,key,false);}
- static void start(ServerPlayer p,String key,boolean charged){State s=state(p);if(s.flashHover){restoreSkillGravity(p);s.flashHover=false;}s.flashPhase="";s.flashTarget=null;s.gunAnim="";s.charged=charged;s.bloodCdProc=false;s.chargedEcho.clear();s.chargingBranch="";s.branchChargeStart=0;endDash(s);s.castStart=p.level().getGameTime();
+ static void start(ServerPlayer p,String key,boolean charged){State s=state(p);if(s.flashHover){restoreSkillGravity(p);s.flashHover=false;}s.flashPhase="";s.flashTarget=null;s.gunAnim="";s.flow.start(p);s.charged=charged;s.bloodCdProc=false;s.chargedEcho.clear();s.chargingBranch="";s.branchChargeStart=0;endDash(s);s.castStart=p.level().getGameTime();
   s.attackArcMultiplier=ArcbladeCycle.use(p,key);
   if(Set.of("maiden","back_to_dragon","power_release","landing_girl","landing_dragon").contains(key))grantInvuln(p,3);
-  s.action=key;s.age=0;s.form=form(p);if(s.form.equals("blood_erosion")&&FormIds.owns(p))Passives.selfBloodblight(p,100);s.hits.clear();s.veinKeys.clear();s.transmitted=List.of();s.launched.clear();s.healed=0;s.fxOrdinal=0;s.fxWindow=-1;s.aggressive=negative(p);var v=variant(key,s.form);if(v.has("animation")&&!v.get("animation").isJsonNull())anim(p,v.get("animation").getAsString());if(s.form.equals("normal")&&species(p).equals("malzeno:primordial")&&!Set.of("power_release","back_to_dragon").contains(key)){int change=s.aggressive?-10:10;if(Options.level(p,"sun_and_moon")>0&&(s.aggressive?p.level().isDay():p.level().isNight()))change+=s.aggressive?-2:2;bal(p,bal(p)+change);if(s.aggressive)Passives.selfBloodblight(p,100);}}
+  s.action=key;s.age=0;s.form=form(p);if(s.form.equals("blood_erosion")&&FormIds.owns(p))Passives.selfBloodblight(p,100);s.hits.clear();s.veinKeys.clear();s.transmitted=List.of();s.launched.clear();s.healed=0;s.fxOrdinal=0;s.fxWindow=-1;s.aggressive=negative(p);var v=variant(key,s.form);if(!key.equals("flash_strike")&&!key.equals("back_to_dragon")&&v.has("animation")&&!v.get("animation").isJsonNull())anim(p,v.get("animation").getAsString());if(s.form.equals("normal")&&species(p).equals("malzeno:primordial")&&!Set.of("power_release","back_to_dragon").contains(key)){int change=s.aggressive?-10:10;if(Options.level(p,"sun_and_moon")>0&&(s.aggressive?p.level().isDay():p.level().isNight()))change+=s.aggressive?-2:2;bal(p,bal(p)+change);if(s.aggressive)Passives.selfBloodblight(p,100);}}
  static void cast(ServerPlayer p,String key){
-  String id=species(p);if(!id.startsWith("malzeno:"))return;if(HiddenUltimate.locked(p))return;State s=state(p);long now=p.level().getGameTime();
+  String id=species(p);if(!id.startsWith("malzeno:"))return;State s=state(p);long now=p.level().getGameTime();
   boolean girl=id.equals("malzeno:maiden");if(!key.equals("settings")&&girl!=Set.of("back_to_dragon","moonlight_sonata","sunset_slash","mirror_stance").contains(key))return;
   String cdKey=(key.equals("blade")||key.equals("shield"))?"malzeno:"+key:key;
   // 退出形态不受冷却限制：已经在无垢/血气状态时，再按一次就该回到常态
+  if(HiddenUltimate.locked(p)){
+   if(now>=s.available.getOrDefault(cdKey,0L))s.flow.precharge(p,key);
+   return;
+  }
   if(key.equals("power_release")&&!form(p).equals("normal")){
    ArcbladeCycle.use(p,key);
    p.removeEffect(Assets.BLOOD);p.removeEffect(Assets.AMALA);
@@ -451,25 +457,26 @@ public class Malzeno {
    return;
   }
   boolean slotThrow=key.equals("throw")&&FinanceThrow.enabled(p);
-  if((!slotThrow&&now<s.available.getOrDefault(cdKey,0L))||!s.action.isEmpty())return;
+  if(!slotThrow&&now<s.available.getOrDefault(cdKey,0L))return;
+  if(!s.action.isEmpty()){s.flow.precharge(p,key);return;}
   if((key.equals("blade")||key.equals("shield"))&&!s.hold.equals(key)){
    if(!key.equals(s.chargingBranch)){s.chargingBranch=key;s.branchChargeStart=0;s.branchSide="";}
   }
   // 2/3 技能：按住蓄力，松手再出招（照搬投掷的模型，不放预备动画）
   if(key.equals("moonlight_sonata")||key.equals("sunset_slash")){
-   if(!s.hold.equals(key))s.holdTick=p.tickCount;
+   if(!s.hold.equals(key))s.holdTick=s.flow.holdStart(p,key);
    s.hold=key;s.lastHold=now;
    return;
   }
   if(Set.of("blade","shield","mirror_stance","throw").contains(key)){
    if(key.equals("mirror_stance")&&!s.guardLatch){
     s.guardStart=p.tickCount;s.guardUntil=p.tickCount+guardTicks("max_hold_seconds");s.guardLatch=true;
-    s.guardArcMultiplier=ArcbladeCycle.use(p,key);
+    s.guardArcMultiplier=1f;
    }
    if(key.equals("mirror_stance")&&girl&&!s.shieldPose.equals("mirror")){s.shieldPose="mirror";anim(p,"Skill4_ViciousBarbs_block",AnimationType.LOOPING);}
    if(key.equals("throw")&&!s.hold.equals(key)){
     if(slotThrow&&!FinanceThrow.ready(p,p.getInventory().selected)){MagicData.getData(p).stopCasting(p);return;}
-    s.throwCancelled=false;s.holdTick=p.tickCount;
+    s.throwCancelled=false;s.holdTick=s.flow.holdStart(p,key);
     // 先判定抓到没有，再只发一个循环动画（原来同一 tick 连发 Hold+Carry 会互相顶掉）
     String pose="SpecialSkill_Through_Hold";
     if(p.getMainHandItem().isEmpty()){
@@ -488,13 +495,18 @@ public class Malzeno {
     var flight=by.dragonsurvivalteam.dragonsurvival.registry.attachments.FlightData.getData(p);
     if(flight.areWingsSpread){flight.areWingsSpread=false;flight.sync(p);}
     String pose=!p.onGround()||p.isInWater()?"FreeState":p.isShiftKeyDown()?"Crouch":Math.hypot(p.getX()-p.xOld,p.getZ()-p.zOld)>.008?"Move":"Stand";
-    if(!pose.equals(s.shieldPose)){s.shieldPose=pose;PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new SyncAbilityAnimation(p.getId(),AnimationType.LOOPING,Either.right(new SimpleAbilityAnimation("Skill2_Hold_"+pose,AnimationLayer.BASE,2,true,true))));}
+    if(!s.flow.windingDown(p)&&!pose.equals(s.shieldPose)){s.shieldPose=pose;PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new SyncAbilityAnimation(p.getId(),AnimationType.LOOPING,Either.right(new SimpleAbilityAnimation("Skill2_Hold_"+pose,AnimationLayer.BASE,2,true,true))));}
    }
    if(p.tickCount%6==0&&(key.equals("blade")||key.equals("shield"))){
     String label=key.equals("blade")?"blade":"shield";
-    if(key.equals(s.chargingBranch)&&!s.branchSide.isEmpty()){
+    if(form(p).equals("amala")&&key.equals(s.chargingBranch)&&!s.branchSide.isEmpty()){
      int held=Math.max(0,(int)(p.tickCount-s.branchChargeStart));int pct=(int)Math.min(100,held*100/chargeTicks());
      msg(p,pct>=100?"release":"cancel",pct+"%");
+    }else if(Zanshin.learned(p)){
+     boolean blade=key.equals("blade");
+     long left=s.available.getOrDefault(blade?"heart_stab":"ruin_burst",0L);
+     long right=s.available.getOrDefault(blade?"hagun_slash":"ripper_lance",0L);
+     msg(p,label,(int)Math.max(0,left-now),(int)Math.max(0,right-now));
     }else msg(p,label);
    }
    s.hold=key;s.lastHold=now;return;
@@ -502,12 +514,12 @@ public class Malzeno {
   if(key.equals("power_release")){
    if(Math.abs(bal(p))!=100||!Set.of("adult","ancient").contains(DragonStateProvider.getData(p).stageId().getPath())){msg(p,"limit");return;}
    s.attackArcMultiplier=ArcbladeCycle.use(p,key);
-   s.action=key;s.form=bal(p)<0?"blood_erosion":"amala";s.age=0;sound(p,bal(p)<0?"henshin_blood":"henshin_amala");return;
+   s.flow.damage=1f;s.action=key;s.form=bal(p)<0?"blood_erosion":"amala";s.age=0;sound(p,bal(p)<0?"henshin_blood":"henshin_amala");return;
   }
   cd(p,key,skills.containsKey(key)?skills.get(key).get("cooldown_ticks").getAsInt():15);
   switch(key){
    case "settings"->{OpenConfig.send(p);}
-   case "maiden"->{s.action="maiden";s.form=form(p);s.empowered=!s.form.equals("normal");s.age=0;anim(p,"Skill6_Henshin_To_GirlState");
+   case "maiden"->{s.flow.start(p);s.castStart=now;s.action="maiden";s.form=form(p);s.empowered=!s.form.equals("normal");s.age=0;
     s.veinSuper=s.empowered&&vein(p)>=VEIN_MAX;}
     case "flash_strike"->{
      var teleport=variant(key,form(p)).getAsJsonObject("teleport");
@@ -546,7 +558,7 @@ public class Malzeno {
   var box=p.getBoundingBox().inflate(radius);
   for(var t:p.level().getEntitiesOfClass(LivingEntity.class,box,x->Combat.hostile(p,x))){
    if(p.distanceToSqr(t)>radius*radius)continue;
-   if(!Combat.deal(p,t,damage,cast.action,cast.castStart,arcMultiplier))continue;
+   if(!Combat.deal(p,t,damage*cast.flow.damage,cast.action,cast.castStart,arcMultiplier))continue;
    if(knock){Vec3 d=t.position().subtract(p.position());if(d.horizontalDistanceSqr()<1e-4)d=p.getLookAngle();push(t,new Vec3(d.x,0,d.z).normalize().scale(0.9).add(0,0.55,0));}
   }
  }
@@ -559,7 +571,7 @@ public class Malzeno {
    if(forward<0||forward>length)continue;
    double side=Math.abs(d.x*look.z-d.z*look.x);
    if(side>width*0.5*(0.4+forward/length))continue;
-   if(!Combat.deal(p,t,damage))continue;
+   if(!Combat.deal(p,t,damage*state(p).flow.damage))continue;
    push(t,look.scale(0.8).add(0,0.85,0));
   }
  }
@@ -579,7 +591,7 @@ public class Malzeno {
    float speed=cfg!=null&&cfg.has("speed")?cfg.get("speed").getAsFloat():0.9f;
    float radius=cfg!=null&&cfg.has("radius")?cfg.get("radius").getAsFloat():2.2f;
    var cast=state(p);
-   w.setup(life,damage*cast.attackArcMultiplier,speed*speedMul,radius*effectScale(p));w.action(cast.action);w.castId(cast.castStart);
+   w.setup(life,damage*cast.flow.damage*cast.attackArcMultiplier,speed*speedMul,radius*effectScale(p));w.action(cast.action);w.castId(cast.castStart);
    ArcbladeCycle.captureThrow(w,cast.attackArcMultiplier);
    w.kind(kind);
    p.level().addFreshEntity(w);
@@ -636,6 +648,7 @@ public class Malzeno {
   var h=DragonStateProvider.getData(p);
   double growth=h.getGrowth();String stage=h.stageId().toString();
   var registry=p.registryAccess();var magic=MagicData.getData(p);
+  int flowRank=Options.level(p,Zanshin.ID);
   var previousMagic=magic.serializeNBT(registry);
   FinanceThrow.migrateUnlock(p,previousMagic);
   var saved=p.getPersistentData().getCompound("mz_form_slots");
@@ -686,6 +699,9 @@ public class Malzeno {
   st.superArcStacks=outgoingStacks;
   if(!landingSuper)ArcbladeCycle.reset(p);
   ArcbladeCycle.addCard(p);
+  ArcbladeCycle.ensureFlow(p);
+  for(var ability:magic.getAbilities().values())
+   if(ability.location().toString().equals("malzeno:form_and_flow"))ability.setLevel(flowRank);
   state(p).attackArcMultiplier=1f;
   state(p).guardArcMultiplier=1f;
   MaidenPassives.switched(p);
@@ -701,6 +717,9 @@ public class Malzeno {
 
 static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e instanceof ServerPlayer sp)sp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(sp));}
  static void release(ServerPlayer p,State s){
+  if(!s.action.isEmpty()||HiddenUltimate.locked(p)){
+   Carry.resumeAi(s.carried);s.carried=null;return;
+  }
   if(s.hold.equals("moonlight_sonata")||s.hold.equals("sunset_slash")){
    String key=s.hold;int held=p.tickCount-s.holdTick;
    if(Diag.enabled()) Diag.log("[MaidenCharge] skill="+key+" heldTicks="+held+" charged="+(held>=20));
@@ -720,6 +739,7 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
    ItemStack stack=p.getMainHandItem();
    boolean launched=false;
    if(s.carried instanceof LivingEntity held){
+    s.flow.start(p);held.getPersistentData().putFloat("mz_direct_flow",s.flow.damage);
     Carry.launched(p,held,ArcbladeCycle.use(p,"throw"));launched=true;
     if(slotThrow)FinanceThrow.startCooldown(p,slot);
    } else if(stack.getItem() instanceof ArrowItem ammo){
@@ -730,8 +750,8 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
     arrow.shootFromRotation(p,p.getXRot(),p.getYRot(),0,3.1f*(1+Math.min(1,(p.tickCount-s.holdTick)/24f)),0);
     launched=p.level().addFreshEntity(arrow);
     if(launched){
-     float arcMultiplier=ArcbladeCycle.use(p,"throw");
-     arrow.setBaseDamage(arrow.getBaseDamage()*arcMultiplier);
+     s.flow.start(p);float arcMultiplier=ArcbladeCycle.use(p,"throw");
+     arrow.setBaseDamage(arrow.getBaseDamage()*arcMultiplier*s.flow.damage);
      ArcbladeCycle.captureThrow(arrow,arcMultiplier);
     }
     if(slotThrow&&launched)FinanceThrow.startCooldown(p,slot);
@@ -743,12 +763,12 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
     if(p.tickCount-s.holdTick>=num(skills.get("throw"),"charged_after_ticks",8))ball.addTag("mz_charged");
     ball.shootFromRotation(p,p.getXRot(),p.getYRot(),0,throwSpeed(p,s),0);
     launched=p.level().addFreshEntity(ball);
-    if(launched)ArcbladeCycle.captureThrow(ball,ArcbladeCycle.use(p,"throw"));
+    if(launched){s.flow.start(p);ball.getPersistentData().putFloat("mz_direct_flow",s.flow.damage);ArcbladeCycle.captureThrow(ball,ArcbladeCycle.use(p,"throw"));}
     if(slotThrow&&launched)FinanceThrow.snapshot(ball,p,slot,FinanceThrow.startCooldown(p,slot));
     if((launched||!slotThrow)&&!p.isCreative())stack.shrink(1);
    }
-   if(launched||!slotThrow){
-    anim(p,"SpecialSkill_Through");
+   if(launched){
+    anim(p,"SpecialSkill_Through");s.flow.damage=1f;
     if(!slotThrow)cd(p,"throw",skills.get("throw").get("cooldown_ticks").getAsInt());
     sound(p,"minecraft:entity.snowball.throw");
    }
@@ -801,32 +821,42 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
   }catch(Throwable t){}
  }
   static int branchCast(ServerPlayer p,String side,String action){
-  if(HiddenUltimate.locked(p))return 0;
+  if(HiddenUltimate.locked(p)&&!action.equals("press")&&!action.equals("cancel"))return 0;
   if(!Set.of("left","right").contains(side)||!species(p).equals("malzeno:primordial"))return 0;
   String ready=casting(p);boolean left=side.equals("left");
   String key=switch(ready){case "malzeno:blade"->left?"heart_stab":"hagun_slash";case "malzeno:shield"->left?"ruin_burst":"ripper_lance";default->"";};
   if(key.isEmpty())return 0;
   State s=state(p);
+  boolean split=Zanshin.learned(p);
+  long now=p.level().getGameTime();
+  boolean cooling=now<s.available.getOrDefault(ready,0L)||now<s.available.getOrDefault(key,0L);
   if(action.equals("press")){
-   if(!s.action.isEmpty()||p.level().getGameTime()<s.available.getOrDefault(ready,0L))return 0;
+   if(((!s.action.isEmpty()||HiddenUltimate.locked(p))&&!split)||cooling){clearBranchCharge(s);return 0;}
    s.chargingBranch=ready.endsWith("blade")?"blade":"shield";s.branchSide=side;
-   if(s.branchChargeStart==0)s.branchChargeStart=p.tickCount;
+   s.branchChargeStart=p.tickCount;
    msg(p,"hold");return 1;
   }
   if(action.equals("cancel")){clearBranchCharge(s);return 1;}
-  if(!s.action.isEmpty()||p.level().getGameTime()<s.available.getOrDefault(ready,0L))return 0;
+  if(!s.action.isEmpty()||cooling){clearBranchCharge(s);return 0;}
   if(ready.endsWith("shield")&&DragonStateProvider.getData(p).stageId().getPath().equals("newborn"))return 0;
   boolean charged=action.equals("stop")&&form(p).equals("amala")
-    &&ready.equals("malzeno:"+s.chargingBranch)&&p.tickCount-s.branchChargeStart>=chargeTicks();
+    &&s.branchChargeStart>0&&side.equals(s.branchSide)&&ready.equals("malzeno:"+s.chargingBranch)&&p.tickCount-s.branchChargeStart>=chargeTicks();
   if(Diag.enabled()) Diag.log("[MZBRANCH] ready="+ready+" side="+side+" action="+action+" held="+(p.tickCount-s.branchChargeStart)+" charged="+charged);
   clearBranchCharge(s);
-  MagicData.getData(p).stopCasting(p);cd(p,ready,skills.get(key).get("cooldown_ticks").getAsInt());start(p,key,charged);return 1;
+  int cooldown=skills.get(key).get("cooldown_ticks").getAsInt();
+  if(split){
+   s.available.put(key,now+cooldown);
+   s.shieldPose="";
+  }else{
+   MagicData.getData(p).stopCasting(p);cd(p,ready,cooldown);
+  }
+  start(p,key,charged);return 1;
  }
  static void endDash(State s){s.dashSkill="";s.dashRemaining=0;s.dashInvuln=false;s.dashUntil=0;s.dashHits.clear();}
   static void beginDash(ServerPlayer p,State s,String skill,double speed,double dist,float damage,boolean invuln){
-   s.dashSkill=skill;s.dashDir=p.getLookAngle().normalize();s.dashSpeed=speed;s.dashRemaining=dist;
+   s.dashSkill=skill;s.dashDir=p.getLookAngle().normalize();s.dashSpeed=speed*(s.flow.damage>1?1.25:1);s.dashRemaining=dist;
    s.dashArcMultiplier=skill.equals(s.action)?s.attackArcMultiplier:1f;
-   s.dashDamage=damage*s.dashArcMultiplier;
+   s.dashDamage=damage*s.dashArcMultiplier*s.flow.damage;
    s.dashInvuln=invuln;
    s.dashUntil=p.level().getGameTime()+(long)(Math.ceil(dist/Math.max(0.01,speed))+40);s.dashPrev=p.position();s.dashHits.clear();
    if(Diag.enabled()) Diag.log("[MZDASH] begin skill="+skill+" dist="+dist+" speed="+speed+" chargedDamage="+damage);
@@ -904,7 +934,7 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
    if(!s.hits.get(i).add(target.getUUID()))continue;
    
    boolean blood=skillForm.equals("blood_erosion"),moon=skillForm.equals("amala");float damage=(float)num(w,"damage",6)*(s.aggressive&&skillForm.equals("normal")&&species(p).equals("malzeno:primordial")?1.15f:1);
-   damage*=arcMultiplier;
+   damage*=arcMultiplier*(i<0?1f:s.flow.damage);
    if(chargedStab)damage*=1.35f;
    if(action.equals("flash_strike")&&blood&&Passives.infected(target)){damage*=2;}
    float healthBefore=target.getHealth();
@@ -1008,6 +1038,7 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
   ArcbladeCycle.tick(p);reach(p);if(p.tickCount%10==0)initializeDragonSlots(p);if(p.tickCount%40==0&&species(p).startsWith("malzeno:"))syncHud(p);SignDelivery.cleanup(p,false);if(species(p).startsWith("malzeno:")&&MagicData.getData(p).getCurrentMana()>0)MagicData.getData(p).setCurrentMana(p,0);if(p.tickCount%20==0&&species(p).startsWith("malzeno:"))PacketDistributor.sendToPlayer(p,new VisualSync(p.getId(),"",p.level().getGameTime(),bal(p)));State s=p.getPersistentData().contains("mz_transform_end")||BranchReady.supports(casting(p))?state(p):states.get(p);
   if(p.getPersistentData().contains(SAVED_GRAVITY)&&(s==null||(!s.flashHover&&s.superLift==0&&!s.action.equals("power_release")&&!HiddenUltimate.locked(p))))restoreSkillGravity(p);
   if(s==null)return;
+  s.flow.tick(p);
   HiddenUltimate.tick(p);
   updateGunAnim(p,s);
    if(species(p).equals("malzeno:maiden"))killFlight(p);
@@ -1022,7 +1053,7 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
    if(p.tickCount%2==0)msg(p,pct>=100?"charged":"charging",pct+"%");
   }
   if(!s.hold.isEmpty()&&!casting(p).equals("malzeno:"+s.hold)&&now>s.lastHold){release(p,s);
-   if(s.hold.equals("blade")||s.hold.equals("shield"))clearBranchCharge(s);
+   if(s.hold.equals(s.chargingBranch))clearBranchCharge(s);
    if(s.hold.equals("mirror_stance")&&s.guardUntil>p.tickCount){if(p.tickCount-s.guardStart<=4){s.guardUntil=s.guardStart+guardTicks("tap_seconds");anim(p,"Skill4_ViciousBarbs_block");}else s.guardUntil=0;}
    s.hold="";s.guardLatch=false;s.shieldPose="";}
   if(s.hold.equals("throw")&&s.carried==null&&!p.getMainHandItem().isEmpty()){
@@ -1045,13 +1076,19 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
      chargeVein(p,"echo:"+hit.target()+":"+hit.due());
    return true;});
   if(!s.dashSkill.isEmpty())advanceDash(p,s);
-  if(!form(p).equals("amala")&&!s.chargingBranch.isEmpty())clearBranchCharge(s);
-  if(s.action.isEmpty())return;int age=s.age++;String key=s.action;
+  if(!s.chargingBranch.isEmpty()&&!casting(p).equals("malzeno:"+s.chargingBranch))clearBranchCharge(s);
+  if(s.action.isEmpty())return;
+  int frames=s.flow.frames();
+  for(int frame=0;frame<frames&&!s.action.isEmpty();frame++)advanceAction(p,s,now);
+  if(s.action.isEmpty())s.flow.damage=1f;
+ }
+ static void advanceAction(ServerPlayer p,State s,long now){
+  int age=s.age++;String key=s.action;
   if(key.equals("flash_strike")&&"move".equals(s.flashPhase)){
    if(age==0)anim(p,"Skill3_FlashStrike_move");
    if(age>=12){
     if(s.flashTarget!=null)moveTo(p,s.flashTarget);
-    if(s.form.equals("normal")){s.action="";s.flashPhase="";}
+    if(s.form.equals("normal")){s.action="";s.flashPhase="";s.flow.schedule(p,0);}
     else{
      p.teleportTo(p.getX(),p.getY()+5,p.getZ());
      grantInvuln(p,3);beginSkillHover(p);s.flashHover=true;
@@ -1196,7 +1233,7 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
   if(p.tickCount<s.guard){e.setCanceled(true);return;}
   Vec3 src=e.getSource().getSourcePosition();if(src==null||src.subtract(p.position()).dot(p.getLookAngle())<=0)return;
   if(s.carried instanceof LivingEntity living&&living.isAlive()&&e.getSource().getEntity()!=living){s.carried=null;try{living.hurt(e.getSource(),e.getAmount()*(living instanceof net.minecraft.world.entity.animal.IronGolem?.25f:1));}finally{if(living.isAlive())s.carried=living;}if(living instanceof net.minecraft.world.entity.animal.IronGolem iron && living.isAlive())iron.setTarget(p);e.setCanceled(true);return;}
-  boolean wingShield=casting(p).equals("malzeno:shield")&&p.level().getGameTime()>=s.available.getOrDefault("malzeno:shield",0L)&&!DragonStateProvider.getData(p).stageId().getPath().equals("newborn");
+  boolean wingShield=s.action.isEmpty()&&!s.flow.windingDown(p)&&!HiddenUltimate.locked(p)&&casting(p).equals("malzeno:shield")&&p.level().getGameTime()>=s.available.getOrDefault("malzeno:shield",0L)&&!DragonStateProvider.getData(p).stageId().getPath().equals("newborn");
   if(wingShield){
    var rules=variant("mountain_shield","normal").getAsJsonObject("block");
    double facing=src.subtract(p.getEyePosition()).multiply(1,0,1).normalize().dot(p.getLookAngle().multiply(1,0,1).normalize());
@@ -1225,6 +1262,7 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
      shape.addProperty("width",5);
      counter.add("shape",shape);
     }
+    s.guardArcMultiplier=ArcbladeCycle.use(p,"mirror_stance");
     window(p,s,-1,counter,s.guardArcMultiplier);
     if(s.hits.get(-1).isEmpty())sound(p,"hookslash"+(p.getRandom().nextBoolean()?1:2));
    }

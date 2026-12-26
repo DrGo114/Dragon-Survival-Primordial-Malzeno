@@ -144,7 +144,7 @@ public final class HiddenInput {
             input.leftImpulse = 0;
             input.jumping = false;
             if (stompMode && HiddenLocal.stomp && !mc.player.onGround()) {
-                int age = mc.player.tickCount - stompStart;
+                int age = (mc.player.tickCount - stompStart)*(HiddenLocal.fast?5:4)/4;
                 double y = age < 6 ? 0.08 : -Math.min(3.20, 0.20 + 0.50 * (age - 5));
                 // 客户端也清横向惯性，避免只靠服务端纠偏。
                 mc.player.setDeltaMovement(0, y, 0);

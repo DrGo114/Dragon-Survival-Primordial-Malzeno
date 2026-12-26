@@ -76,13 +76,14 @@ final class Carry {
             thrown.setDeltaMovement(v.x*.99,v.y-.06,v.z*.99);
         }
         int elapsed=(int)(level.getGameTime()-data.getLong("mz_throw_start"));
-        if(!(level.getPlayerByUUID(data.getUUID("mz_throw_owner")) instanceof ServerPlayer p)||elapsed>60||!thrown.isAlive()){data.remove("mz_throw_owner");ArcbladeCycle.captureThrow(thrown,1f);return;}
+        if(!(level.getPlayerByUUID(data.getUUID("mz_throw_owner")) instanceof ServerPlayer p)||elapsed>60||!thrown.isAlive()){data.remove("mz_throw_owner");data.remove("mz_direct_flow");ArcbladeCycle.captureThrow(thrown,1f);return;}
         if(elapsed<2)return;
         var targets=level.getEntitiesOfClass(LivingEntity.class,thrown.getBoundingBox().inflate(.35),t->t!=thrown&&Combat.hostile(p,t));
         if(targets.isEmpty()&&!thrown.onGround()&&!thrown.horizontalCollision)return;
         data.remove("mz_throw_owner");
         float arcMultiplier=ArcbladeCycle.thrownMultiplier(thrown);
-        float amount=creatureBaseDamage(thrown)*arcMultiplier;
+        float amount=creatureBaseDamage(thrown)*arcMultiplier*Math.max(1f,data.getFloat("mz_direct_flow"));
+        data.remove("mz_direct_flow");
         ArcbladeCycle.captureThrow(thrown,1f);
         for(var target:targets){
             if(target instanceof net.minecraft.world.entity.player.Player pl&&pl.isBlocking()&&pl.getLookAngle().dot(thrown.position().subtract(pl.position()))>0){pl.disableShield();continue;}

@@ -4,7 +4,7 @@ license = "Malzeno Noncommercial Source License 1.0 (see LICENSE)"
 
 [[mods]]
 modId = "malzeno"
-version = "1.0.0"
+version = "1.0.1"
 displayName = "Malzeno (Native)"
 logoFile = "icon.png"
 authors = "DrGo"

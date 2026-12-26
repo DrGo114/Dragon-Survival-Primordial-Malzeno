@@ -12,6 +12,34 @@ from uuid import uuid4
 from zipfile import ZIP_DEFLATED, ZipFile
 
 
+def timed_clips(file, lengths):
+    """Bake fast variants from authored keyframes without changing shared controllers."""
+    import copy
+    doc = json.loads(file.read_bytes())
+    clips = doc["animations"]
+    for name, clip in list(clips.items()):
+        if not name.startswith(("Skill1_", "Skill2_Ruin", "Skill2_Ripper", "Skill2_Moon",
+                                "Skill3_", "Skill6_", "Skill0_", "skill0_", "SpecialSkill_Through")):
+            continue
+        if "animation_length" not in clip:
+            continue
+        fast = copy.deepcopy(clip)
+        lengths[name] = round(clip["animation_length"] * 20)
+        fast["animation_length"] = round(clip["animation_length"] * .8, 6)
+        def retime(track):
+            if isinstance(track, dict) and all(k.replace(".", "", 1).isdigit() for k in track):
+                return {str(round(float(k) * .8, 6)): v for k, v in track.items()}
+            return track
+        for bone in fast.get("bones", {}).values():
+            for channel in bone:
+                bone[channel] = retime(bone[channel])
+        for key in ("timeline", "sound_effects", "particle_effects"):
+            if key in fast:
+                fast[key] = retime(fast[key])
+        clips[name + "_flow"] = fast
+    return json.dumps(doc, separators=(",", ":"))
+
+
 def build(root, game, jdk, output):
     entries = json.loads((root / "tools/native-classpath.lock.json").read_bytes())
     classpath = []
@@ -35,13 +63,19 @@ def build(root, game, jdk, output):
 
         jar = directory / output.name
         with ZipFile(jar, "w", ZIP_DEFLATED) as archive:
+            lengths = {}
             for tree in (classes, resources):
                 for file in sorted(tree.rglob("*")):
                     if not file.is_file() or any(suffix.startswith(".bak") for suffix in file.suffixes):
                         continue
                     if file.suffix in {".json", ".mcmeta"}:
                         json.loads(file.read_bytes())
-                    archive.write(file, file.relative_to(tree).as_posix())
+                    path = file.relative_to(tree).as_posix()
+                    if path in ("assets/malzeno/animations/maiden.json", "assets/malzeno/animations/primordial.json"):
+                        archive.writestr(path, timed_clips(file, lengths))
+                    else:
+                        archive.write(file, path)
+            archive.writestr("malzeno-clip-ticks.json", json.dumps(lengths))
         with ZipFile(jar) as archive:
             if archive.testzip() or len(set(archive.namelist())) != len(archive.namelist()):
                 raise ValueError("JAR integrity check failed")
@@ -67,4 +101,4 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
-    build(root, args.game, args.jdk_bin, args.output or root / "malzeno-1.0.0-native.jar")
+    build(root, args.game, args.jdk_bin, args.output or root / "malzeno-1.0.1-native.jar")
