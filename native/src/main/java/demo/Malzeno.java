@@ -433,7 +433,9 @@ public class Malzeno {
   return e.getY()+e.getBbHeight()*0.70;
  }
  static String form(ServerPlayer p){State s=state(p);if(!s.superForm.isEmpty())return s.superForm;return s.transformEnd>p.level().getGameTime()&&bal(p)!=0?(bal(p)<0?"blood_erosion":"amala"):"normal";}
- static int chargeTicks(){return 20;}
+ static int throwChargeTicks(){
+  return Math.max(1,(int)num(ballistics(),"charge_ticks_full",FlowTiming.CHARGE_TICKS));
+ }
  static void clearBranchCharge(State s){s.chargingBranch="";s.branchChargeStart=0;s.branchSide="";}
  static void start(ServerPlayer p,String key){start(p,key,false);}
  static void start(ServerPlayer p,String key,boolean charged){State s=state(p);if(s.flashHover){restoreSkillGravity(p);s.flashHover=false;}s.flashPhase="";s.flashTarget=null;s.gunAnim="";s.flow.start(p);s.charged=charged;s.bloodCdProc=false;s.chargedEcho.clear();s.chargingBranch="";s.branchChargeStart=0;endDash(s);s.castStart=p.level().getGameTime();
@@ -497,10 +499,10 @@ public class Malzeno {
     String pose=!p.onGround()||p.isInWater()?"FreeState":p.isShiftKeyDown()?"Crouch":Math.hypot(p.getX()-p.xOld,p.getZ()-p.zOld)>.008?"Move":"Stand";
     if(!s.flow.windingDown(p)&&!pose.equals(s.shieldPose)){s.shieldPose=pose;PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new SyncAbilityAnimation(p.getId(),AnimationType.LOOPING,Either.right(new SimpleAbilityAnimation("Skill2_Hold_"+pose,AnimationLayer.BASE,2,true,true))));}
    }
-   if(p.tickCount%6==0&&(key.equals("blade")||key.equals("shield"))){
+   if((p.tickCount%6==0||p.tickCount-s.branchChargeStart==FlowTiming.CHARGE_TICKS)&&(key.equals("blade")||key.equals("shield"))){
     String label=key.equals("blade")?"blade":"shield";
     if(form(p).equals("amala")&&key.equals(s.chargingBranch)&&!s.branchSide.isEmpty()){
-     int held=Math.max(0,(int)(p.tickCount-s.branchChargeStart));int pct=(int)Math.min(100,held*100/chargeTicks());
+     int held=Math.max(0,(int)(p.tickCount-s.branchChargeStart));int pct=FlowTiming.percent(held);
      msg(p,pct>=100?"release":"cancel",pct+"%");
     }else if(Zanshin.learned(p)){
      boolean blade=key.equals("blade");
@@ -722,9 +724,9 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
   }
   if(s.hold.equals("moonlight_sonata")||s.hold.equals("sunset_slash")){
    String key=s.hold;int held=p.tickCount-s.holdTick;
-   if(Diag.enabled()) Diag.log("[MaidenCharge] skill="+key+" heldTicks="+held+" charged="+(held>=20));
+   if(Diag.enabled()) Diag.log("[MaidenCharge] skill="+key+" heldTicks="+held+" charged="+(FlowTiming.charged(held)));
    s.holdTick=0;s.hold="";
-   start(p,key,held>=20);
+   start(p,key,FlowTiming.charged(held));
    cd(p,key,skills.containsKey(key)?skills.get(key).get("cooldown_ticks").getAsInt():20);
    return;
   }
@@ -747,7 +749,7 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
     var arrowData=arrow.saveWithoutId(new net.minecraft.nbt.CompoundTag());
     arrowData.putByte("PierceLevel",(byte)2);arrow.load(arrowData);
     arrow.pickup=net.minecraft.world.entity.projectile.AbstractArrow.Pickup.DISALLOWED;
-    arrow.shootFromRotation(p,p.getXRot(),p.getYRot(),0,3.1f*(1+Math.min(1,(p.tickCount-s.holdTick)/24f)),0);
+    arrow.shootFromRotation(p,p.getXRot(),p.getYRot(),0,3.1f*(1+Math.min(1,(p.tickCount-s.holdTick)/(float)throwChargeTicks())),0);
     launched=p.level().addFreshEntity(arrow);
     if(launched){
      s.flow.start(p);float arcMultiplier=ArcbladeCycle.use(p,"throw");
@@ -760,7 +762,7 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
     var ball=new net.minecraft.world.entity.projectile.Snowball(p.level(),p);
     ball.setItem(stack.copyWithCount(1));ball.addTag("mz_throw");if(p.isCreative())ball.addTag("mz_free_throw");ball.addTag(form(p));
     if(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().contains("anvil"))ball.addTag("mz_heavy");
-    if(p.tickCount-s.holdTick>=num(skills.get("throw"),"charged_after_ticks",8))ball.addTag("mz_charged");
+    if(p.tickCount-s.holdTick>=num(skills.get("throw"),"charged_after_ticks",FlowTiming.CHARGE_TICKS))ball.addTag("mz_charged");
     ball.shootFromRotation(p,p.getXRot(),p.getYRot(),0,throwSpeed(p,s),0);
     launched=p.level().addFreshEntity(ball);
     if(launched){s.flow.start(p);ball.getPersistentData().putFloat("mz_direct_flow",s.flow.damage);ArcbladeCycle.captureThrow(ball,ArcbladeCycle.use(p,"throw"));}
@@ -788,7 +790,7 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
  }
  static float throwSpeed(ServerPlayer p,State s){
   var bl=ballistics();float base=(float)num(bl,"speed_base",1.5),mult=(float)num(bl,"speed_charged_multiplier",2.0);
-  float full=(float)Math.max(1,num(bl,"charge_ticks_full",24));float charge=Math.min(1,(p.tickCount-s.holdTick)/full);
+  float full=throwChargeTicks();float charge=Math.min(1,(p.tickCount-s.holdTick)/full);
   String id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem()).getPath();
   return id.contains("anvil")?(float)num(bl,"heavy_speed",0.85):base*(1+(mult-1)*charge);
  }
@@ -840,7 +842,7 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
   if(!s.action.isEmpty()||cooling){clearBranchCharge(s);return 0;}
   if(ready.endsWith("shield")&&DragonStateProvider.getData(p).stageId().getPath().equals("newborn"))return 0;
   boolean charged=action.equals("stop")&&form(p).equals("amala")
-    &&s.branchChargeStart>0&&side.equals(s.branchSide)&&ready.equals("malzeno:"+s.chargingBranch)&&p.tickCount-s.branchChargeStart>=chargeTicks();
+    &&s.branchChargeStart>0&&side.equals(s.branchSide)&&ready.equals("malzeno:"+s.chargingBranch)&&FlowTiming.charged(p.tickCount-s.branchChargeStart);
   if(Diag.enabled()) Diag.log("[MZBRANCH] ready="+ready+" side="+side+" action="+action+" held="+(p.tickCount-s.branchChargeStart)+" charged="+charged);
   clearBranchCharge(s);
   int cooldown=skills.get(key).get("cooldown_ticks").getAsInt();
@@ -1049,15 +1051,15 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
    ArcbladeCycle.finishSuper(p,s);
   if(s.hold.equals("mirror_stance")&&s.guardLatch&&s.guardUntil>0&&p.tickCount>=s.guardUntil&&casting(p).equals("malzeno:mirror_stance"))MagicData.getData(p).stopCasting(p);
   if((s.hold.equals("moonlight_sonata")||s.hold.equals("sunset_slash"))&&s.action.isEmpty()&&s.holdTick>0){
-   int held=Math.min(20,p.tickCount-s.holdTick);int pct=held*5;
-   if(p.tickCount%2==0)msg(p,pct>=100?"charged":"charging",pct+"%");
+   int held=p.tickCount-s.holdTick;int pct=FlowTiming.percent(held);
+   if(p.tickCount%2==0||held==FlowTiming.CHARGE_TICKS)msg(p,pct>=100?"charged":"charging",pct+"%");
   }
   if(!s.hold.isEmpty()&&!casting(p).equals("malzeno:"+s.hold)&&now>s.lastHold){release(p,s);
    if(s.hold.equals(s.chargingBranch))clearBranchCharge(s);
    if(s.hold.equals("mirror_stance")&&s.guardUntil>p.tickCount){if(p.tickCount-s.guardStart<=4){s.guardUntil=s.guardStart+guardTicks("tap_seconds");anim(p,"Skill4_ViciousBarbs_block");}else s.guardUntil=0;}
    s.hold="";s.guardLatch=false;s.shieldPose="";}
   if(s.hold.equals("throw")&&s.carried==null&&!p.getMainHandItem().isEmpty()){
-   var bl=ballistics();float full=(float)Math.max(1,num(bl,"charge_ticks_full",20));
+   float full=throwChargeTicks();
    int charged=(int)Math.min(full,p.tickCount-s.holdTick);int pct=(int)(100f*charged/full);
    if(p.tickCount%2==0)msg(p,pct>=100?"charged":"charging",pct+"%");
   }

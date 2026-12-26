@@ -3,6 +3,10 @@ package demo;
 /** Game ticks, measured from the end of the authored animation. */
 final class FlowTiming {
     private FlowTiming() {}
+    // A charge begun three ticks before recovery covers the entire precision window.
+    static final int CHARGE_TICKS=8;
+    static boolean charged(long ticks){return ticks>=CHARGE_TICKS;}
+    static int percent(long ticks){return (int)Math.clamp(ticks,0,CHARGE_TICKS)*100/CHARGE_TICKS;}
     static final int TOTAL=10, CENTER=7;
     static boolean precise(double age){return age>=CENTER-2 && age<CENTER+2;}
     static float bonus(int rank,long age){

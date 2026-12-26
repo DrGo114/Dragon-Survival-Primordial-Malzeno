@@ -1,4 +1,18 @@
 {
+  "dragon_ability.malzeno.sunset_slash.desc": [
+    {
+      "start": 15,
+      "text": "0.4秒",
+      "color": "EE822F"
+    }
+  ],
+  "dragon_ability.malzeno.moonlight_sonata.desc": [
+    {
+      "start": 15,
+      "text": "0.4秒",
+      "color": "EE822F"
+    }
+  ],
   "dragon_ability.malzeno.form_and_flow.desc": [
     {
       "start": 35,
@@ -28,7 +42,7 @@
       "color": "37DDFB"
     },
     {
-      "start": 84,
+      "start": 67,
       "text": "1/3/5/7/9/11",
       "color": "EE822F"
     }

@@ -28,7 +28,7 @@
       "color": "37DDFB"
     },
     {
-      "start": 286,
+      "start": 212,
       "text": "1/3/5/7/9/11",
       "color": "EE822F"
     }
@@ -198,17 +198,22 @@
       "color": "EE822F"
     },
     {
-      "start": 92,
+      "start": 42,
+      "text": "0.4 seconds",
+      "color": "EE822F"
+    },
+    {
+      "start": 95,
       "text": "Moon Mark",
       "color": "4874CB"
     },
     {
-      "start": 144,
+      "start": 147,
       "text": "Balance",
       "color": "EE822F"
     },
     {
-      "start": 335,
+      "start": 338,
       "text": "Charge",
       "color": "EE822F"
     }
@@ -220,12 +225,17 @@
       "color": "EE822F"
     },
     {
-      "start": 112,
+      "start": 48,
+      "text": "0.4 seconds",
+      "color": "EE822F"
+    },
+    {
+      "start": 115,
       "text": "Sun Mark",
       "color": "E54C5E"
     },
     {
-      "start": 162,
+      "start": 165,
       "text": "Balance",
       "color": "EE822F"
     }

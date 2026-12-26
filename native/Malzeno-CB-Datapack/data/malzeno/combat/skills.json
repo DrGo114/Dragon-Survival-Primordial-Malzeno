@@ -72,7 +72,7 @@
         "speed_base": 2.2,
         "speed_charged_multiplier": 2.0,
         "heavy_speed": 0.85,
-        "charge_ticks_full": 20,
+        "charge_ticks_full": 8,
         "gravity": 0.03,
         "charged_gravity_scale": 0.5,
         "heavy_gravity_scale": 2.0

@@ -11,6 +11,11 @@ public class FlowTimingTest {
                 assert Math.abs(FlowTiming.bonus(rank,tick)-expected)<.00001;
             }
         }
+        assert !FlowTiming.charged(7) && FlowTiming.charged(8);
+        assert FlowTiming.percent(7)<100 && FlowTiming.percent(8)==100 && FlowTiming.percent(20)==100;
+        for(int t=5;t<=8;t++){
+            assert FlowTiming.precise(t) && FlowTiming.charged(t+3);
+        }
         for(int length=1;length<100;length++){
             for(float damage:new float[]{1,1.1f,1.35f}){
                 int age=0,time=0;
