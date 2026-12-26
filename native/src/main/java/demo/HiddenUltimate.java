@@ -24,6 +24,7 @@ final class HiddenUltimate {
     private HiddenUltimate() {}
 
     private static final class State {
+        DragonSuper finisher;
         String species;
         String phase = "";
         float flow=1f, arc=1f;
@@ -205,10 +206,31 @@ final class HiddenUltimate {
         Malzeno.push(p, s.dir.scale(s.flow>1?2.625:2.1));
     }
 
+    static boolean protectedNow(ServerPlayer p){
+        State s=STATES.get(p.getUUID());
+        return s!=null && s.finisher!=null && s.finisher.protects(p);
+    }
+
+    static void superCast(ServerPlayer p,boolean tide){
+        if(!FormIds.PRIMORDIAL.equals(FormIds.species(p)) || p.isPassenger())return;
+        State s=state(p);
+        var st=Malzeno.state(p);
+        if(!st.action.isEmpty() || !(s.phase.isEmpty()||s.phase.equals("FOLLOW"))
+                || !st.dashSkill.isEmpty() || !st.hold.isEmpty())return;
+        if(!SuperMotion.ready(Malzeno.bal(p))){
+            p.displayClientMessage(net.minecraft.network.chat.Component.translatable("malzeno.ui.super_cost"),true);
+            return;
+        }
+        Malzeno.clearBranchCharge(st);
+        s.phase="SUPER";
+        s.finisher=new DragonSuper(p,tide);
+    }
+
     static void reset(ServerPlayer p) {
         State s = STATES.remove(p.getUUID());
         if (s == null) return;
         s.phase = "";
+        if(s.finisher!=null)s.finisher.cancel();
         s.pendingDrill = false;
         s.pending.clear();
         s.jumpUsed = false;
@@ -243,6 +265,13 @@ final class HiddenUltimate {
         }
         if (s.phase.isEmpty()) return;
         switch (s.phase) {
+            case "SUPER" -> {
+                if(s.finisher.tick(p)){
+                    s.finisher=null;
+                    Malzeno.restoreSkillGravity(p);
+                    s.finish(p);
+                }
+            }
             case "RISE" -> {
                 if (!s.fxRiseStarted && !p.onGround()) {
                     s.fxRiseStarted = true;

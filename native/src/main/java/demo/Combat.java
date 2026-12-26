@@ -25,7 +25,12 @@ final class Combat {
     // Ten action points equal one full basic strike at the current age.
     static final float ACTION_VALUE_SCALE=0.1f;
     static boolean hostile(ServerPlayer p,LivingEntity target){
-        return target!=p&&target.isAlive()&&!p.isAlliedTo(target)&&(!(target instanceof Player other)||p.canHarmPlayer(other));
+        return !(target instanceof WyrmDecoy)&&target!=p&&target.isAlive()&&!p.isAlliedTo(target)&&(!(target instanceof Player other)||p.canHarmPlayer(other));
+    }
+    // Only after incoming damage gates (including invulnerability and PvP) accept the hit.
+    static void executeLocked(LivingDamageEvent.Pre event){
+        if(event.getSource() instanceof Malzeno.Execution)
+            event.setNewDamage(Math.max(event.getNewDamage(),event.getEntity().getHealth()+1));
     }
     static void register(){
         SpeciesRules.register();
@@ -35,6 +40,7 @@ final class Combat {
         bus.addListener(Passives::shortenAilment);
         ThrowExtras.register();
         bus.addListener(Combat::impact);
+        bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, Combat::executeLocked);
         bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, Combat::killed);
         bus.addListener(Combat::woundTick);bus.addListener(Combat::basicAttack);bus.addListener(Combat::throwPhysics);
         bus.addListener(Combat::sandEffect);bus.addListener(Combat::startTracking);
@@ -44,7 +50,7 @@ final class Combat {
         if(event.getNewAboutToBeSetTarget()!=null && mob.getPersistentData().getLong("mz_disoriented")>mob.level().getGameTime())event.setNewAboutToBeSetTarget(null);
     }
     static void logout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event){
-        if(event.getEntity() instanceof ServerPlayer p)SignDelivery.cleanup(p,true);
+        if(event.getEntity() instanceof ServerPlayer p){HiddenUltimate.reset(p);SignDelivery.cleanup(p,true);}
     }
     static void contagion(LivingDamageEvent.Post event) {
         var source = event.getSource();

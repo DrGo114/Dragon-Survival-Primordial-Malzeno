@@ -19,6 +19,8 @@ record VisualSync(int entity,String clip,long tick,int balance) implements Custo
             if(packet.clip.startsWith("@flow/")){ FlowHud.receive(packet); return; }
             if(packet.clip.startsWith("@eye/")){ EyeState.receive(ctx.player(),packet.entity,packet.clip.substring(5)); return; }
             if(ctx.player().getId()==packet.entity){
+                if(packet.clip.startsWith("SP_Skill_"))
+                    HiddenLocal.superUntil=ctx.player().tickCount+(packet.clip.endsWith("_flow")?24:30);
                 meter=packet.balance;
                 if(packet.clip.equals("skill0_2KK")||packet.clip.equals("skill0_2KK_flow"))
                     HiddenLocal.fast=packet.clip.endsWith("_flow");

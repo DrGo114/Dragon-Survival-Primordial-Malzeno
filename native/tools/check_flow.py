@@ -34,6 +34,11 @@ with ZipFile(sys.argv[1]) as jar:
         animations.update(read(f'assets/malzeno/animations/{species}.json')['animations'])
     assert {'Skill0_28K','Skill0_2KK','skill0_28K','skill0_46P','skill0_2KK_HitGround',
             'SpecialSkill_Through','Skill2_MoonlightSonata','Skill3_SunsetSlash'} <= clips.keys()
+    spin = animations['Skill3_Wyrmspin']
+    assert clips['Skill3_Wyrmspin'] == 7 and spin['loop'] is False
+    assert list(spin['bones']['torso']['rotation'].values())[-1] == [0, 0, 360]
+    assert animations['WyrmBrake']['animation_length'] == .05
+    assert animations['fly_spin']['loop'] is True
     for name in clips:
         base = animations[name]
         fast = animations[name+'_flow']

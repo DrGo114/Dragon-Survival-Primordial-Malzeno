@@ -58,8 +58,8 @@ public class Malzeno {
  static final String EMP_LANDING_GIRL="Skill1_DragonToGirl_SP";
  static final String EMP_LANDING_DRAGON="Skill6_Henshin_Super_Herald_Landing_SP";
  static class State {
-  String action="",form="normal",hold="",shieldPose="",sentReady=""; boolean empowered,veinSuper,holdEmpower,terminatedThisCast; boolean charged,bloodCdProc; java.util.Set<String> castClaims=new java.util.HashSet<>(); java.util.Set<UUID> chargedEcho=new java.util.HashSet<>(); String chargingBranch=""; long branchChargeStart=0; String branchSide=""; Vec3 flashTarget; String flashPhase=""; boolean flashHover; String gunAnim=""; long gunFireUntil=0;
-  String dashSkill=""; Vec3 dashDir=Vec3.ZERO,dashPrev=Vec3.ZERO; double dashSpeed=0,dashRemaining=0; float dashDamage=0; boolean dashInvuln=false; long dashUntil=0; java.util.Set<UUID> dashHits=new java.util.HashSet<>(); double superLift,groundY; long invulnUntil; long castStart; String superForm=""; java.util.Set<String> veinKeys=new java.util.HashSet<>(); int guardStart; List<MobEffectInstance> transmitted=List.of(); Set<UUID> launched=new HashSet<>(); int age,holdTick,guard,fxOrdinal,fxWindow=-1; long lastHold,transformEnd;
+  String action="",form="normal",hold="",shieldPose="",sentReady=""; boolean empowered,veinSuper,holdEmpower,terminatedThisCast; boolean charged,bloodCdProc; java.util.Set<String> castClaims=new java.util.HashSet<>(); java.util.Set<UUID> chargedEcho=new java.util.HashSet<>(); String chargingBranch=""; long branchChargeStart=0; String branchSide=""; String flashPhase=""; boolean flashHover; String gunAnim=""; long gunFireUntil=0;
+  String dashSkill=""; Vec3 dashDir=Vec3.ZERO,dashPrev=Vec3.ZERO,dashHeading=Vec3.ZERO; double dashSpeed=0,dashRemaining=0; float dashDamage=0; boolean dashInvuln=false; long dashUntil=0,dashStart; boolean burst; java.util.Set<UUID> dashHits=new java.util.HashSet<>(); double superLift,groundY; long invulnUntil; long castStart; String superForm=""; java.util.Set<String> veinKeys=new java.util.HashSet<>(); int guardStart; List<MobEffectInstance> transmitted=List.of(); Set<UUID> launched=new HashSet<>(); int age,holdTick,guard,fxOrdinal,fxWindow=-1; long lastHold,transformEnd;
   int superArcStacks=-1;
   final Zanshin flow=new Zanshin();
   float attackArcMultiplier=1f,guardArcMultiplier=1f,dashArcMultiplier=1f;
@@ -72,7 +72,7 @@ public class Malzeno {
   FinanceThrow.register(container);Finance.register();
   HookRecipe.register(bus);
   MaidenArms.register();
-  ITEMS.register(bus); CreativeTabs.register(bus); Assets.register(bus);bus.addListener(BranchReady::register);bus.addListener(HiddenAction::register);bus.addListener(HiddenState::register);bus.addListener(OpenConfig::register);bus.addListener(ConfigAction::register);bus.addListener(VisualSync::register);TaczCompat.register();bus.addListener(ImpactFlash::register);bus.addListener(VeinSync::register);bus.addListener(ScreenFx::register);bus.addListener(BoneFx::register);bus.addListener(SignDelivery::register); Combat.register();
+  ITEMS.register(bus); CreativeTabs.register(bus); Assets.register(bus);bus.addListener(Assets::attributes);bus.addListener(BranchReady::register);bus.addListener(HiddenAction::register);bus.addListener(HiddenState::register);bus.addListener(OpenConfig::register);bus.addListener(ConfigAction::register);bus.addListener(VisualSync::register);TaczCompat.register();bus.addListener(ImpactFlash::register);bus.addListener(VeinSync::register);bus.addListener(ScreenFx::register);bus.addListener(BoneFx::register);bus.addListener(SignDelivery::register); Combat.register();
   try(var stream=Malzeno.class.getResourceAsStream("/data/malzeno/combat/skills.json")){
    var config=JsonParser.parseReader(new InputStreamReader(stream,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
    skills=Tuning.readSkills(config);
@@ -118,6 +118,25 @@ public class Malzeno {
      e.addEffect(new net.minecraft.world.effect.MobEffectInstance(Assets.FEAR,TERROR_TICKS,0,false,true,true));
   }catch(Throwable t){Diag.warn("[TERROR] 异常 "+t);}
  }
+ static float extinctionDamage(ServerPlayer p,float flow,int stacks){
+  return p.getMaxHealth()*flow*ArcbladeCycle.superMultiplier(stacks);
+ }
+ static final class Execution extends net.minecraft.world.damagesource.DamageSource {
+  Execution(net.minecraft.core.Holder<net.minecraft.world.damagesource.DamageType> type,ServerPlayer p){super(type,p);}
+ }
+ static boolean extinctionHit(ServerPlayer p,LivingEntity e,float dmg,boolean execute){
+  var type=p.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
+      .getHolderOrThrow(DamageTypesCB.EXTINCTION_SONG);
+  var src=execute?new Execution(type,p):new net.minecraft.world.damagesource.DamageSource(type,p);
+  boolean marked=e.hasEffect(Assets.SUN_MARK)||e.hasEffect(Assets.MOON_MARK);
+  float amount=marked?dmg*1.35f:dmg;
+  boolean landed=e.hurt(src,execute?Math.max(amount,e.getHealth()+e.getAbsorptionAmount()+1):amount);
+  if(marked){
+   e.removeEffect(Assets.SUN_MARK);e.removeEffect(Assets.MOON_MARK);
+   Combat.syncMarks(e);
+  }
+  return landed;
+ }
  static void nuke(ServerPlayer p,int arcStacks){
   try{
    Vec3 c=p.position().add(0,NUKE_HEIGHT,0);
@@ -128,18 +147,10 @@ public class Malzeno {
    level.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER,c.x,c.y,c.z,1,0,0,0,0);
    Vfx.nukeBurst(p,c.x,c.y,c.z);
    // One snapshot for the whole blast, even if the first hit heals the caster.
-   float dmg=p.getMaxHealth()*state(p).flow.damage*ArcbladeCycle.superMultiplier(arcStacks);
-   var type=p.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
-       .getHolderOrThrow(DamageTypesCB.EXTINCTION_SONG);
+   float dmg=extinctionDamage(p,state(p).flow.damage,arcStacks);
    for(var e:level.getEntitiesOfClass(LivingEntity.class,box,x->Combat.hostile(p,x))){
     if(e.position().distanceTo(c)>NUKE_RADIUS)continue;
-    var src=new net.minecraft.world.damagesource.DamageSource(type,p);
-    boolean marked=e.hasEffect(Assets.SUN_MARK)||e.hasEffect(Assets.MOON_MARK);
-    e.hurt(src,marked?dmg*1.35f:dmg);
-    if(marked){
-     e.removeEffect(Assets.SUN_MARK);e.removeEffect(Assets.MOON_MARK);
-     Combat.syncMarks(e);
-    }
+    extinctionHit(p,e,dmg,false);
     Vec3 dir=e.position().subtract(c);
     if(dir.lengthSqr()<1e-4)dir=new Vec3(0,1,0); else dir=dir.normalize();
     push(e,dir.scale(2.2).add(0,1.1,0));
@@ -350,7 +361,7 @@ public class Malzeno {
  }
  @Deprecated static boolean wingOnly(String n){return layerForClip(n)==AnimationLayer.BREATH;}
  static void anim(ServerPlayer p,String n,AnimationType t){if(n.isEmpty())return;
-  if(Diag.enabled() && (layerForClip(n)!=AnimationLayer.BASE||n.startsWith("SpecialSkill_"))) Diag.log("[SEND] "+n+" layer="+layerForClip(n).name());PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new VisualSync(p.getId(),n,p.level().getGameTime(),bal(p)));PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new SyncAbilityAnimation(p.getId(),t,Either.right(new SimpleAbilityAnimation(t==AnimationType.PLAY_ONCE?state(p).flow.animation(p,n):n,layerForClip(n),2,false,false))));}
+  if(Diag.enabled() && (layerForClip(n)!=AnimationLayer.BASE||n.startsWith("SpecialSkill_"))) Diag.log("[SEND] "+n+" layer="+layerForClip(n).name());PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new VisualSync(p.getId(),n,p.level().getGameTime(),bal(p)));PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new SyncAbilityAnimation(p.getId(),t,Either.right(new SimpleAbilityAnimation(t==AnimationType.PLAY_ONCE?state(p).flow.animation(p,n):n,layerForClip(n),n.startsWith("SP_Skill_")||n.startsWith("Skill2_RipperLance_")||n.equals("Skill3_Wyrmspin")||n.equals("WyrmBrake")?0:2,false,false))));}
  static void command(ServerPlayer p,String s){p.server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(2).withSuppressedOutput(),s);}
  static void grantInvuln(ServerPlayer p,int seconds){
   State s=state(p);long u=p.level().getGameTime()+seconds*20L;
@@ -438,7 +449,7 @@ public class Malzeno {
  }
  static void clearBranchCharge(State s){s.chargingBranch="";s.branchChargeStart=0;s.branchSide="";}
  static void start(ServerPlayer p,String key){start(p,key,false);}
- static void start(ServerPlayer p,String key,boolean charged){State s=state(p);if(s.flashHover){restoreSkillGravity(p);s.flashHover=false;}s.flashPhase="";s.flashTarget=null;s.gunAnim="";s.flow.start(p);s.charged=charged;s.bloodCdProc=false;s.chargedEcho.clear();s.chargingBranch="";s.branchChargeStart=0;endDash(s);s.castStart=p.level().getGameTime();
+ static void start(ServerPlayer p,String key,boolean charged){State s=state(p);if(s.flashHover){restoreSkillGravity(p);s.flashHover=false;}s.flashPhase="";s.gunAnim="";s.flow.start(p);s.charged=charged;s.bloodCdProc=false;s.chargedEcho.clear();s.chargingBranch="";s.branchChargeStart=0;endDash(s);s.castStart=p.level().getGameTime();
   s.attackArcMultiplier=ArcbladeCycle.use(p,key);
   if(Set.of("maiden","back_to_dragon","power_release","landing_girl","landing_dragon").contains(key))grantInvuln(p,3);
   s.action=key;s.age=0;s.form=form(p);if(s.form.equals("blood_erosion")&&FormIds.owns(p))Passives.selfBloodblight(p,100);s.hits.clear();s.veinKeys.clear();s.transmitted=List.of();s.launched.clear();s.healed=0;s.fxOrdinal=0;s.fxWindow=-1;s.aggressive=negative(p);var v=variant(key,s.form);if(!key.equals("flash_strike")&&!key.equals("back_to_dragon")&&v.has("animation")&&!v.get("animation").isJsonNull())anim(p,v.get("animation").getAsString());if(s.form.equals("normal")&&species(p).equals("malzeno:primordial")&&!Set.of("power_release","back_to_dragon").contains(key)){int change=s.aggressive?-10:10;if(Options.level(p,"sun_and_moon")>0&&(s.aggressive?p.level().isDay():p.level().isNight()))change+=s.aggressive?-2:2;bal(p,bal(p)+change);if(s.aggressive)Passives.selfBloodblight(p,100);}}
@@ -524,12 +535,36 @@ public class Malzeno {
    case "maiden"->{s.flow.start(p);s.castStart=now;s.action="maiden";s.form=form(p);s.empowered=!s.form.equals("normal");s.age=0;
     s.veinSuper=s.empowered&&vein(p)>=VEIN_MAX;}
     case "flash_strike"->{
-     var teleport=variant(key,form(p)).getAsJsonObject("teleport");
-     Vec3 hit=aimPoint(p,num(teleport,"max_distance",20));
-     Vec3 dest=safeLanding(p,hit,num(teleport,"above_target",0));
      start(p,key);
-     State st=state(p);st.flashPhase="move";st.flashTarget=dest;
-     if(Diag.enabled()) Diag.log("[MZFLASH] form="+form(p)+" hit="+(hit!=null));
+     WyrmDecoy.spawn(p);
+     // Snapshot before the teleport. Only transmit effects actually removed by this cast.
+     var removed=new ArrayList<MobEffectInstance>();
+     for(var effect:List.copyOf(p.getActiveEffects())){
+      if(effect.getEffect().is(Assets.BLOOD.getKey()) || effect.getEffect().value().getCategory()!=MobEffectCategory.HARMFUL
+         || !effect.getCures().contains(net.neoforged.neoforge.common.EffectCures.MILK))continue;
+      if(p.removeEffect(effect.getEffect()))removed.add(new MobEffectInstance(effect));
+     }
+     if(s.form.equals("amala"))s.transmitted=removed;
+     var teleport=variant(key,s.form).getAsJsonObject("teleport");
+     double range=num(teleport,"max_distance",20);
+     if(s.form.equals("normal")){
+      s.flashPhase="spin";
+      var slash=variant(key,"blood_erosion").getAsJsonArray("windows").get(0).getAsJsonObject();
+      anim(p,"Skill3_Wyrmspin");
+      beginBurst(p,s,key,7,range,.35f*(float)num(slash,"damage",25),false);
+     }else{
+      Vec3 dest=safeLanding(p,aimPoint(p,range),num(teleport,"above_target",0));
+      Vec3 base=dest!=null?dest:p.position(),top=base;
+      for(int up=1;up<=5;up++){
+       Vec3 pos=base.add(0,up,0);
+       if(!p.level().noCollision(p,p.getBoundingBox().move(pos.subtract(p.position()))))break;
+       top=pos;
+      }
+      moveTo(p,top);
+      grantInvuln(p,3);beginSkillHover(p);s.flashHover=true;
+      anim(p,variant(key,s.form).get("animation").getAsString());
+      s.flashPhase="slash";
+     }
      sound(p,"sonicboom");
     }
    case "back_to_dragon","moonlight_sonata","sunset_slash"->{s.form=form(p);if(key.equals("back_to_dragon"))s.empowered=!s.form.equals("normal");
@@ -854,21 +889,61 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
   }
   start(p,key,charged);return 1;
  }
- static void endDash(State s){s.dashSkill="";s.dashRemaining=0;s.dashInvuln=false;s.dashUntil=0;s.dashHits.clear();}
+ static void endDash(State s){s.dashSkill="";s.dashRemaining=0;s.dashInvuln=false;s.dashUntil=0;s.burst=false;s.dashHits.clear();}
+  // A constant-speed impulse, then an explicit brake. Leave Sunset Slash on its old movement.
+  static void beginBurst(ServerPlayer p,State s,String skill,int ticks,double distance,float damage,boolean invuln){
+   int duration=FlowTiming.burstDuration(ticks,distance,s.flow.damage);
+   s.burst=true;
+   s.dashHeading=Vec3.directionFromRotation(0,p.getYRot()).normalize();
+   beginDash(p,s,skill,distance/duration,distance,damage,invuln);
+   s.dashStart=p.level().getGameTime();
+   s.dashUntil=s.dashStart+duration;
+  }
+
+  // Minecraft clips Y before horizontal movement. Spend only the part of this step
+  // above the floor on the dive, then carry the remaining distance along the ground.
+  static void pushBurst(ServerPlayer p,State s){
+   double step=Math.min(s.dashRemaining,s.dashSpeed);
+   if(s.dashDir.y>=0){push(p,s.dashDir.scale(step));return;}
+   double dy=s.dashDir.y*step;
+   var box=p.getBoundingBox();
+   var blocks=p.level().getBlockCollisions(p,box.expandTowards(0,dy,0));
+   double clipped=net.minecraft.world.phys.shapes.Shapes.collide(net.minecraft.core.Direction.Axis.Y,box,blocks,dy);
+   if(p.onGround()||clipped>=-1e-6){
+    s.dashDir=s.dashHeading;
+    push(p,s.dashDir.scale(step));
+    return;
+   }
+   double horizontal=BurstPath.horizontal(step,-s.dashDir.y,-clipped);
+   push(p,s.dashHeading.scale(horizontal).add(0,clipped,0));
+  }
+
+  static void brakeBurst(ServerPlayer p,State s){
+   boolean spin=s.dashSkill.equals("flash_strike")&&s.action.equals(s.dashSkill);
+   push(p,Vec3.ZERO);
+   endDash(s);
+   if(spin){
+    s.action="";s.flashPhase="";s.flow.damage=1f;
+    anim(p,"WyrmBrake");
+    s.flow.schedule(p,0);
+   }
+  }
+
   static void beginDash(ServerPlayer p,State s,String skill,double speed,double dist,float damage,boolean invuln){
-   s.dashSkill=skill;s.dashDir=p.getLookAngle().normalize();s.dashSpeed=speed*(s.flow.damage>1?1.25:1);s.dashRemaining=dist;
+   s.dashSkill=skill;s.dashDir=p.getLookAngle().normalize();s.dashSpeed=speed;s.dashRemaining=dist;
    s.dashArcMultiplier=skill.equals(s.action)?s.attackArcMultiplier:1f;
    s.dashDamage=damage*s.dashArcMultiplier*s.flow.damage;
    s.dashInvuln=invuln;
    s.dashUntil=p.level().getGameTime()+(long)(Math.ceil(dist/Math.max(0.01,speed))+40);s.dashPrev=p.position();s.dashHits.clear();
    if(Diag.enabled()) Diag.log("[MZDASH] begin skill="+skill+" dist="+dist+" speed="+speed+" chargedDamage="+damage);
-   push(p,s.dashDir.scale(Math.min(speed,dist)));
+   if(s.burst)pushBurst(p,s);
+   else push(p,s.dashDir.scale(Math.min(speed,dist)));
   }
   static double segDist(Vec3 a,Vec3 b,Vec3 q){Vec3 ab=b.subtract(a);double len=ab.lengthSqr();double t=len<1e-9?0:Math.clamp(q.subtract(a).dot(ab)/len,0,1);return q.distanceTo(a.add(ab.scale(t)));}
   static void sweepDash(ServerPlayer p,State s,Vec3 from,Vec3 to){
    var union=new net.minecraft.world.phys.AABB(from,to).inflate(2.0);
    for(var t:p.level().getEntitiesOfClass(LivingEntity.class,union,x->Combat.hostile(p,x))){
-    if(s.dashHits.contains(t.getUUID()))continue;
+    if(s.dashHits.contains(t.getUUID())||(s.burst&&!p.hasLineOfSight(t)))continue;
     if(segDist(from,to,t.getBoundingBox().getCenter())>1.0+t.getBbWidth())continue;
     if(Combat.deal(p,t,s.dashDamage,s.dashSkill,s.castStart,s.dashArcMultiplier))s.dashHits.add(t.getUUID());
     else s.dashHits.add(t.getUUID());
@@ -876,7 +951,32 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
   }
   static void advanceDash(ServerPlayer p,State s){
    if(s.dashSkill.isEmpty())return;
-   if(!s.action.equals(s.dashSkill)||p.level().getGameTime()>s.dashUntil){endDash(s);return;}
+   long now=p.level().getGameTime();
+   if(!s.action.equals(s.dashSkill)){endDash(s);return;}
+   if(s.burst){
+    long elapsed=now-s.dashStart;
+    if(elapsed<=0)return; // the initial impulse was sent when the input arrived
+    Vec3 from=s.dashPrev,to=p.position();
+    sweepDash(p,s,from,to);
+    s.dashPrev=to;
+    Vec3 delta=to.subtract(from);
+    double forward=delta.dot(s.dashDir);
+    if(s.dashDir.y<0 && (p.onGround() || p.verticalCollisionBelow ||
+        !p.level().noCollision(p,p.getBoundingBox().move(0,-.001,0)))){
+     forward=BurstPath.travelled(delta.dot(s.dashHeading),-delta.y,-s.dashDir.y);
+     s.dashDir=s.dashHeading;
+    }
+    s.dashRemaining-=Math.max(0,forward);
+    if(s.dashSkill.equals("flash_strike"))p.fallDistance=0;
+    boolean blocked=forward<.05 && !p.level().noCollision(p,p.getBoundingBox().move(s.dashDir.scale(.08)));
+    if(blocked || s.dashRemaining<=.05 || now>=s.dashUntil){
+     brakeBurst(p,s);
+     return;
+    }
+    pushBurst(p,s);
+    return;
+   }
+   if(now>s.dashUntil){endDash(s);return;}
    Vec3 from=s.dashPrev,to=p.position();sweepDash(p,s,from,to);
    double moved=Math.hypot(to.x-from.x,to.z-from.z);
    s.dashRemaining-=Math.max(0,moved);s.dashPrev=to;
@@ -971,7 +1071,6 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
      push(target,moon?new Vec3(0,.95,0):look.scale(.85).add(0,.25,0));
    if(moon&&action.equals("ruin_burst")){p.getPersistentData().putLong("mz_guard_buff",p.level().getGameTime()+600);p.addEffect(new MobEffectInstance(MobEffects.REGENERATION,600,1));}
    if(moon&&action.equals("flash_strike")&&s.launched.add(target.getUUID())){
-    if(s.launched.size()==1){s.transmitted=p.getActiveEffects().stream().filter(e->e.getEffect().value().getCategory()==MobEffectCategory.HARMFUL).map(MobEffectInstance::new).toList();for(var effect:s.transmitted)p.removeEffect(effect.getEffect());}
     for(var effect:s.transmitted)target.addEffect(new MobEffectInstance(effect));
     if(target.getActiveEffects().stream().anyMatch(e->e.getEffect().value().getCategory()==MobEffectCategory.HARMFUL)){push(target,new Vec3(0,1.35,0));target.getPersistentData().putLong("mz_hard_landing",p.level().getGameTime()+100);}
     grantAbsorption(p,3);
@@ -1086,21 +1185,7 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
  }
  static void advanceAction(ServerPlayer p,State s,long now){
   int age=s.age++;String key=s.action;
-  if(key.equals("flash_strike")&&"move".equals(s.flashPhase)){
-   if(age==0)anim(p,"Skill3_FlashStrike_move");
-   if(age>=12){
-    if(s.flashTarget!=null)moveTo(p,s.flashTarget);
-    if(s.form.equals("normal")){s.action="";s.flashPhase="";s.flow.schedule(p,0);}
-    else{
-     p.teleportTo(p.getX(),p.getY()+5,p.getZ());
-     grantInvuln(p,3);beginSkillHover(p);s.flashHover=true;
-     anim(p,s.form.equals("amala")?"Skill3_FlashStrike_CrossSlash_Amala":"Skill3_FlashStrike_CrossSlash_Blooderosion");
-     s.flashPhase="slash";s.age=0;s.hits.clear();s.fxWindow=-1;s.fxOrdinal=0;
-     if(Diag.enabled()) Diag.log("[MZFLASH] slash start form="+s.form);
-    }
-   }
-   return;
-  }
+  if(key.equals("flash_strike")&&"spin".equals(s.flashPhase))return; // ends in brakeBurst
   if(key.equals("power_release")){
    if(age==10){
     anim(p,"Skill4_Henshin");
@@ -1152,6 +1237,7 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
   // 龙娘 → 龙：Skill1_BackToDragon(1.0s/20t) 播完再切，切完立刻落地
   if(key.equals("sunset_slash")&&s.charged&&age==6){
    beginDash(p,s,"sunset_slash",1.25,5,26f,false);
+   if(s.flow.damage>1)s.dashSpeed*=1.25;
    Vec3 origin=p.getEyePosition();
    Assets.particle(p,"sunset_slash",origin.add(p.getLookAngle().scale(3.0)),Vec3.ZERO);
    sound(p,"minecraft:entity.player.attack.sweep");
@@ -1194,9 +1280,8 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
    }
    return;
   }
-  boolean pureLance=key.equals("ripper_lance");
-  if(pureLance&&age==0)beginDash(p,s,"ripper_lance",1.0,s.charged?14:10,5f*(s.charged?1.35f:1f),true);
-  if(key.equals("ripper_lance")&&age<20&&!pureLance)push(p,new Vec3(p.getLookAngle().x*.5,p.getDeltaMovement().y,p.getLookAngle().z*.5));
+  if(key.equals("ripper_lance")&&age==0)
+   beginBurst(p,s,key,s.charged?5:4,s.charged?14:10,5f*(s.charged?1.35f:1f),true);
   if(key.equals("moonlight_sonata")&&(age==2||age==9)){spawnWave(p,s.charged?10f:(float)num(variant(key,"normal").getAsJsonArray("windows").get(0).getAsJsonObject(),"damage",7.5),1,s.charged?1.6f:1f);sound(p,"minecraft:entity.player.attack.sweep");}
   if(key.equals("flash_strike")&&!s.form.equals("normal")&&age==2)push(p,new Vec3(0,-1.4,0));
   JsonObject var=variant(key,s.form);int end=12;
@@ -1212,6 +1297,7 @@ static void push(Entity e,Vec3 v){e.setDeltaMovement(v);e.hurtMarked=true;if(e i
   if(age>=end)s.action="";if(s.action.isEmpty()&&s.flashHover){restoreSkillGravity(p);s.flashHover=false;}
  }
  void damage(LivingIncomingDamageEvent e){
+  if(e.getEntity() instanceof ServerPlayer victim && HiddenUltimate.protectedNow(victim)){e.setCanceled(true);return;}
   if(e.getSource().is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION)
     &&e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.Snowball ball
     &&ball.getTags().contains("mz_throw"))e.setAmount(e.getAmount()*ArcbladeCycle.thrownMultiplier(ball));

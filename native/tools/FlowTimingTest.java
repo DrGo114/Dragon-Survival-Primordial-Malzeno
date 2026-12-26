@@ -11,6 +11,14 @@ public class FlowTimingTest {
                 assert Math.abs(FlowTiming.bonus(rank,tick)-expected)<.00001;
             }
         }
+        for(int[] row:new int[][]{{7,20,6},{4,10,3},{5,14,4}}){
+            for(float damage:new float[]{1,1.35f}){
+                int ticks=FlowTiming.burstDuration(row[0],row[1],damage);
+                assert ticks==(damage>1?row[2]:row[0]);
+                double speed=(double)row[1]/ticks;
+                assert speed<3.9 && Math.abs(speed*ticks-row[1])<.0001;
+            }
+        }
         assert !FlowTiming.charged(7) && FlowTiming.charged(8);
         assert FlowTiming.percent(7)<100 && FlowTiming.percent(8)==100 && FlowTiming.percent(20)==100;
         for(int t=5;t<=8;t++){

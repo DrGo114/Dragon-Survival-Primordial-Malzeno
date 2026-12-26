@@ -49,6 +49,7 @@ public class BranchInput {
     }
 
     private static boolean press(Minecraft mc,InputConstants.Key key) {
+        if(HiddenInput.direction(mc,key))return true;
         int pair=activePair(mc);
         if (pair<0) return false;
         for (int i=pair;i<pair+2;i++) {

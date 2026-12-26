@@ -17,18 +17,12 @@ def timed_clips(file, lengths):
     import copy
     doc = json.loads(file.read_bytes())
     clips = doc["animations"]
-    for name, clip in list(clips.items()):
-        if not name.startswith(("Skill1_", "Skill2_Ruin", "Skill2_Ripper", "Skill2_Moon",
-                                "Skill3_", "Skill6_", "Skill0_", "skill0_", "SpecialSkill_Through")):
-            continue
-        if "animation_length" not in clip:
-            continue
+    def scaled(clip, factor):
         fast = copy.deepcopy(clip)
-        lengths[name] = round(clip["animation_length"] * 20)
-        fast["animation_length"] = round(clip["animation_length"] * .8, 6)
+        fast["animation_length"] = round(clip["animation_length"] * factor, 6)
         def retime(track):
             if isinstance(track, dict) and all(k.replace(".", "", 1).isdigit() for k in track):
-                return {str(round(float(k) * .8, 6)): v for k, v in track.items()}
+                return {str(round(float(k) * factor, 6)): v for k, v in track.items()}
             return track
         for bone in fast.get("bones", {}).values():
             for channel in bone:
@@ -36,7 +30,28 @@ def timed_clips(file, lengths):
         for key in ("timeline", "sound_effects", "particle_effects"):
             if key in fast:
                 fast[key] = retime(fast[key])
-        clips[name + "_flow"] = fast
+        return fast
+
+    if file.name == "primordial.json":
+        # Keep the authored wing tuck and recovery, but roll only once over seven ticks.
+        original = clips["fly_spin"]
+        spin = scaled(original, .35 / original["animation_length"])
+        spin["bones"]["torso"]["rotation"] = {
+            str(i * .0875): [0, 0, 90*i] for i in range(5)
+        }
+        spin["loop"] = False
+        clips["Skill3_Wyrmspin"] = spin
+        # Replace any in-flight roll immediately, including a collision before its last key.
+        clips["WyrmBrake"] = {"loop": False, "animation_length": .05,
+                              "bones": {"torso": {"rotation": [0, 0, 0]}}}
+    for name, clip in list(clips.items()):
+        if not name.startswith(("Skill1_", "Skill2_Ruin", "Skill2_Ripper", "Skill2_Moon",
+                                "Skill3_", "Skill6_", "Skill0_", "skill0_", "SP_Skill_", "SpecialSkill_Through")):
+            continue
+        if "animation_length" not in clip:
+            continue
+        lengths[name] = round(clip["animation_length"] * 20)
+        clips[name + "_flow"] = scaled(clip, .8)
     return json.dumps(doc, separators=(",", ":"))
 
 

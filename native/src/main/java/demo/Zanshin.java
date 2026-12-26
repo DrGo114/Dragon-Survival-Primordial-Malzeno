@@ -100,8 +100,8 @@ final class Zanshin {
 
     String animation(ServerPlayer p,String name) {
         Integer ticks=CLIPS.get(name);
-        if (ticks==null || name.startsWith("skill0_") || name.startsWith("Skill0_")) return name;
-        if (!name.equals("Skill6_Henshin_To_GirlState") && !name.equals("Skill1_BackToDragon")
+        if (ticks==null || name.startsWith("SP_Skill_") || name.startsWith("skill0_") || name.startsWith("Skill0_")) return name;
+        if (!name.equals("Skill3_Wyrmspin") && !name.equals("Skill6_Henshin_To_GirlState") && !name.equals("Skill1_BackToDragon")
                 && !name.equals("Skill3_FlashStrike_move")) schedule(p,duration(ticks,damage));
         return damage>1 ? name+"_flow" : name;
     }

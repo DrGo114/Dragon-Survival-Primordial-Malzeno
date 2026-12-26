@@ -30,6 +30,8 @@ record HiddenAction(String action) implements CustomPacketPayload {
                     || player.isSpectator() || !FormIds.owns(player)) return;
             if(Diag.enabled()) Diag.log("[MZHIDDEN] packet " + packet.action() + " species=" + FormIds.species(player));
             switch (packet.action()) {
+                case "tide" -> HiddenUltimate.superCast(player,true);
+                case "misogi" -> HiddenUltimate.superCast(player,false);
                 case "jump" -> HiddenUltimate.jump(player);
                 case "rise" -> HiddenUltimate.rise(player);
                 case "chord" -> HiddenUltimate.chord(player);

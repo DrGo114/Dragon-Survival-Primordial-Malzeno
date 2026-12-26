@@ -191,50 +191,65 @@
   ],
   "dragon_ability.malzeno.flash_strike.desc": [
     {
-      "start": 14,
+      "start": 18,
+      "text": "35%",
+      "color": "EE822F"
+    },
+    {
+      "start": 27,
       "text": "血气蚀烈",
       "color": "E54C5E"
     },
     {
-      "start": 19,
+      "start": 32,
       "text": "无垢尊容",
-      "color": "4874CB"
+      "color": "37DDFB"
     },
     {
-      "start": 48,
-      "text": "高额伤害",
-      "color": "EE822F"
+      "start": 59,
+      "text": "劫血",
+      "color": "E54C5E"
     },
     {
-      "start": 53,
-      "text": "额外效果",
+      "start": 77,
+      "text": "龙蜕",
+      "color": "37DDFB"
+    },
+    {
+      "start": 80,
+      "text": "龙蜕",
+      "color": "37DDFB"
+    },
+    {
+      "start": 84,
+      "text": "5秒",
       "color": "EE822F"
     }
   ],
   "dragon_ability.malzeno.flash_strike.desc_shift": [
     {
-      "start": 2,
+      "start": 1,
       "text": "血气蚀烈",
       "color": "E54C5E"
     },
     {
-      "start": 56,
-      "text": "伤害翻倍",
-      "color": "EE822F"
+      "start": 16,
+      "text": "劫血",
+      "color": "E54C5E"
+    },
+    {
+      "start": 26,
+      "text": "无垢尊容",
+      "color": "37DDFB"
     },
     {
       "start": 64,
-      "text": "无垢尊容",
-      "color": "4874CB"
-    },
-    {
-      "start": 133,
-      "text": "X1.35倍",
+      "text": "3点",
       "color": "EE822F"
     },
     {
-      "start": 158,
-      "text": "3点临时生命值",
+      "start": 91,
+      "text": "1.5倍",
       "color": "EE822F"
     }
   ],

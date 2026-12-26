@@ -123,6 +123,7 @@ public class CbVfxRenderer extends EntityRenderer<CbVfx> {
         if(e.tickCount>e.life()+2)return;
         int k=e.kind(),v=e.variant();
         switch(k){
+            case CbVfx.TIDE,CbVfx.MISOGI,CbVfx.ASCENT -> SuperFx.render(e,partial,pose,buffers);
             case CbVfx.GEYSER->{
                 int f=frameAt(e,partial,18);
                 String base=v==1?"vfx_geyser_blood/base":"vfx_geyser_pure/rgba";
@@ -309,7 +310,7 @@ public class CbVfxRenderer extends EntityRenderer<CbVfx> {
     }
 
     private static void vertex(VertexConsumer vc,Matrix4f m,float x,float y,float z,float u,float v){vertex(vc,m,x,y,z,u,v,235);}
-    private static void vertex(VertexConsumer vc,Matrix4f m,float x,float y,float z,float u,float v,int alpha){
+    static void vertex(VertexConsumer vc,Matrix4f m,float x,float y,float z,float u,float v,int alpha){
         vc.addVertex(m,x,y,z).setColor(255,255,255,alpha).setUv(u,v).setUv1(0,10).setLight(FULL).setNormal(0,0,1);
     }
 }

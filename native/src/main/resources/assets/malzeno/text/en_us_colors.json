@@ -130,14 +130,34 @@
   ],
   "dragon_ability.malzeno.flash_strike.desc": [
     {
-      "start": 48,
+      "start": 34,
+      "text": "35%",
+      "color": "EE822F"
+    },
+    {
+      "start": 101,
       "text": "Bloodlust",
       "color": "E54C5E"
     },
     {
-      "start": 61,
+      "start": 114,
       "text": "Immaculate Majesty",
-      "color": "4874CB"
+      "color": "37DDFB"
+    },
+    {
+      "start": 223,
+      "text": "Bloodblight",
+      "color": "E54C5E"
+    },
+    {
+      "start": 244,
+      "text": "decoy",
+      "color": "37DDFB"
+    },
+    {
+      "start": 261,
+      "text": "5 seconds",
+      "color": "EE822F"
     }
   ],
   "dragon_ability.malzeno.power_release.desc": [
@@ -779,28 +799,23 @@
       "color": "E54C5E"
     },
     {
-      "start": 70,
+      "start": 45,
       "text": "Bloodblight",
       "color": "E54C5E"
     },
     {
-      "start": 97,
-      "text": "double damage",
-      "color": "EE822F"
-    },
-    {
-      "start": 113,
+      "start": 81,
       "text": "Immaculate Majesty",
-      "color": "4874CB"
+      "color": "37DDFB"
     },
     {
-      "start": 192,
+      "start": 177,
       "text": "3 absorption HP",
       "color": "EE822F"
     },
     {
-      "start": 260,
-      "text": "1.35×",
+      "start": 245,
+      "text": "1.5×",
       "color": "EE822F"
     }
   ],

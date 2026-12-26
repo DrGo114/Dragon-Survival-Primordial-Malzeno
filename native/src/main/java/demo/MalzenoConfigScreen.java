@@ -81,7 +81,7 @@ public final class MalzenoConfigScreen extends Screen {
         moveTo(scroll);
     }
 
-    private int content(){ return 26*rows.length+(showHidden?162:28); }
+    private int content(){ return 26*rows.length+(showHidden?36+moves(null,0):28); }
     private int limit(){ return Math.max(0,content()-view); }
     private int barX(){ return boxX+boxW-10; }
     private int thumb(){ return Math.max(14,view*view/content()); }
@@ -161,16 +161,7 @@ public final class MalzenoConfigScreen extends Screen {
         int pos=top+26*rows.length-scroll;
         g.drawString(font,Component.translatable("malzeno.panel.local"),boxX+16,pos,GREY);
         g.drawString(font,"logs/malzeno-diag.log",boxX+16,pos+13,Diag.enabled()?GOLD:GREY);
-        if(showHidden){
-            int y0=pos+32;
-            category(g,y0,net.minecraft.client.resources.language.I18n.get("malzeno.ui.dragon")); y0+=19;
-            hiddenLine(g,y0,net.minecraft.client.resources.language.I18n.get("malzeno.ui.rise"),"↓"," ↑"); y0+=17;
-            hiddenLine(g,y0,net.minecraft.client.resources.language.I18n.get("malzeno.ui.cross"),null,net.minecraft.client.resources.language.I18n.get("malzeno.ui.cross_input")); y0+=19;
-            category(g,y0,net.minecraft.client.resources.language.I18n.get("malzeno.ui.maiden")); y0+=19;
-            hiddenLine(g,y0,net.minecraft.client.resources.language.I18n.get("malzeno.ui.shadow"),"↓"," ↑"); y0+=17;
-            hiddenLine(g,y0,net.minecraft.client.resources.language.I18n.get("malzeno.ui.stomp"),null,net.minecraft.client.resources.language.I18n.get("malzeno.ui.stomp_input")); y0+=17;
-            hiddenLine(g,y0,net.minecraft.client.resources.language.I18n.get("malzeno.ui.drill"),"←"," → + R + L");
-        }
+        if(showHidden)moves(g,pos+32);
         g.disableScissor();
     }
 
@@ -180,15 +171,33 @@ public final class MalzenoConfigScreen extends Screen {
         g.fill(boxX + 18, y + 10, boxX + boxW - 18, y + 11, 0x66FFD700);
     }
 
-    private void hiddenLine(GuiGraphics g, int y, String label, String arrow, String rest) {
-        int x = boxX + 18;
-        g.drawString(font, label, x, y, WHITE, true);
-        x += font.width(label);
-        if (arrow != null) {
-            g.drawString(font, arrow, x, y, GOLD, true);
-            x += font.width(arrow);
+    private int moves(GuiGraphics g,int y){
+        for(String key:new String[]{"dragon","rise","cross","supers","tide","misogi","maiden","shadow","stomp","drill"}){
+            String label=net.minecraft.client.resources.language.I18n.get("malzeno.ui."+key);
+            if(key.equals("dragon")||key.equals("maiden")){
+                if(g!=null)category(g,y,label);
+                y+=18;
+                continue;
+            }
+            if(!key.equals("supers")){
+                String command=switch(key){
+                    case "rise","shadow" -> "↓ ↑";
+                    case "drill" -> "← → + R + L";
+                    default -> net.minecraft.client.resources.language.I18n.get("malzeno.ui."+key+"_input");
+                };
+                var line=Component.literal(label).append(Component.literal(command).withStyle(net.minecraft.ChatFormatting.GOLD));
+                for(var part:font.split(line,Math.max(40,boxW-40))){
+                    if(g!=null)g.drawString(font,part,boxX+18,y,WHITE);
+                    y+=12;
+                }
+            }
+            for(var part:font.split(Component.translatable("malzeno.ui.tip."+key),Math.max(40,boxW-40))){
+                if(g!=null)g.drawString(font,part,boxX+18,y,GREY);
+                y+=11;
+            }
+            y+=7;
         }
-        g.drawString(font, rest, x, y, WHITE, true);
+        return y;
     }
 
     @Override

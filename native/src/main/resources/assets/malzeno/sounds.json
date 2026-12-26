@@ -89,6 +89,7 @@
       "malzeno:sa3_explose"
     ]
   },
+  "misogi": {"sounds":["malzeno:misogi"]},
   "maiden_28k": {
     "sounds": [
       "malzeno:maiden_28k"

@@ -13,6 +13,11 @@ final class FlowTiming {
         return rank>0 && precise(age) ? 1f+(5+5*Math.min(rank,6))/100f : 1f;
     }
     static int duration(int ticks,float damage){return damage>1?(ticks*4+4)/5:ticks;}
+    static int burstDuration(int ticks,double distance,float damage){
+        // Stay below the vanilla 3.9 blocks/tick motion packet clamp even when aiming along one axis.
+        int ideal=damage>1 ? Math.round(ticks/1.25f) : ticks;
+        return Math.max(ideal,(int)Math.ceil(distance/3.85));
+    }
     static int frames(int tick,float damage){return damage>1 && tick%4==3?2:1;}
     static int stacks(boolean learned, String previous, String current, int count){
         if(previous.isEmpty())return learned?1:0;

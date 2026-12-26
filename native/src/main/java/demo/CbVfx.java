@@ -11,8 +11,10 @@ import net.minecraft.world.level.Level;
 
 /** 通用超杀特效载体：交叉面片 / 球体 / 横躺环。客户端渲染，服务端只管生成与寿命。 */
 public class CbVfx extends Entity {
+    // Client-only aim snapshot for the fading trail after the final live frame.
+    float tideYaw=Float.NaN, tidePitch;
     public static final int GEYSER=0,CROSS=1,NUKE=2,RING=3,SONIC=4,CHARGE=5,SPARK=6,GLOW=7,ARC=8,
-            AIRBURST=9,SPEEDLINE=10,GROUND_RING=11,DIVE_CONE=12,NOSE_CONE=13,HELIX=14,VERTICAL_SLASH=15,SONIC_BEAM=16;
+            AIRBURST=9,SPEEDLINE=10,GROUND_RING=11,DIVE_CONE=12,NOSE_CONE=13,HELIX=14,VERTICAL_SLASH=15,SONIC_BEAM=16,TIDE=17,MISOGI=18,ASCENT=19;
     private static final EntityDataAccessor<Integer> KIND=SynchedEntityData.defineId(CbVfx.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> VARIANT=SynchedEntityData.defineId(CbVfx.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> LIFE=SynchedEntityData.defineId(CbVfx.class,EntityDataSerializers.INT);
@@ -77,7 +79,7 @@ public class CbVfx extends Entity {
     @Override public void tick(){
         super.tick();
         int owner=owner();
-        if(owner>=0){
+        if(owner>=0 && !((kind()==MISOGI || kind()==TIDE) && tickCount>life()/2)){
             var e=level().getEntity(owner);
             if(e!=null)setPos(e.getX(),e.getY()+entityData.get(YOFF),e.getZ());
             else discard();

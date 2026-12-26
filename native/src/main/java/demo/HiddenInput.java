@@ -32,6 +32,29 @@ public final class HiddenInput {
     private static int stompStart;
 
     private static String activeForm = "";
+    private static final SuperMotion motion=new SuperMotion();
+    private static int pendingSneak=-1;
+
+    static boolean direction(Minecraft mc,com.mojang.blaze3d.platform.InputConstants.Key key){
+        if(mc.player==null || mc.screen!=null || !mc.isWindowActive() || !mc.player.isAlive()
+                || mc.player.isSpectator() || !FormIds.PRIMORDIAL.equals(FormIds.species(mc.player))
+                || BranchInput.shieldFire(mc)) return false;
+        var o=mc.options;
+        int k=key.equals(o.keyShift.getKey())?2:key.equals(o.keyUp.getKey())?6:
+                key.equals(o.keyDown.getKey())?4:key.equals(o.keyUse.getKey())?1:0;
+        if(k==0)return false;
+        int t=mc.player.tickCount;
+        boolean reserve=k==SuperMotion.USE && motion.prefix(t);
+        int side=motion.press(k,t);
+        if(side!=0){
+            send(mc,side==SuperMotion.FORWARD?"tide":"misogi");
+            suppressUntil=t+2;
+            pendingSneak=-1;
+            lastSneakTap=-100;
+        }
+        return reserve;
+    }
+
     private HiddenInput() {}
 
     private static boolean owns(Minecraft mc) {
@@ -107,6 +130,14 @@ public final class HiddenInput {
             downCharge = 0;
             downRelease = -100;
         }
+        if(!maiden && doubleSneak && motion.prefix(tick)){
+            pendingSneak=tick;
+            doubleSneak=false;
+        }
+        if(pendingSneak>=0 && !motion.prefix(tick)){
+            doubleSneak=!mc.player.onGround() && tick-pendingSneak<=7;
+            pendingSneak=-1;
+        }
         if (doubleSneak) {
             send(mc, "chord");
             if (maiden) {
@@ -139,6 +170,12 @@ public final class HiddenInput {
             return;
         }
         var input = event.getInput();
+        if(mc.player.tickCount<HiddenLocal.superUntil && FormIds.PRIMORDIAL.equals(activeForm)){
+            input.forwardImpulse=input.leftImpulse=0;
+            input.jumping=false;
+            mc.player.setDeltaMovement(Vec3.ZERO);
+            return;
+        }
         if (airLock) {
             input.forwardImpulse = 0;
             input.leftImpulse = 0;
@@ -182,6 +219,7 @@ public final class HiddenInput {
     }
 
     private static void reset() {
+        motion.clear(); pendingSneak=-1; HiddenLocal.superUntil=0;
         HiddenLocal.stomp = false;
         downTicks = 0;
         backTicks = 0;

@@ -33,6 +33,7 @@ public class WaveRenderer extends EntityRenderer<MalzenoWave> {
     public WaveRenderer(EntityRendererProvider.Context ctx){super(ctx);}
 
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e){
+        e.registerEntityRenderer(Assets.DECOY.get(),WyrmDecoyRenderer::new);
         e.registerEntityRenderer(Assets.wave(),WaveRenderer::new);
     }
 

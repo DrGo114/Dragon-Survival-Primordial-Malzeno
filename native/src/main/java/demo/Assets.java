@@ -18,6 +18,12 @@ public final class Assets {
     static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT,"malzeno");
     static final DeferredRegister<net.minecraft.world.entity.EntityType<?>> ENTITIES =
         DeferredRegister.create(Registries.ENTITY_TYPE,"malzeno");
+    static final DeferredHolder<net.minecraft.world.entity.EntityType<?>,net.minecraft.world.entity.EntityType<WyrmDecoy>> DECOY =
+        ENTITIES.register("wyrm_decoy",()->net.minecraft.world.entity.EntityType.Builder.<WyrmDecoy>of(WyrmDecoy::new,net.minecraft.world.entity.MobCategory.MISC)
+            .sized(1.6f,2.2f).noSave().noSummon().clientTrackingRange(8).build("malzeno:wyrm_decoy"));
+    static void attributes(net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event){
+        event.put(DECOY.get(),net.minecraft.world.entity.Mob.createMobAttributes().build());
+    }
     /** 剑气实体。 */
     private static final DeferredHolder<net.minecraft.world.entity.EntityType<?>,net.minecraft.world.entity.EntityType<?>> WAVE =
         ENTITIES.register("wave",()->net.minecraft.world.entity.EntityType.Builder.<MalzenoWave>of(MalzenoWave::new,net.minecraft.world.entity.MobCategory.MISC)
